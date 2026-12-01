@@ -44,6 +44,11 @@ export function renderPacketArticle(packet: Packet, heroSrc: string): string {
       '<div data-block="intro"><p>A bocadillo de calamares is a Madrid-style fried squid sandwich. This recipe makes four: coat the squid rings lightly in flour, fry them, and tuck them into crusty baguette with mayonnaise and lemon.</p>',
     );
   }
+  // Packet step labels arrive as Markdown inside an otherwise complete HTML caption.
+  body = body.replace(
+    /(<figcaption><strong>Step \d+\.<\/strong>\s*)\*\*([^*<>]+)\*\*/g,
+    '$1<strong>$2</strong>',
+  );
   const heroCap =
     body.match(/<figure data-block="hero">[\s\S]*?<figcaption>([\s\S]*?)<\/figcaption>/)?.[1] ?? '';
   const heroImg = `<img src="${heroSrc}" style="aspect-ratio:4/3;object-fit:cover" alt="${title}" fetchpriority="high" decoding="async">`;
