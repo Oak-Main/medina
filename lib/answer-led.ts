@@ -88,6 +88,11 @@ export const ANSWER_LED_RECIPES: Partial<Record<number, AnswerLedRecipe>> = {
     dishType: 'Stuffed casings',
     description: 'Mombar is Egyptian rice sausage. Loosely stuffed sheep casings simmer for 35–40 minutes, then are drained, dried and deep-fried for 5–6 minutes.',
     answer: 'Mombar is an Egyptian dish of casings filled with spiced rice, tomato and fresh herbs. Here, sheep casings are stuffed loosely so the rice has room to expand. The links simmer for 35–40 minutes, then are drained, dried and deep-fried for 5–6 minutes.',
+    relatedLinks: [
+      { label: 'Egyptian koshari with rice, lentils and fried onions', href: '/recipes/2' },
+      { label: 'Alexandrian hawawshi with spiced meat in pita', href: '/recipes/8' },
+      { label: 'Kebda Iskandarani with garlic and green chillies', href: '/recipes/19' },
+    ],
     faqs: [
       { question: 'What goes into mombar?', answer: 'The filling combines raw Egyptian rice with tomato purée, onion, garlic, dill, parsley, cilantro, cumin and coriander.' },
       { question: 'How does mombar get its crisp casing?', answer: 'Simmer the loosely filled links for 35–40 minutes until the rice is tender. Drain and dry them completely before deep-frying at 190°C (375°F) for 5–6 minutes.' },
