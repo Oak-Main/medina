@@ -34,6 +34,16 @@ export function packetJsonld(packet: Packet, heroSrc: string): Record<string, un
 export function renderPacketArticle(packet: Packet, heroSrc: string): string {
   const title = String(packet.jsonld.name ?? packet.meta.slug);
   let body = packet.skeleton;
+  if (packet.meta.slug === 'bocadillo-de-calamares') {
+    body = body.replace(
+      '<h1>Bocadillo de Calamares</h1>',
+      '<h1>Bocadillo de Calamares (Fried Squid Sandwich)</h1>',
+    );
+    body = body.replace(
+      '<div data-block="intro">',
+      '<div data-block="intro"><p>A bocadillo de calamares is a Madrid-style fried squid sandwich. This recipe makes four: coat the squid rings lightly in flour, fry them, and tuck them into crusty baguette with mayonnaise and lemon.</p>',
+    );
+  }
   const heroCap =
     body.match(/<figure data-block="hero">[\s\S]*?<figcaption>([\s\S]*?)<\/figcaption>/)?.[1] ?? '';
   const heroImg = `<img src="${heroSrc}" style="aspect-ratio:4/3;object-fit:cover" alt="${title}" fetchpriority="high" decoding="async">`;
