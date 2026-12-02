@@ -20,5 +20,5 @@ overrides:
   'proxy-addr@<2.0.8': 2.0.8
   'qs@<6.16.1': 6.16.1
   'postcss-selector-parser@>=7.0.0 <7.1.6': 7.1.6
-  'minimatch@>=7.0.0 <11.0.1': 11.0.1
+  'minimatch@>=7.0.0 <11.0.10': 11.0.10
   'zod@<4.6.6': 4.6.6
