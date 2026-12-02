@@ -25,5 +25,6 @@ jobs:
       - run: pnpm lint
       - run: pnpm build
       - run: node --test tests/answer-led-shop.mjs
+      - run: node --test tests/shopping-list.test.mjs
       - name: Compare built dish pages with canonical recipes and visible FAQs
         run: python3 tests/answer_led.py

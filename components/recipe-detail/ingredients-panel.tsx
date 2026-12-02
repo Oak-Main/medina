@@ -24,27 +24,42 @@ export function IngredientsPanel({ detail }: { detail: RecipeDetail }) {
   const hasNutrition = detail.ingredients.some(
     (entry) => entry.type === 'item' && entry.nutrition,
   )
+  // The list stays one flat list, exactly as it was. The shopping-list enhancer
+  // reads it through the data-shopping-* marks below and groups it itself: an
+  // earlier attempt rendered one <ul> per group here, and inside the recipe card
+  // (the answer-led pages) the card's own list CSS then put its margin around
+  // every one of them and made each page taller.
   return (
-    <div>
+    <div data-shopping-panel="">
       <p className="text-xs uppercase tracking-[0.4em] text-primary">
         {detail.ingredientsHeader}
       </p>
       <h2 className="mt-3 font-serif text-2xl tracking-tight text-balance sm:text-3xl">
         What you’ll need
       </h2>
-      <ul className="mt-6 space-y-3 text-sm leading-relaxed">
+      <ul className="mt-6 space-y-3 text-sm leading-relaxed" data-shopping-list="">
         {detail.ingredients.map((entry, i) =>
           entry.type === 'group' ? (
             <li
               key={i}
+              data-shopping-name=""
               className="pt-3 text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground first:pt-0"
             >
               {entry.text}
             </li>
           ) : (
             <li key={i} className="flex gap-3 border-b border-border/60 pb-3">
-              <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-              <span className="text-foreground/90">
+              {/* Marked so the enhancer can hide the bullet once a tick box replaces it. */}
+              <span
+                data-shopping-dot=""
+                className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary"
+                aria-hidden="true"
+              />
+              {/* data-shopping-text marks the ingredient line. The enhancer reads
+                  only this span's own text, so the per-100g sub-line is never part
+                  of a tick. No wrapper is added: inside the recipe card a span
+                  nested in a span is styled muted. */}
+              <span className="text-foreground/90" data-shopping-text="">
                 {entry.text}
                 {entry.nutrition ? <Per100gLine per100g={entry.nutrition.per100g} /> : null}
               </span>

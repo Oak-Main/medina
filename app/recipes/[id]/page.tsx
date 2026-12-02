@@ -18,6 +18,7 @@ import { ShopModule } from '@/components/recipe-detail/shop-module'
 import { SourcesPanel } from '@/components/recipe-detail/sources-panel'
 import { RecipeProvenance } from '@/components/recipe-detail/recipe-provenance'
 import { PrintRecipeButton } from '@/components/recipe-detail/print-button'
+import { ShoppingListEnhancer } from '@/components/recipe-detail/shopping-list-enhancer'
 import { RecipeCard } from '@/components/recipe-card'
 import { SiteFooter } from '@/components/site-footer'
 
@@ -81,6 +82,17 @@ export default async function RecipeDetailPage({
   // These reviewed IDs have a different formulation in the legacy packet bundle.
   // Select the canonical source before rendering any instructions or structured data.
   const edition = ANSWER_LED_RECIPES[recipe.id]
+  // Every branch below gets the tickable shopping list on its ingredients.
+  // The answer-led article and the plain layout render IngredientsPanel, whose
+  // groups carry data-shopping-* hooks; the packet carries contract v1 groups.
+  const shopping = (shape: 'packet' | 'panel') => (
+    <ShoppingListEnhancer
+      recipeKey={String(recipe.id)}
+      title={recipe.name}
+      target={shape === 'packet' ? '#rpc-card' : '[data-shopping-panel]'}
+      shape={shape}
+    />
+  )
   if (edition) {
     return (
       <>
@@ -89,6 +101,7 @@ export default async function RecipeDetailPage({
           <div className="mx-auto max-w-3xl px-5 py-10 md:px-8">
             <AnswerLedArticle recipe={recipe} detail={detail} edition={edition} />
           </div>
+          {shopping('panel')}
         </main>
         <SiteFooter />
       </>
@@ -104,6 +117,7 @@ export default async function RecipeDetailPage({
         <DetailNav />
         <main id="main-content" className="relative min-h-screen">
           <div className="mx-auto max-w-3xl px-5 py-10 md:px-8" dangerouslySetInnerHTML={{ __html: html }} />
+          {shopping('packet')}
         </main>
         <SiteFooter />
       </>
@@ -134,6 +148,7 @@ export default async function RecipeDetailPage({
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem]">
             <div className="space-y-14">
               <IngredientsPanel detail={detail} />
+              {shopping('panel')}
               <MethodPanel detail={detail} />
               <NoteCallout detail={detail} />
               <KitchenNote detail={detail} />

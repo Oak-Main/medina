@@ -254,6 +254,41 @@
   background: color-mix(in oklab, var(--foreground) 5%, transparent);
 }
 @media (max-width: 480px) { .rpc-card { padding: 1rem; } }
+
+/* Shopping list (lib/shopping-list-dom.ts). Added at run time where the recipe's
+   own ingredients begin. A ticked line stays in place and is struck through. */
+.shop-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 .5rem; }
+.shop-toolbar button {
+  display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: .4rem .95rem;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--foreground);
+  font: inherit; font-size: .875rem; font-weight: 500; line-height: 1.2; cursor: pointer;
+}
+.shop-toolbar button:hover { border-color: var(--saffron); }
+.shop-toolbar button:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+.shop-toolbar .shop-toggle[aria-pressed="true"] { background: var(--foreground); color: var(--card); border-color: var(--foreground); }
+.shop-toolbar .shop-status { font-size: .8125rem; color: var(--muted-foreground); }
+.shop-toolbar .shop-fallback {
+  flex-basis: 100%; width: 100%; margin-top: .25rem; padding: .5rem .75rem;
+  border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); color: var(--foreground);
+  font: inherit; font-size: .8125rem;
+}
+.is-shopping li.shop-item { display: block; list-style: none; }
+.is-shopping li.shop-item > .shop-line {
+  display: flex; align-items: flex-start; gap: .75rem; min-height: 2.75rem;
+  margin: 0 -.25rem; padding: .55rem .25rem .55rem .25rem; border-radius: var(--radius-md); cursor: pointer;
+}
+.is-shopping li.shop-item > .shop-line:hover { background: color-mix(in oklab, var(--foreground) 5%, transparent); }
+.shop-tick { flex: none; width: 1.125rem; height: 1.125rem; margin: .15rem 0 0; accent-color: var(--saffron); }
+/* The bullet the panel draws beside each line is replaced by the tick box. */
+.is-shopping [data-shopping-dot] { display: none; }
+/* Most packets head their one group "Ingredients"; while shopping, under the
+   toolbar and the card's own "Ingredients" title, it only repeats the title. */
+.is-shopping [data-shopping-noheading] > h4 { display: none; }
+/* Struck through and muted only once ticked. The second selector outranks the
+   card's ".rpc-card li span" colour rule so the line itself fades with it. */
+li.shop-item > .shop-line { text-decoration: none; }
+li.shop-item[data-in-cart] > .shop-line { text-decoration: line-through; text-decoration-thickness: 1px; }
+.rpc-card li.shop-item[data-in-cart] span { color: var(--muted-foreground); }
 /* Method */
 [data-block="method"] { margin: 2.5rem 0; padding-top: 1.25rem; border-top: 1px solid var(--border); }
 [data-block="step"] { margin: 0 0 1.75rem; padding-left: 1.15rem; border-left: 3px solid var(--saffron); }
