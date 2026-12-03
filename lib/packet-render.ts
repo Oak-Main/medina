@@ -43,6 +43,23 @@ export function renderPacketArticle(packet: Packet, heroSrc: string): string {
       '<div data-block="intro">',
       '<div data-block="intro"><p>A bocadillo de calamares is a Madrid-style fried squid sandwich. This recipe makes four: coat the squid rings lightly in flour, fry them, and tuck them into crusty baguette with mayonnaise and lemon.</p>',
     );
+    body = body
+      .replace('<section><h3>Ingredients</h3></section>', '')
+      .replace(
+        '<h3>Ingredients</h3><div data-lock="ingredient-group"><h4>Ingredients</h4>',
+        '<h3>Ingredients</h3><div data-lock="ingredient-group">',
+      )
+      .replace(
+        /(<div data-block="before-you-cook">)([^<]+)(<\/div>)/,
+        (excerpt, start: string, copy: string, end: string) => {
+          const notes = copy.trim().split(/\r?\n/);
+          const note = /^- \*\*([^*<>]+)\*\* (.+)$/;
+          if (!notes.every(line => note.test(line))) return excerpt;
+          const items = notes.map(line => line.replace(note, '<li><strong>$1</strong> $2</li>'));
+          return `${start}<ul>${items.join('')}</ul>${end}`;
+        },
+      )
+      .replace(/(<li>)\*\*([^*<>]+)\*\*/g, '$1<strong>$2</strong>');
   }
   // Packet step labels arrive as Markdown inside an otherwise complete HTML caption.
   body = body.replace(
