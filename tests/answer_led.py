@@ -154,6 +154,25 @@ class AnswerLed(unittest.TestCase):
             for i, step in enumerate(record["method"], 1)
         ])
 
+    def test_bocadillo_packet_presentation(self):
+        root = page(5)
+        article, = root.findall(".//main//article")
+        card = article.find(".//*[@id='rpc-card']")
+        self.assertIsNotNone(card)
+        ingredient_headings = [
+            words(heading)
+            for heading in card.iter()
+            if heading.tag in {"h3", "h4"} and words(heading) == "Ingredients"
+        ]
+        self.assertEqual(ingredient_headings, ["Ingredients"])
+        self.assertIn("600 g squid", words(card))
+        self.assertNotIn("**", words(article))
+        self.assertEqual(len(article.findall(".//*[@data-block='step']")), 3)
+        for anchor in ("rpc-card", "rpc-method"):
+            self.assertIsNotNone(article.find(f".//a[@href='#{anchor}']"))
+            self.assertIsNotNone(article.find(f".//*[@id='{anchor}']"))
+        self.assertEqual([n["@type"] for n in schema_nodes(root)].count("Recipe"), 1)
+
     def test_unmodified_routes(self):
         # Exercise one unaffected packet and one existing canonical fallback.
         for recipe_id in (1, 96):
