@@ -82,8 +82,8 @@ export default function EditorialStandardsPage() {
               <p className="mt-3">
                 Optional affiliate links are separated from citations and are disclosed before a
                 reader encounters them. They do not determine editorial coverage or safety notes.
-                To report a factual issue, write to Oak &amp; Main Developers LLC at 2108 N St.,
-                Sacramento, CA 95816, United States, identifying the relevant recipe URL and
+                To report a factual issue, write to Oak &amp; Main Developers LLC at 1223 Cleveland Ave, Suite 200,
+                San Diego, CA 92103, United States, identifying the relevant recipe URL and
                 source where possible.
               </p>
             </section>

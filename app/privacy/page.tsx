@@ -44,8 +44,8 @@ export default function PrivacyPage() {
               </p>
               <address className="mt-3 not-italic text-muted-foreground">
                 Oak &amp; Main Developers LLC<br />
-                2108 N St.<br />
-                Sacramento, CA 95816<br />
+                1223 Cleveland Ave, Suite 200<br />
+                San Diego, CA 92103<br />
                 United States
               </address>
             </section>
