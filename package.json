@@ -8,6 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test:affiliates": "node --experimental-strip-types --no-warnings --test tests/answer-led-shop.mjs",
+    "test:affiliates:built": "node tests/built-shop.mjs",
     "optimize-images": "node scripts/optimize-images.mjs",
     "check:production": "node scripts/check-production.mjs",
     "check:security-floor": "node scripts/check-security-floor.mjs",
