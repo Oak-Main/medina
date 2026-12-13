@@ -117,7 +117,7 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         {/* ga4: portfolio measurement stream (React hoists to head) */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-D3Z16B5E15" />
-        <script dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D3Z16B5E15');" }} />
+        <script dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D3Z16B5E15',{allow_google_signals:false,allow_ad_personalization_signals:false});" }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd).replace(/</g, '\\u003c') }}
