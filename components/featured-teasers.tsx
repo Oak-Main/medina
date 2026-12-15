@@ -31,7 +31,11 @@ const TEASERS = [
 
 export function FeaturedTeasers() {
   return (
-    <section className="relative overflow-hidden border-y border-border py-24">
+    <section
+      id="selected-regional-records"
+      data-aeo-interactive="true"
+      className="relative overflow-hidden border-y border-border py-24"
+    >
       <div className="grain pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mb-14 max-w-2xl">
@@ -50,7 +54,7 @@ export function FeaturedTeasers() {
                 index === 1 ? 'md:mt-12' : ''
               }`}
             >
-              <article className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/40">
+              <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/40">
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
                     src={teaser.image}
@@ -74,7 +78,7 @@ export function FeaturedTeasers() {
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground text-pretty">{teaser.note}</p>
                 </div>
-              </article>
+              </div>
             </Link>
           ))}
         </div>

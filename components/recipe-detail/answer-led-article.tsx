@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { AnswerLedRecipe } from '@/lib/answer-led'
 import type { RecipeDetail } from '@/lib/recipe-details'
 import type { Recipe } from '@/lib/recipes'
+import { AEO_LAST_UPDATED } from '@/lib/aeo'
 import { buildRecipeJsonLd } from '@/lib/schema'
 import { IngredientsPanel } from './ingredients-panel'
 import { KitchenNote } from './chefs-note'
@@ -30,10 +31,12 @@ export function AnswerLedArticle({
   }
 
   return (
-    <article className="rpc-container" data-rpc="content">
+    <article className="rpc-container" data-rpc="content" id={`recipe-${recipe.id}`}>
       <header data-block="header">
         <h1>{recipe.name}</h1>
-        <p className="rpc-meta">{cuisine} · {dishType}</p>
+        <p className="rpc-meta">
+          {cuisine} · {dishType} · Last updated: <time dateTime={AEO_LAST_UPDATED}>{AEO_LAST_UPDATED}</time>
+        </p>
       </header>
       <nav data-block="jump-bar" aria-label="Page navigation">
         {!methodHold && <><a href="#rpc-card">Jump to recipe</a><a href="#rpc-method">Method</a></>}
@@ -53,24 +56,24 @@ export function AnswerLedArticle({
         </aside>
       ) : (
         <>
-          <section className="rpc-card" data-block="recipe-card" id="rpc-card">
+          <section className="rpc-card" data-block="recipe-card" id="rpc-card" data-aeo-interactive="true">
             <h2>{recipe.name} recipe</h2>
             <p className="rpc-times"><span>{detail.timeText}</span><span>Yield · {detail.yieldText}</span></p>
             <IngredientsPanel detail={detail} />
           </section>
-          <section data-block="method" id="rpc-method"><MethodPanel detail={detail} /></section>
+          <section data-block="method" id="rpc-method" data-aeo-interactive="true"><MethodPanel detail={detail} /></section>
           <div data-block="notes"><NoteCallout detail={detail} /><KitchenNote detail={detail} /></div>
         </>
       )}
 
-      <section className="rpc-faq" data-block="faq" id="rpc-faq">
+      <section className="rpc-faq" data-block="faq" id="rpc-faq" data-aeo-interactive="true">
         <h2>Common questions</h2>
         {faqs.map(({ question, answer }) => (
           <details key={question}><summary>{question}</summary><p>{answer}</p></details>
         ))}
       </section>
       {relatedLinks?.length ? (
-        <section data-block="related" className="rpc-related">
+        <section data-block="related" id="rpc-related" data-aeo-interactive="true" className="rpc-related">
           <h2>From the archive</h2>
           <ul>
             {relatedLinks.map(({ label, href }) => (

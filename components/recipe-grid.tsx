@@ -1,46 +1,31 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { SearchX } from 'lucide-react'
-import { CATEGORIES, RECIPES, type Category } from '@/lib/recipes'
+import { CATEGORIES, RECIPES } from '@/lib/recipes'
 import { RecipeCard } from '@/components/recipe-card'
+import { filterCodexRecipes, type RecipeFilter } from '@/components/site-nav'
 
-type Filter = 'All' | Category
-
-export function RecipeGrid({ query }: { query: string }) {
-  const [filter, setFilter] = useState<Filter>('All')
-
-  useEffect(() => {
-    const applyHashFilter = () => {
-      const slug = window.location.hash.slice(1)
-      const category = CATEGORIES.find((entry) => entry.slug === slug)
-      setFilter(category?.label ?? 'All')
-    }
-
-    applyHashFilter()
-    window.addEventListener('hashchange', applyHashFilter)
-    return () => window.removeEventListener('hashchange', applyHashFilter)
-  }, [])
-
+export function RecipeGrid({
+  query,
+  filter,
+  onFilterChange,
+}: {
+  query: string
+  filter: RecipeFilter
+  onFilterChange: (value: RecipeFilter) => void
+}) {
   const normalizedQuery = query.trim().toLowerCase()
-  const filtered = useMemo(
-    () =>
-      RECIPES.filter((recipe) => {
-        const matchesFilter = filter === 'All' || recipe.category === filter
-        const matchesQuery =
-          !normalizedQuery ||
-          recipe.name.toLowerCase().includes(normalizedQuery) ||
-          recipe.region.toLowerCase().includes(normalizedQuery) ||
-          recipe.category.toLowerCase().includes(normalizedQuery)
-        return matchesFilter && matchesQuery
-      }),
-    [filter, normalizedQuery],
-  )
+  const filtered = useMemo(() => filterCodexRecipes(query, filter), [filter, query])
 
-  const filters: Filter[] = ['All', ...CATEGORIES.map((category) => category.label)]
+  const filters: RecipeFilter[] = ['All', ...CATEGORIES.map((category) => category.label)]
 
   return (
-    <section className="relative mx-auto max-w-7xl px-5 py-24 md:px-8" aria-labelledby="recipe-index-heading">
+    <div
+      role="region"
+      className="relative mx-auto max-w-7xl px-5 py-24 md:px-8"
+      aria-labelledby="recipe-index-heading"
+    >
       {CATEGORIES.map((category) => (
         <span key={category.slug} id={category.slug} className="block -translate-y-24" aria-hidden="true" />
       ))}
@@ -70,7 +55,7 @@ export function RecipeGrid({ query }: { query: string }) {
               <button
                 key={option}
                 type="button"
-                onClick={() => setFilter(option)}
+                onClick={() => onFilterChange(option)}
                 aria-pressed={active}
                 className={`relative rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                   active
@@ -112,6 +97,6 @@ export function RecipeGrid({ query }: { query: string }) {
           ))}
         </div>
       )}
-    </section>
+    </div>
   )
 }

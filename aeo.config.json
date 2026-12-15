@@ -1,0 +1,1124 @@
+{
+  "version": 2,
+  "master_checks": true,
+  "origin": "https://www.tasteofmedina.com",
+  "name": "The Maghreb Culinary Codex",
+  "description": "Source-led archive of 120 North African and related regional recipe records across Moroccan, Tunisian, Algerian, Libyan, and Sephardic traditions, operated by Oak and Main Developers LLC with audited USDA FoodData Central notes, USDA FSIS food-safety temperatures, and zero fabricated star ratings.",
+  "telemetry_mode": "ga4-active",
+  "stale_blacklist": [
+    "SUBWAY, sweet onion chicken teriyaki",
+    "PINK ROSE COTTON CANDY",
+    "CILANTRO PARSLEY HUMMUS",
+    "SALT & CRACKED BLACK PEPPER KETTLE CHIPS",
+    "ORANGE ZEST ULTIMATE COOKIE",
+    "BAVARIAN STYLE SAUERKRAUT WITH CARAWAY SEEDS",
+    "RASPBERRY & ROSEWATER PROBIOTIC SKYR",
+    "1330 g",
+    "1500 kcal",
+    "4.9 out of 5 stars"
+  ],
+  "canonical_facts": [
+    {
+      "id": "tom-maghreb-regional-spice-traditions",
+      "value": "120 published North African and related regional recipe records across Moroccan, Tunisian, Algerian, and Libyan culinary traditions",
+      "jurisdiction": "MAGHREB-US",
+      "applies_to": "North African / Maghreb regional spice blends, tagines, couscous, and pantry staples",
+      "effective_on": "2026-12-14",
+      "verified_on": "2026-12-14",
+      "source_title": "The Maghreb Culinary Codex Recipe Index",
+      "source_url": "https://www.tasteofmedina.com/recipes"
+    },
+    {
+      "id": "tom-usda-fsis-safe-temps",
+      "value": "165°F / 74°C",
+      "jurisdiction": "US",
+      "applies_to": "USDA FSIS safe minimum internal cooking temperatures for poultry, reheating, ground lamb/beef kefta, whole cuts, finfish, and cold holding",
+      "effective_on": "2026-12-14",
+      "verified_on": "2026-12-14",
+      "source_title": "USDA FSIS Safe Minimum Internal Temperature Chart",
+      "source_url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart"
+    },
+    {
+      "id": "tom-fda-food-allergens",
+      "value": "tree nuts, sesame, wheat, milk, eggs, fish, and shellfish",
+      "jurisdiction": "US",
+      "applies_to": "FDA major food allergen label verification on packaged spice blends, nuts, sesame, and condiments",
+      "effective_on": "2026-12-14",
+      "verified_on": "2026-12-14",
+      "source_title": "FDA Food Allergies Guidance",
+      "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+    },
+    {
+      "id": "tom-usda-fdc-nutrition",
+      "value": "USDA FoodData Central",
+      "jurisdiction": "US",
+      "applies_to": "Audited per-100 g single-ingredient reference nutrition entries only (104/451 verified)",
+      "effective_on": "2026-12-14",
+      "verified_on": "2026-12-14",
+      "source_title": "USDA FoodData Central",
+      "source_url": "https://fdc.nal.usda.gov"
+    }
+  ],
+  "llms_routes": [
+    "/",
+    "/recipes",
+    "/categories/street-food",
+    "/categories/tagines-stews",
+    "/categories/sephardic-traditions",
+    "/categories/condiments",
+    "/editorial-standards",
+    "/recipes/1",
+    "/recipes/13",
+    "/recipes/31",
+    "/recipes/34",
+    "/recipes/64",
+    "/recipes/91",
+    "/recipes/92",
+    "/recipes/94",
+    "/recipes/95"
+  ],
+  "llms_footer": "All 120 published Maghreb Culinary Codex recipe Markdown mirrors are available at https://www.tasteofmedina.com/recipes/<id>.md (IDs 1-120) and indexed in https://www.tasteofmedina.com/sitemap.xml.",
+  "pages": [
+    {
+      "id": "index",
+      "path": "/",
+      "file": "index.html",
+      "title": "The Maghreb Culinary Codex | North African Recipe Archive",
+      "description": "Source-led archive of 120 North African and related regional recipe records across Moroccan, Tunisian, Algerian, Libyan, and Sephardic culinary traditions.",
+      "fact_ids": [
+        "tom-maghreb-regional-spice-traditions",
+        "tom-usda-fsis-safe-temps",
+        "tom-fda-food-allergens",
+        "tom-usda-fdc-nutrition"
+      ]
+    },
+    {
+      "id": "recipes",
+      "path": "/recipes",
+      "file": "recipes.html",
+      "title": "All 120 Recipe Records — The Maghreb Culinary Codex",
+      "description": "Complete 120-recipe index across Street Food, Tagines & Stews, Sephardic Traditions, and Condiments with source attributions and safety notes.",
+      "fact_ids": [
+        "tom-maghreb-regional-spice-traditions",
+        "tom-usda-fsis-safe-temps"
+      ]
+    },
+    {
+      "id": "category-street-food",
+      "path": "/categories/street-food",
+      "file": "categories/street-food.html",
+      "title": "Street Food Recipes — The Maghreb Culinary Codex",
+      "description": "Street Food recipe records in The Maghreb Culinary Codex, a source-led North African and related regional food archive.",
+      "fact_ids": [
+        "tom-maghreb-regional-spice-traditions"
+      ]
+    },
+    {
+      "id": "category-tagines-stews",
+      "path": "/categories/tagines-stews",
+      "file": "categories/tagines-stews.html",
+      "title": "Tagines & Stews Recipes — The Maghreb Culinary Codex",
+      "description": "Tagines & Stews recipe records in The Maghreb Culinary Codex, a source-led North African and related regional food archive.",
+      "fact_ids": [
+        "tom-maghreb-regional-spice-traditions"
+      ]
+    },
+    {
+      "id": "category-sephardic-traditions",
+      "path": "/categories/sephardic-traditions",
+      "file": "categories/sephardic-traditions.html",
+      "title": "Sephardic Traditions Recipes — The Maghreb Culinary Codex",
+      "description": "Sephardic Traditions recipe records in The Maghreb Culinary Codex, a source-led North African and related regional food archive.",
+      "fact_ids": [
+        "tom-maghreb-regional-spice-traditions"
+      ]
+    },
+    {
+      "id": "category-condiments",
+      "path": "/categories/condiments",
+      "file": "categories/condiments.html",
+      "title": "Condiments Recipes — The Maghreb Culinary Codex",
+      "description": "Condiments recipe records in The Maghreb Culinary Codex, a source-led North African and related regional food archive.",
+      "fact_ids": [
+        "tom-maghreb-regional-spice-traditions"
+      ]
+    },
+    {
+      "id": "editorial-standards",
+      "path": "/editorial-standards",
+      "file": "editorial-standards.html",
+      "title": "Editorial Standards — The Maghreb Culinary Codex",
+      "description": "How The Maghreb Culinary Codex presents 120 North African recipe records, source attributions, audited USDA FoodData Central notes, and USDA FSIS safety guidance.",
+      "fact_ids": [
+        "tom-usda-fsis-safe-temps",
+        "tom-usda-fdc-nutrition"
+      ]
+    },
+    {
+      "id": "recipe-1",
+      "path": "/recipes/1",
+      "file": "recipes/1.html",
+      "title": "Tunisian Brik Recipe",
+      "description": "Shattering malsouka folded over spiced potato, tuna, and a daringly runny egg. Traditional recipe from Tunis.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-2",
+      "path": "/recipes/2",
+      "file": "recipes/2.html",
+      "title": "Egyptian Koshari Recipe",
+      "description": "Rice, lentils, and macaroni layered under spiced tomato, dakka, and fried onions. Traditional recipe from Cairo.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-3",
+      "path": "/recipes/3",
+      "file": "recipes/3.html",
+      "title": "Maakouda Potato Fritters Recipe",
+      "description": "Cumin-turmeric potato patties fried to a crackling shell around a fluffy center. Traditional recipe from Casablanca.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-4",
+      "path": "/recipes/4",
+      "file": "recipes/4.html",
+      "title": "Merguez in Khobz Recipe",
+      "description": "Juicy merguez tucked into khobz with harissa and charred peppers and onions. Traditional recipe from Algiers.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-5",
+      "path": "/recipes/5",
+      "file": "recipes/5.html",
+      "title": "Bocadillo de Calamares — Fried Squid Sandwich Recipe",
+      "description": "Bocadillo de calamares is a Madrid-style fried squid sandwich in crusty bread with mayonnaise and lemon. Makes four sandwiches in about 40 minutes.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-6",
+      "path": "/recipes/6",
+      "file": "recipes/6.html",
+      "title": "Sfenj Doughnuts Recipe",
+      "description": "Airy, chewy yeasted doughnuts eaten hot from the oil, plain or sugar-rolled. Traditional recipe from Fez.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-7",
+      "path": "/recipes/7",
+      "file": "recipes/7.html",
+      "title": "Bessara Fava Soup Recipe",
+      "description": "Velvety split-fava soup finished with olive oil, cumin, and a dust of cayenne. Traditional recipe from Chefchaouen.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-8",
+      "path": "/recipes/8",
+      "file": "recipes/8.html",
+      "title": "Hawawshi Recipe",
+      "description": "Spiced beef and lamb baked inside pita until the bread crisps and drips. Traditional recipe from Alexandria.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-9",
+      "path": "/recipes/9",
+      "file": "recipes/9.html",
+      "title": "Ta’ameya Falafel Recipe",
+      "description": "Egypt’s fava falafel — herb-green at the center, sesame-crusted outside. Traditional recipe from Cairo.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-10",
+      "path": "/recipes/10",
+      "file": "recipes/10.html",
+      "title": "Fricassé Sandwich Recipe",
+      "description": "A fried yeasted bun stuffed with harissa, tuna, olives, and potato. Traditional recipe from Sousse.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-11",
+      "path": "/recipes/11",
+      "file": "recipes/11.html",
+      "title": "Chapati Zanzibari Recipe",
+      "description": "Chapati Zanzibari is a flaky Swahili flatbread from Zanzibar. Coiling and resting the dough creates layers. Makes 8 chapatis in 1 hour 20 minutes.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-12",
+      "path": "/recipes/12",
+      "file": "recipes/12.html",
+      "title": "Karantita Chickpea Flan",
+      "description": "Karantita is an Algerian chickpea-flour flan. This egg-and-milk batter bakes at 200°C (400°F) and finishes under the broiler for a browned crust.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-13",
+      "path": "/recipes/13",
+      "file": "recipes/13.html",
+      "title": "Mahjouba Algerian Crêpes Recipe",
+      "description": "Mahjouba is an Algerian semolina crêpe folded around onion, tomato and harissa. The dough rests for 30 minutes. Makes 8 parcels in 1 hour 30 minutes.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-14",
+      "path": "/recipes/14",
+      "file": "recipes/14.html",
+      "title": "Grilled Sardine Skewers Recipe",
+      "description": "Butterflied sardines stuffed with chermoula and grilled fast over coals. Traditional recipe from Essaouira.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-15",
+      "path": "/recipes/15",
+      "file": "recipes/15.html",
+      "title": "Babbouche Moroccan Snail Broth",
+      "description": "Babbouche is a Moroccan broth of edible land snails with orange peel, thyme and mint. The archive records a two-hour simmer.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-16",
+      "path": "/recipes/16",
+      "file": "recipes/16.html",
+      "title": "Msemen Amlou Recipe",
+      "description": "Moroccan msemen with amlou pairs flaky, square-folded flatbread with roasted almond, culinary argan oil and honey dip. Makes 8 msemen and 1 cup of amlou.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-17",
+      "path": "/recipes/17",
+      "file": "recipes/17.html",
+      "title": "Feseekh Rolls Recipe",
+      "description": "Salt-fermented grey mullet with lemon and onion, rolled for the spring festival. Traditional recipe from Rosetta.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-18",
+      "path": "/recipes/18",
+      "file": "recipes/18.html",
+      "title": "Lablabi Chickpea Bowl Recipe",
+      "description": "Garlicky chickpea broth over torn bread, crowned with egg and harissa. Traditional recipe from Kairouan.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-19",
+      "path": "/recipes/19",
+      "file": "recipes/19.html",
+      "title": "Kebda Iskandarani Recipe",
+      "description": "Beef liver seared screaming-hot with garlic, green chilies, and cumin. Traditional recipe from Alexandria.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-20",
+      "path": "/recipes/20",
+      "file": "recipes/20.html",
+      "title": "Zaalouk Baguette Recipe",
+      "description": "Smoky eggplant-tomato zaalouk spread warm inside a crusty baguette. Traditional recipe from Rabat.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-21",
+      "path": "/recipes/21",
+      "file": "recipes/21.html",
+      "title": "Batbout Sliders Recipe",
+      "description": "Puffed mini stovetop pitas split and stuffed with spiced meat and salad. Traditional recipe from Meknes.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-22",
+      "path": "/recipes/22",
+      "file": "recipes/22.html",
+      "title": "Chakchouka Wrap Recipe",
+      "description": "Soft eggs folded through cumin-scented pepper ragout, wrapped to go. Traditional recipe from Gabès.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-23",
+      "path": "/recipes/23",
+      "file": "recipes/23.html",
+      "title": "Fried Whitebait Cornet Recipe",
+      "description": "Whole whitebait fried shatter-crisp, salted, and served in a paper cone. Traditional recipe from Bizerte.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-24",
+      "path": "/recipes/24",
+      "file": "recipes/24.html",
+      "title": "Harira Night Cup Recipe",
+      "description": "Tomato, lentil, and chickpea soup with beef and saffron, served by the cup. Traditional recipe from Marrakech.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-25",
+      "path": "/recipes/25",
+      "file": "recipes/25.html",
+      "title": "Mombar Recipe — Rice Sausage",
+      "description": "Mombar is Egyptian rice sausage. Loosely stuffed sheep casings simmer for 35–40 minutes, then are drained, dried and deep-fried for 5–6 minutes.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-26",
+      "path": "/recipes/26",
+      "file": "recipes/26.html",
+      "title": "Kaak Warka Recipe — Tunisian Almond Rings",
+      "description": "Kaak warka: rosewater pastry rings wrapped around sweet almond marzipan — Tunis celebration baking.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-27",
+      "path": "/recipes/27",
+      "file": "recipes/27.html",
+      "title": "Grilled Corn with Cumin Recipe",
+      "description": "Flame-charred corn brushed with cumin butter and a squeeze of lime. Traditional recipe from Casablanca.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-28",
+      "path": "/recipes/28",
+      "file": "recipes/28.html",
+      "title": "Douara Offal Skewers Recipe",
+      "description": "Eid skewers of tripe, lung, and heart, boiled tender then grilled with cumin. Traditional recipe from Fez.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-29",
+      "path": "/recipes/29",
+      "file": "recipes/29.html",
+      "title": "Sardine Chermoula Roll Recipe",
+      "description": "Crisp fried sardine fillets in garlicky chermoula, rolled in warm flatbread. Traditional recipe from Safi.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-30",
+      "path": "/recipes/30",
+      "file": "recipes/30.html",
+      "title": "Roasted Chestnut Cone Recipe",
+      "description": "Ember-roasted chestnuts, scored and salted, served hot in a paper cone. Traditional recipe from Blida.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-31",
+      "path": "/recipes/31",
+      "file": "recipes/31.html",
+      "title": "Chicken M’qualli with Preserved Lemon Recipe",
+      "description": "Chicken braised in saffron-turmeric gravy with preserved lemon and olives. Traditional recipe from Fez.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-32",
+      "path": "/recipes/32",
+      "file": "recipes/32.html",
+      "title": "Lamb M’hammar Recipe",
+      "description": "Lamb braised with smen and saffron, then oven-roasted to a caramel crust. Traditional recipe from Marrakech.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-33",
+      "path": "/recipes/33",
+      "file": "recipes/33.html",
+      "title": "Kefta Mkaouara Recipe",
+      "description": "Spiced meatballs in garlic-tomato sauce with eggs poached on top. Traditional recipe from Rabat.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-34",
+      "path": "/recipes/34",
+      "file": "recipes/34.html",
+      "title": "Seven-Vegetable Couscous Recipe",
+      "description": "Friday couscous heaped with seven slow-simmered vegetables and broth. Traditional recipe from Casablanca.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-35",
+      "path": "/recipes/35",
+      "file": "recipes/35.html",
+      "title": "Lamb Tangia Recipe",
+      "description": "Bone-in lamb sealed in a clay urn with saffron, smen, and preserved lemon. Traditional recipe from Marrakech.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-36",
+      "path": "/recipes/36",
+      "file": "recipes/36.html",
+      "title": "Beef Tagine with Prunes Recipe",
+      "description": "Sweet-savory beef with prunes under sesame and fried almonds. Traditional recipe from Meknes.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-37",
+      "path": "/recipes/37",
+      "file": "recipes/37.html",
+      "title": "Fish Tagine Chermoula Recipe",
+      "description": "Chermoula-marinated fish gently simmered over a bed of vegetables. Traditional recipe from Essaouira.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-38",
+      "path": "/recipes/38",
+      "file": "recipes/38.html",
+      "title": "Chicken Pastilla Recipe",
+      "description": "Warqa pie of poultry, onion-egg custard, and cinnamon almonds. Traditional recipe from Fez.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-39",
+      "path": "/recipes/39",
+      "file": "recipes/39.html",
+      "title": "Rfissa with Fenugreek Recipe",
+      "description": "Chicken, lentils, and fenugreek broth ladled over shredded msemen. Traditional recipe from Rabat.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-40",
+      "path": "/recipes/40",
+      "file": "recipes/40.html",
+      "title": "Djej Bil Zaytoun Recipe",
+      "description": "Light Algerian chicken simmered with olives in a saffron-tinged sauce. Traditional recipe from Tlemcen.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-41",
+      "path": "/recipes/41",
+      "file": "recipes/41.html",
+      "title": "Mrouzia Honey Lamb Recipe",
+      "description": "Preserve-style Eid tagine of lamb, ras el hanout, honey, and raisins. Traditional recipe from Marrakech.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-42",
+      "path": "/recipes/42",
+      "file": "recipes/42.html",
+      "title": "Chtitha Djej Recipe",
+      "description": "Chicken seared in fiery dersa — garlic, chile, and cumin — with chickpeas. Traditional recipe from Algiers.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-43",
+      "path": "/recipes/43",
+      "file": "recipes/43.html",
+      "title": "Loubia White Bean Stew Recipe",
+      "description": "White beans in a tomato-garlic sauce warmed with cumin and paprika. Traditional recipe from Oujda.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-44",
+      "path": "/recipes/44",
+      "file": "recipes/44.html",
+      "title": "Molokhia with Rabbit Recipe",
+      "description": "Chopped jute-mallow soup, glossy and green, served over rabbit. Traditional recipe from Cairo.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-45",
+      "path": "/recipes/45",
+      "file": "recipes/45.html",
+      "title": "Fasolia Green Bean Stew Recipe",
+      "description": "Green beans braised soft in tomato, with or without tender beef. Traditional recipe from Damietta.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-46",
+      "path": "/recipes/46",
+      "file": "recipes/46.html",
+      "title": "Camel Tagine Recipe — Moroccan Camel Meat Stew",
+      "description": "Camel tagine: Saharan camel meat slow-cooked with Moroccan savory spices — the deep camel-meat stew.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-47",
+      "path": "/recipes/47",
+      "file": "recipes/47.html",
+      "title": "Quince & Lamb Tagine Recipe",
+      "description": "Autumn lamb paired with honeyed quince in a warm spiced sauce. Traditional recipe from Sefrou.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-48",
+      "path": "/recipes/48",
+      "file": "recipes/48.html",
+      "title": "Artichoke & Pea Tagine Recipe",
+      "description": "Spring artichoke bottoms and peas in a light, herb-bright tagine. Traditional recipe from Kénitra.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-49",
+      "path": "/recipes/49",
+      "file": "recipes/49.html",
+      "title": "Bakoula Recipe — Mallow Salad",
+      "description": "Bakoula is a Moroccan cooked mallow salad. The greens are steamed, chopped and mashed with garlic and spices, then mixed with preserved lemon and olives.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-50",
+      "path": "/recipes/50",
+      "file": "recipes/50.html",
+      "title": "Chicken with Almonds & Eggs Recipe",
+      "description": "Celebration chicken under reduced onion sauce, fried almonds, and eggs. Traditional recipe from Tétouan.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-51",
+      "path": "/recipes/51",
+      "file": "recipes/51.html",
+      "title": "Sardine Meatball Tagine Recipe",
+      "description": "Coastal sardine kefta simmered in a tomato-chermoula sauce. Traditional recipe from Safi.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-52",
+      "path": "/recipes/52",
+      "file": "recipes/52.html",
+      "title": "Kaddid Dried Beef Couscous Recipe",
+      "description": "Couscous enriched with salt-dried kaddid beef and slow broth. Traditional recipe from Sfax.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-53",
+      "path": "/recipes/53",
+      "file": "recipes/53.html",
+      "title": "Marqa Hlowa Sweet Stew Recipe",
+      "description": "The “sweet stew” — meat with prunes, apricots, raisins, and nuts. Traditional recipe from Constantine.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-54",
+      "path": "/recipes/54",
+      "file": "recipes/54.html",
+      "title": "Stuffed Tripe Recipe — Osban Sausage",
+      "description": "Osban — tripe casings packed with rice, herbs, and chickpeas, gently simmered: the stuffed-tripe sausage of Gabès.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-55",
+      "path": "/recipes/55",
+      "file": "recipes/55.html",
+      "title": "Chakhchoukha Ravioli Stew Recipe",
+      "description": "Torn rougag flatbread soaked under a spicy lamb-and-chickpea stew. Traditional recipe from Biskra.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-56",
+      "path": "/recipes/56",
+      "file": "recipes/56.html",
+      "title": "Dfina Moroccan Jewish Stew",
+      "description": "Dfina is a Moroccan Jewish Sabbath stew of beef, chickpeas, potatoes, grain and shell-on eggs, traditionally prepared for the Sabbath midday meal.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-57",
+      "path": "/recipes/57",
+      "file": "recipes/57.html",
+      "title": "Berkoukes — Algerian Pearl Couscous Stew Recipe",
+      "description": "Berkoukes: hand-rolled semolina pearls stewed in a hearty vegetable-chickpea broth — the Algerian comfort one-pot.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-58",
+      "path": "/recipes/58",
+      "file": "recipes/58.html",
+      "title": "Lamb & Cardoon Tagine Recipe",
+      "description": "Fleshy cardoon ribs braised with lamb in a pale, lemony sauce. Traditional recipe from Azrou.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-59",
+      "path": "/recipes/59",
+      "file": "recipes/59.html",
+      "title": "Squid & Chickpea Marqa Recipe",
+      "description": "Coastal Tunisian marqa of squid and chickpeas in tomato-harissa. Traditional recipe from Tangier.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-60",
+      "path": "/recipes/60",
+      "file": "recipes/60.html",
+      "title": "Goat Tagine with Figs Recipe",
+      "description": "Goat slow-braised with dried figs and warm spices until falling apart. Traditional recipe from Beni Mellal.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-61",
+      "path": "/recipes/61",
+      "file": "recipes/61.html",
+      "title": "Shakshuka Recipe",
+      "description": "Eggs poached in a reduced tomato-pepper sauce, deepened with harissa. Traditional recipe from Tétouan.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-62",
+      "path": "/recipes/62",
+      "file": "recipes/62.html",
+      "title": "Mafroum Stuffed Potatoes Recipe",
+      "description": "Potato slices stuffed with spiced meat, fried, then braised in tomato. Traditional recipe from Tripoli.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-63",
+      "path": "/recipes/63",
+      "file": "recipes/63.html",
+      "title": "Pkaila Tunisian Jewish Stew",
+      "description": "Pkaila is a Tunisian Jewish beef and white bean stew. Spinach or chard cooks slowly in oil for 1½–2½ hours to make its dark green concentrate.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-64",
+      "path": "/recipes/64",
+      "file": "recipes/64.html",
+      "title": "Chraime Spiced Fish Recipe",
+      "description": "Firm fish steaks in a fiery red garlic-paprika sauce for the Sabbath. Traditional recipe from Tripoli.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-65",
+      "path": "/recipes/65",
+      "file": "recipes/65.html",
+      "title": "Skhina Sabbath Stew Recipe",
+      "description": "Overnight Sabbath stew with separate parcels of rice and wheat. Traditional recipe from Fez.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-66",
+      "path": "/recipes/66",
+      "file": "recipes/66.html",
+      "title": "Mina de Matza Recipe",
+      "description": "Passover pie of softened matzo layered with spinach, feta, and egg. Traditional recipe from Tangier.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-67",
+      "path": "/recipes/67",
+      "file": "recipes/67.html",
+      "title": "Boyos de Pan Recipe",
+      "description": "Paper-thin dough coiled around spinach and cheese, baked into spirals. Traditional recipe from Tétouan.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-68",
+      "path": "/recipes/68",
+      "file": "recipes/68.html",
+      "title": "Sfenj for Hanukkah Recipe",
+      "description": "Hanukkah doughnuts scented with orange zest, dipped in cinnamon honey. Traditional recipe from Marrakech.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-69",
+      "path": "/recipes/69",
+      "file": "recipes/69.html",
+      "title": "Trout with Preserved Lemon Recipe",
+      "description": "Whole trout stuffed with chermoula and preserved lemon, baked flaky. Traditional recipe from Sefrou.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-70",
+      "path": "/recipes/70",
+      "file": "recipes/70.html",
+      "title": "Couscous with Osban Recipe",
+      "description": "Steamed couscous with stuffed osban and a red tomato-harissa sauce. Traditional recipe from Djerba.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-71",
+      "path": "/recipes/71",
+      "file": "recipes/71.html",
+      "title": "Fijuelas Fried Ribbons Recipe",
+      "description": "Orange-blossom dough fork-coiled in hot oil into crisp honeyed ribbons. Traditional recipe from Casablanca.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-72",
+      "path": "/recipes/72",
+      "file": "recipes/72.html",
+      "title": "Adafina Chickpea Pot Recipe",
+      "description": "The Spanish-Sephardic overnight pot of beef, chickpeas, and eggs. Traditional recipe from Meknes.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-73",
+      "path": "/recipes/73",
+      "file": "recipes/73.html",
+      "title": "Huevos Haminados Recipe",
+      "description": "Eggs simmered overnight with onion skins for creamy, tea-brown yolks. Traditional recipe from Tangier.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-74",
+      "path": "/recipes/74",
+      "file": "recipes/74.html",
+      "title": "Lubia Black-Eyed Peas Recipe",
+      "description": "Black-eyed peas slow-cooked in a garlicky cumin-tomato sauce. Traditional recipe from Tunis.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-75",
+      "path": "/recipes/75",
+      "file": "recipes/75.html",
+      "title": "Tbikha Algerian Spring Stew",
+      "description": "Tbikha Algéroise is an Algerian spring stew of artichoke hearts, peas and split fava beans in a garlic, tomato and paprika sauce.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-76",
+      "path": "/recipes/76",
+      "file": "recipes/76.html",
+      "title": "Sfiria Chicken Croquettes Recipe",
+      "description": "Bread-and-cheese croquettes beside chicken in a cinnamon-chickpea sauce. Traditional recipe from Fez.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-77",
+      "path": "/recipes/77",
+      "file": "recipes/77.html",
+      "title": "Mouna Sweet Bread Recipe",
+      "description": "Oran’s orange-and-anise brioche, glazed and crowned with coarse sugar. Traditional recipe from Oran.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-78",
+      "path": "/recipes/78",
+      "file": "recipes/78.html",
+      "title": "Pastel de Carne Recipe",
+      "description": "Flaky meat pie of spiced beef, eggs, pine nuts, and raisins. Traditional recipe from Tétouan.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-79",
+      "path": "/recipes/79",
+      "file": "recipes/79.html",
+      "title": "Ktzitzot Fish Cakes Recipe",
+      "description": "Herbed whitefish patties fried gold, then simmered in tomato-pepper sauce. Traditional recipe from Essaouira.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-80",
+      "path": "/recipes/80",
+      "file": "recipes/80.html",
+      "title": "Marqa Batata Sweet-Sour Recipe",
+      "description": "Sweet-and-sour potato and beef stew brightened with lemon and saffron. Traditional recipe from Constantine.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-81",
+      "path": "/recipes/81",
+      "file": "recipes/81.html",
+      "title": "Dafina with Kouclas Recipe",
+      "description": "Overnight beef stew with kouclas — semolina dumplings cooked in the pot. Traditional recipe from Rabat.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-82",
+      "path": "/recipes/82",
+      "file": "recipes/82.html",
+      "title": "Fritada de Espinaca Recipe",
+      "description": "Rustic spinach-feta frittata baked until just set. Traditional recipe from Tangier.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-83",
+      "path": "/recipes/83",
+      "file": "recipes/83.html",
+      "title": "Debla Fried Roses Recipe",
+      "description": "Ribbon dough coiled into fried rosebuds, dipped in lemon-honey syrup. Traditional recipe from Tunis.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-84",
+      "path": "/recipes/84",
+      "file": "recipes/84.html",
+      "title": "Salona Sweet Fish Recipe",
+      "description": "Sweet-and-sour fish baked over caramelized onions in tamarind sauce. Traditional recipe from Alexandria.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-85",
+      "path": "/recipes/85",
+      "file": "recipes/85.html",
+      "title": "Bomba Rice Timbale Recipe",
+      "description": "A molded saffron-rice timbale layered with beef, peas, and carrots. Traditional recipe from Tétouan.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-86",
+      "path": "/recipes/86",
+      "file": "recipes/86.html",
+      "title": "Ojja with Merguez Recipe",
+      "description": "Poached eggs over a harissa tomato-pepper sauce studded with merguez. Traditional recipe from Sfax.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-87",
+      "path": "/recipes/87",
+      "file": "recipes/87.html",
+      "title": "Kaak Anise Rings Recipe",
+      "description": "Crisp, eggless aniseed rings made for dipping in mint tea. Traditional recipe from Fez.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-88",
+      "path": "/recipes/88",
+      "file": "recipes/88.html",
+      "title": "Loubia b’Dersa Recipe",
+      "description": "White beans simmered in a fiery garlic-cumin-chili dersa. Traditional recipe from Oujda.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-89",
+      "path": "/recipes/89",
+      "file": "recipes/89.html",
+      "title": "Terfess Desert Truffle Stew Recipe",
+      "description": "Wild desert truffles and beef in a delicate golden broth. Traditional recipe from Ghardaïa.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-90",
+      "path": "/recipes/90",
+      "file": "recipes/90.html",
+      "title": "Boulettes de Poisson Recipe",
+      "description": "Herbed fish balls simmered in a tomato sauce with olives. Traditional recipe from Casablanca.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-91",
+      "path": "/recipes/91",
+      "file": "recipes/91.html",
+      "title": "Harissa Paste Recipe",
+      "description": "Dried chilies, garlic, and toasted spices pounded into the ember-red base. Traditional recipe from Nabeul.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-92",
+      "path": "/recipes/92",
+      "file": "recipes/92.html",
+      "title": "Preserved Lemons Recipe",
+      "description": "Lemons cured in salt and their own juice until soft, glossy, and intense. Traditional recipe from Safi.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-93",
+      "path": "/recipes/93",
+      "file": "recipes/93.html",
+      "title": "Chermoula Marinade Recipe",
+      "description": "Cilantro, parsley, garlic, and cumin — the marinade the coast runs on. Traditional recipe from Essaouira.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-94",
+      "path": "/recipes/94",
+      "file": "recipes/94.html",
+      "title": "Ras el Hanout Blend Recipe",
+      "description": "“Top of the shop” — the many-spice blend of sweet, warm, and hot. Traditional recipe from Marrakech.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-95",
+      "path": "/recipes/95",
+      "file": "recipes/95.html",
+      "title": "Smen Aged Butter Recipe",
+      "description": "Clarified butter fermented and aged to a pungent, prized depth. Traditional recipe from Fez.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-96",
+      "path": "/recipes/96",
+      "file": "recipes/96.html",
+      "title": "Amlou Argan Spread Recipe",
+      "description": "Roasted almonds ground with toasted argan oil and honey. Traditional recipe from Agadir.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-97",
+      "path": "/recipes/97",
+      "file": "recipes/97.html",
+      "title": "Dukkah Nut Blend Recipe",
+      "description": "Toasted hazelnuts, sesame, coriander, and cumin, crushed coarse. Traditional recipe from Cairo.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-98",
+      "path": "/recipes/98",
+      "file": "recipes/98.html",
+      "title": "Tabil Tunisian Spice Recipe",
+      "description": "Coriander and caraway ground with garlic and dried chili. Traditional recipe from Tunis.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-99",
+      "path": "/recipes/99",
+      "file": "recipes/99.html",
+      "title": "Zhug Green Chili Recipe",
+      "description": "Hot green chilies blended with cilantro, cardamom, and garlic. Traditional recipe from Alexandria.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-100",
+      "path": "/recipes/100",
+      "file": "recipes/100.html",
+      "title": "Matbucha Cooked Salad Recipe",
+      "description": "Peppers and tomatoes cooked down slow into a sweet-savory dip. Traditional recipe from Tétouan.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-101",
+      "path": "/recipes/101",
+      "file": "recipes/101.html",
+      "title": "Filfel Chuma Recipe",
+      "description": "The Libyan-Jewish chili-garlic paste, heavy on garlic, warm with caraway. Traditional recipe from Tripoli.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-102",
+      "path": "/recipes/102",
+      "file": "recipes/102.html",
+      "title": "Baharat Warm Blend Recipe",
+      "description": "Toasted whole spices ground into the warm blend behind a hundred stews. Traditional recipe from Cairo.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-103",
+      "path": "/recipes/103",
+      "file": "recipes/103.html",
+      "title": "Charmoula Verte Recipe",
+      "description": "Hand-chopped green chermoula — herbs, lemon, and cumin for fish. Traditional recipe from Rabat.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-104",
+      "path": "/recipes/104",
+      "file": "recipes/104.html",
+      "title": "Torshi Pickled Turnips Recipe",
+      "description": "Turnip spears dyed neon pink by beets in a garlicky brine. Traditional recipe from Alexandria.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-105",
+      "path": "/recipes/105",
+      "file": "recipes/105.html",
+      "title": "Slata Mechouia Recipe",
+      "description": "Charred peppers, tomatoes, and garlic chopped into a smoky caraway salad. Traditional recipe from Sousse.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-106",
+      "path": "/recipes/106",
+      "file": "recipes/106.html",
+      "title": "Argan Oil Pressing Recipe",
+      "description": "Argan kernels toasted, stone-ground, and kneaded until the oil runs gold. Traditional recipe from Taroudant.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-107",
+      "path": "/recipes/107",
+      "file": "recipes/107.html",
+      "title": "Orange Blossom Water Recipe",
+      "description": "Bitter-orange blossoms slow-distilled in copper into fragrant hydrosol. Traditional recipe from Marrakech.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-108",
+      "path": "/recipes/108",
+      "file": "recipes/108.html",
+      "title": "Pickled Wild Cardoon Recipe",
+      "description": "Wild cardoon stalks parboiled in lemon water and cured in garlic brine. Traditional recipe from Meknes.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-109",
+      "path": "/recipes/109",
+      "file": "recipes/109.html",
+      "title": "Zaatar Herb Blend Recipe",
+      "description": "Wild hyssop, toasted sesame, and tart sumac whisked with sea salt. Traditional recipe from Cairo.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-110",
+      "path": "/recipes/110",
+      "file": "recipes/110.html",
+      "title": "Harissa Rose Petal Recipe",
+      "description": "Kairouan’s harissa softened with crushed rose petals and rosewater. Traditional recipe from Kairouan.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-111",
+      "path": "/recipes/111",
+      "file": "recipes/111.html",
+      "title": "Berbere-Adjacent Felfla Recipe",
+      "description": "Roasted horn peppers puréed with fenugreek, nutmeg, and garlic. Traditional recipe from Ghardaïa.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-112",
+      "path": "/recipes/112",
+      "file": "recipes/112.html",
+      "title": "Confit Garlic in Smen Recipe",
+      "description": "Garlic cloves poached impossibly low in aged smen until spoon-soft. Traditional recipe from Fez.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-113",
+      "path": "/recipes/113",
+      "file": "recipes/113.html",
+      "title": "Preserved Green Chilies Recipe",
+      "description": "Sliced green chilies brined with garlic and bay until tangy-hot. Traditional recipe from Gabès.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-114",
+      "path": "/recipes/114",
+      "file": "recipes/114.html",
+      "title": "Msir Salt-Cured Citrus Recipe",
+      "description": "Meyer lemons packed in salt and coriander for a sweeter, thinner cure. Traditional recipe from Beni Mellal.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-115",
+      "path": "/recipes/115",
+      "file": "recipes/115.html",
+      "title": "Chili Oil Zeit Har Recipe",
+      "description": "Chili flakes, garlic, and cumin steeped warm in olive oil. Traditional recipe from Sfax.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-116",
+      "path": "/recipes/116",
+      "file": "recipes/116.html",
+      "title": "Toasted Cumin Salt Recipe",
+      "description": "Kamoun wa melha — crushed toasted cumin and flaky salt for the table. Traditional recipe from Casablanca.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-117",
+      "path": "/recipes/117",
+      "file": "recipes/117.html",
+      "title": "Rose & Sesame Sprinkle Recipe",
+      "description": "Toasted sesame and crushed rose petals with salt and raw sugar. Traditional recipe from Fez.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-118",
+      "path": "/recipes/118",
+      "file": "recipes/118.html",
+      "title": "Fermented Caper Berries Recipe",
+      "description": "Caper berries lacto-fermented in a garlic-peppercorn brine. Traditional recipe from Tangier.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-119",
+      "path": "/recipes/119",
+      "file": "recipes/119.html",
+      "title": "Mint Tea Base Recipe",
+      "description": "Washed gunpowder tea simmered with spearmint and poured from on high. Traditional recipe from Marrakech.",
+      "fact_ids": []
+    },
+    {
+      "id": "recipe-120",
+      "path": "/recipes/120",
+      "file": "recipes/120.html",
+      "title": "Saffron Threads M’qualli Recipe",
+      "description": "Threads toasted brittle, ground with salt, and bloomed in hot water. Traditional recipe from Taliouine.",
+      "fact_ids": []
+    }
+  ],
+  "fanout_queries": [
+    {
+      "query": "How do Moroccan, Tunisian, Algerian, and Libyan spice blends and staples like ras el hanout, harissa, preserved lemon, and smen differ?",
+      "page_id": "index"
+    }
+  ]
+}

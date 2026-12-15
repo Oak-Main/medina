@@ -289,6 +289,7 @@
 /* Tables scroll inside the block, never the page */
 [data-block="troubleshooting"] { overflow-x: auto; }
 [data-block="troubleshooting"] table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: .9375rem; }
+[data-block="troubleshooting"] caption { padding: 0 0 .5rem; text-align: left; font-size: .8125rem; color: var(--muted-foreground); }
 [data-block="troubleshooting"] thead { background: var(--card); }
 [data-block="troubleshooting"] th, [data-block="troubleshooting"] td {
   padding: .7rem .85rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;

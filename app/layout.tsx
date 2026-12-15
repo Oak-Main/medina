@@ -23,7 +23,12 @@ const siteJsonLd = {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
+      legalName: 'Oak and Main Developers LLC',
       url: SITE_URL,
+      parentOrganization: {
+        '@type': 'Organization',
+        name: 'Oak and Main Developers LLC',
+      },
     },
     {
       '@type': 'WebSite',

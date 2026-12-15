@@ -1,0 +1,24 @@
+# The Maghreb Culinary Codex
+
+> Source-led archive of 120 North African and related regional recipe records across Moroccan, Tunisian, Algerian, Libyan, and Sephardic traditions, operated by Oak and Main Developers LLC with audited USDA FoodData Central notes, USDA FSIS food-safety temperatures, and zero fabricated star ratings.
+
+## Canonical Markdown Mirrors
+
+- [The Maghreb Culinary Codex](https://www.tasteofmedina.com/index.md) — A source-led archive of 120 North African and related regional recipe records, including street food, tagines, Sephardic traditions, and condiments.
+- [All recipe records](https://www.tasteofmedina.com/recipes.md) — Browse all 120 editorial recipe records in The Maghreb Culinary Codex.
+- [Street Food](https://www.tasteofmedina.com/categories/street-food.md) — Street Food recipe records in The Maghreb Culinary Codex, a source-led North African and related regional food archive.
+- [Tagines & Stews](https://www.tasteofmedina.com/categories/tagines-stews.md) — Tagines & Stews recipe records in The Maghreb Culinary Codex, a source-led North African and related regional food archive.
+- [Sephardic Traditions](https://www.tasteofmedina.com/categories/sephardic-traditions.md) — Sephardic Traditions recipe records in The Maghreb Culinary Codex, a source-led North African and related regional food archive.
+- [Condiments](https://www.tasteofmedina.com/categories/condiments.md) — Condiments recipe records in The Maghreb Culinary Codex, a source-led North African and related regional food archive.
+- [Editorial standards](https://www.tasteofmedina.com/editorial-standards.md) — How The Maghreb Culinary Codex presents recipe records, sources, and safety notes.
+- [Tunisian Brik](https://www.tasteofmedina.com/recipes/1.md) — Shattering malsouka folded over spiced potato, tuna, and a daringly runny egg. Traditional recipe from Tunis.
+- [Mahjouba Semolina Crêpe](https://www.tasteofmedina.com/recipes/13.md) — Mahjouba is an Algerian semolina crêpe folded around onion, tomato and harissa. The dough rests for 30 minutes. Makes 8 parcels in 1 hour 30 minutes.
+- [Chicken M'qualli with Preserved Lemon](https://www.tasteofmedina.com/recipes/31.md) — Chicken braised in saffron-turmeric gravy with preserved lemon and olives. Traditional recipe from Fez.
+- [Seven-Vegetable Couscous](https://www.tasteofmedina.com/recipes/34.md) — Friday couscous heaped with seven slow-simmered vegetables and broth. Traditional recipe from Casablanca.
+- [Chraime Spiced Fish](https://www.tasteofmedina.com/recipes/64.md) — Firm fish steaks in a fiery red garlic-paprika sauce for the Sabbath. Traditional recipe from Tripoli.
+- [Harissa — The Pepper Paste That Runs the Kitchen](https://www.tasteofmedina.com/recipes/91.md) — Dried chilies, garlic, and toasted spices pounded into the ember-red base. Traditional recipe from Nabeul.
+- [Preserved Lemons — The Jar That Seasons the Tagine Block](https://www.tasteofmedina.com/recipes/92.md) — Lemons cured in salt and their own juice until soft, glossy, and intense. Traditional recipe from Safi.
+- [Ras el Hanout — The House's Own Blend](https://www.tasteofmedina.com/recipes/94.md) — “Top of the shop” — the many-spice blend of sweet, warm, and hot. Traditional recipe from Marrakech.
+- [Smen — The Aged Butter of the Berber Pantry](https://www.tasteofmedina.com/recipes/95.md) — Clarified butter fermented and aged to a pungent, prized depth. Traditional recipe from Fez.
+
+All 120 published Maghreb Culinary Codex recipe Markdown mirrors are available at https://www.tasteofmedina.com/recipes/<id>.md (IDs 1-120) and indexed in https://www.tasteofmedina.com/sitemap.xml.

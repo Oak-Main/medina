@@ -1,7 +1,7 @@
 {
   "bundle": "ingredient-dictionary",
   "source": "USDA FoodData Central (foods/search)",
-  "fetchedAt": "2026-09-11T09:55:34.372Z",
+  "fetchedAt": "2026-09-11T20:06:54.469Z",
   "note": "Subset of the TrueAPI portfolio ingredient dictionary for medina (entries tagged in sites[]). Refresh: DICTIONARY_PATH=<updated bundle> node scripts/build-nutrition.mjs",
   "entries": {
     "active dry yeast": {
@@ -10,18 +10,8 @@
         "medina",
         "modern-heritage-kitchen"
       ],
-      "fdcId": 2575886,
-      "name": "ACTIVE DRY YEAST",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "aged smen butter": {
       "display": "aged smen butter",
@@ -45,6 +35,7 @@
         "taquiza-recipe-platform",
         "the-neon-griddle"
       ],
+      "resolved": true,
       "fdcId": 2098756,
       "name": "ALL-PURPOSE FLOUR",
       "dataType": "Branded",
@@ -59,8 +50,7 @@
         "calcium_mg": 333,
         "iron_mg": 6,
         "sodium_mg": 0
-      },
-      "resolved": true
+      }
     },
     "allspice": {
       "display": "allspice",
@@ -68,18 +58,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 2385627,
-      "name": "ALLSPICE",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sodium_mg": 2000
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "aniseed": {
       "display": "aniseed",
@@ -94,8 +74,22 @@
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2107334,
+      "name": "ARTICHOKE BOTTOMS",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 3,
+        "fat_g": 0.65,
+        "carbs_g": 9,
+        "kcal": 45,
+        "sugar_g": 1,
+        "fiber_g": 5,
+        "calcium_mg": 20,
+        "iron_mg": 0.54,
+        "sodium_mg": 289
+      }
     },
     "artichoke hearts": {
       "display": "artichoke hearts",
@@ -103,6 +97,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2412008,
       "name": "ARTICHOKE HEARTS",
       "dataType": "Branded",
@@ -118,8 +113,7 @@
         "iron_mg": 1.25,
         "potassium_mg": 375,
         "sodium_mg": 94
-      },
-      "resolved": true
+      }
     },
     "baby spinach": {
       "display": "baby spinach",
@@ -127,6 +121,7 @@
         "medina",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2470530,
       "name": "BABY SPINACH",
       "dataType": "Branded",
@@ -142,8 +137,7 @@
         "iron_mg": 2.68,
         "potassium_mg": 556,
         "sodium_mg": 77
-      },
-      "resolved": true
+      }
     },
     "baguette": {
       "display": "baguette",
@@ -152,6 +146,7 @@
         "skillet",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2629093,
       "name": "BAGUETTE",
       "dataType": "Branded",
@@ -166,8 +161,7 @@
         "calcium_mg": 36,
         "iron_mg": 2.57,
         "sodium_mg": 536
-      },
-      "resolved": true
+      }
     },
     "baking powder": {
       "display": "baking powder",
@@ -185,23 +179,8 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "fdcId": 2427024,
-      "name": "BAKING POWDER",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "potassium_mg": 0,
-        "sodium_mg": 10800
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "baking soda": {
       "display": "baking soda",
@@ -212,6 +191,7 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2131001,
       "name": "BAKING SODA",
       "dataType": "Branded",
@@ -222,16 +202,29 @@
         "carbs_g": 0,
         "kcal": 0,
         "sodium_mg": 26700
-      },
-      "resolved": true
+      }
     },
     "basmati rice": {
       "display": "basmati rice",
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2058567,
+      "name": "BASMATI RICE",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 8.89,
+        "fat_g": 0,
+        "carbs_g": 84.4,
+        "kcal": 333,
+        "sugar_g": 0,
+        "fiber_g": 2.2,
+        "calcium_mg": 0,
+        "iron_mg": 0,
+        "sodium_mg": 0
+      }
     },
     "batch chermoula paste": {
       "display": "batch chermoula paste",
@@ -255,19 +248,8 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "fdcId": 2642856,
-      "name": "BAY LEAVES",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sugar_g": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "beef": {
       "display": "beef",
@@ -279,6 +261,7 @@
         "norcook",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2056092,
       "name": "BEEF",
       "dataType": "Branded",
@@ -293,8 +276,7 @@
         "calcium_mg": 0,
         "iron_mg": 4.24,
         "sodium_mg": 212
-      },
-      "resolved": true
+      }
     },
     "beef brisket": {
       "display": "beef brisket",
@@ -304,22 +286,8 @@
         "silk-spice-archive",
         "skillet"
       ],
-      "fdcId": 2060000,
-      "name": "BEEF BRISKET",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 22.6,
-        "fat_g": 4.17,
-        "carbs_g": 1.19,
-        "kcal": 143,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 24,
-        "iron_mg": 2.14,
-        "sodium_mg": 774
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "beef brisket or chuck": {
       "display": "beef brisket or chuck",
@@ -339,8 +307,23 @@
         "skillet",
         "virality-food-app"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2705825,
+      "name": "Beef, steak, chuck",
+      "dataType": "Survey (FNDDS)",
+      "confidence": 0.5,
+      "per100g": {
+        "protein_g": 25.97,
+        "fat_g": 13.43,
+        "carbs_g": 0.21,
+        "kcal": 225,
+        "sugar_g": 0,
+        "fiber_g": 0,
+        "calcium_mg": 13,
+        "iron_mg": 3.23,
+        "potassium_mg": 308,
+        "sodium_mg": 380
+      }
     },
     "beef chuck or lamb shoulder": {
       "display": "beef chuck or lamb shoulder",
@@ -356,8 +339,23 @@
         "medina",
         "skillet"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2706153,
+      "name": "Liver, beef",
+      "dataType": "Survey (FNDDS)",
+      "confidence": 0.5,
+      "per100g": {
+        "protein_g": 26.31,
+        "fat_g": 4.64,
+        "carbs_g": 5.12,
+        "kcal": 174,
+        "sugar_g": 0,
+        "fiber_g": 0,
+        "calcium_mg": 6,
+        "iron_mg": 6.12,
+        "potassium_mg": 348,
+        "sodium_mg": 384
+      }
     },
     "beef shanks": {
       "display": "beef shanks",
@@ -393,6 +391,7 @@
         "medina",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2079108,
       "name": "BELL PEPPERS",
       "dataType": "Branded",
@@ -407,8 +406,7 @@
         "calcium_mg": 0,
         "iron_mg": 0.42,
         "sodium_mg": 0
-      },
-      "resolved": true
+      }
     },
     "berkoukes or moghrabieh-size semolina pearls": {
       "display": "berkoukes or moghrabieh-size semolina pearls",
@@ -440,22 +438,8 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "fdcId": 2157235,
-      "name": "BLACK PEPPER",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 167,
-        "kcal": 0,
-        "sugar_g": 0,
-        "fiber_g": 41.7,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "black peppercorns": {
       "display": "black peppercorns",
@@ -467,19 +451,8 @@
         "skillet",
         "taquiza-recipe-platform"
       ],
-      "fdcId": 2546173,
-      "name": "BLACK PEPPERCORNS",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sugar_g": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "black tea": {
       "display": "black tea",
@@ -497,23 +470,8 @@
         "modern-heritage-kitchen",
         "skillet"
       ],
-      "fdcId": 2399834,
-      "name": "BLANCHED ALMOND MEAL FLOUR, BLANCHED ALMOND",
-      "dataType": "Branded",
-      "confidence": 0.72,
-      "per100g": {
-        "protein_g": 21.4,
-        "fat_g": 53.6,
-        "carbs_g": 17.9,
-        "kcal": 643,
-        "sugar_g": 3.57,
-        "fiber_g": 10.7,
-        "calcium_mg": 236,
-        "iron_mg": 3.29,
-        "potassium_mg": 661,
-        "sodium_mg": 18
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "bodies cut into rings and tentacles separated": {
       "display": "bodies cut into rings and tentacles separated",
@@ -532,23 +490,8 @@
         "silk-spice-archive",
         "skillet"
       ],
-      "fdcId": 171662,
-      "name": "Cereals, oats, instant, fortified, plain, prepared with water (boiling water added or microwaved)",
-      "dataType": "SR Legacy",
-      "confidence": 0.73,
-      "per100g": {
-        "sugar_g": 0.46,
-        "calcium_mg": 80,
-        "potassium_mg": 61,
-        "fat_g": 1.36,
-        "carbs_g": 11.7,
-        "kcal": 68,
-        "fiber_g": 1.7,
-        "iron_mg": 5.96,
-        "sodium_mg": 49,
-        "protein_g": 2.37
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "boiling water to cover": {
       "display": "Boiling water to cover",
@@ -608,17 +551,8 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "fdcId": 2290286,
-      "name": "BREADCRUMBS, ORIGINAL",
-      "dataType": "Branded",
-      "confidence": 0.9,
-      "per100g": {
-        "fat_g": 0,
-        "kcal": 0,
-        "calcium_mg": 0,
-        "iron_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "brown lentils": {
       "display": "brown lentils",
@@ -627,6 +561,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2544901,
       "name": "BROWN LENTILS",
       "dataType": "Branded",
@@ -642,8 +577,7 @@
         "iron_mg": 6.5,
         "potassium_mg": 676,
         "sodium_mg": 0
-      },
-      "resolved": true
+      }
     },
     "brown or green lentils": {
       "display": "brown or green lentils",
@@ -678,6 +612,7 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2542726,
       "name": "BUTTER",
       "dataType": "Branded",
@@ -688,8 +623,7 @@
         "carbs_g": 0,
         "kcal": 714,
         "sodium_mg": 0
-      },
-      "resolved": true
+      }
     },
     "butter and olive oil combined": {
       "display": "butter and olive oil combined",
@@ -740,23 +674,8 @@
         "skillet",
         "virality-food-app"
       ],
-      "fdcId": 170392,
-      "name": "Cabbage, kimchi",
-      "dataType": "SR Legacy",
-      "confidence": 0.9,
-      "per100g": {
-        "fat_g": 0.5,
-        "carbs_g": 2.4,
-        "kcal": 15,
-        "sugar_g": 1.06,
-        "calcium_mg": 33,
-        "potassium_mg": 151,
-        "protein_g": 1.1,
-        "fiber_g": 1.6,
-        "iron_mg": 2.5,
-        "sodium_mg": 498
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "canned diced tomatoes": {
       "display": "canned diced tomatoes",
@@ -787,19 +706,8 @@
         "norcook",
         "skillet"
       ],
-      "fdcId": 2670757,
-      "name": "CARAWAY",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sugar_g": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "caraway seeds": {
       "display": "caraway seeds",
@@ -808,26 +716,30 @@
         "norcook",
         "skillet"
       ],
-      "fdcId": 579075,
-      "name": "CARAWAY SEEDS",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "fat_g": 0,
-        "carbs_g": 0,
-        "sodium_mg": 0,
-        "protein_g": 0,
-        "kcal": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "cardamom pods": {
       "display": "cardamom pods",
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 170919,
+      "name": "Spices, cardamom",
+      "dataType": "SR Legacy",
+      "confidence": 0.5,
+      "per100g": {
+        "iron_mg": 14,
+        "sodium_mg": 18,
+        "protein_g": 10.8,
+        "fat_g": 6.7,
+        "carbs_g": 68.5,
+        "kcal": 311,
+        "calcium_mg": 383,
+        "potassium_mg": 1120,
+        "fiber_g": 28
+      }
     },
     "cardamom seeds": {
       "display": "cardamom seeds",
@@ -835,8 +747,22 @@
         "medina",
         "skillet"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 170919,
+      "name": "Spices, cardamom",
+      "dataType": "SR Legacy",
+      "confidence": 0.5,
+      "per100g": {
+        "iron_mg": 14,
+        "sodium_mg": 18,
+        "protein_g": 10.8,
+        "fat_g": 6.7,
+        "carbs_g": 68.5,
+        "kcal": 311,
+        "calcium_mg": 383,
+        "potassium_mg": 1120,
+        "fiber_g": 28
+      }
     },
     "carrots": {
       "display": "carrots",
@@ -850,8 +776,23 @@
         "skillet",
         "the-neon-griddle"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2413282,
+      "name": "CARROTS",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 1.28,
+        "fat_g": 0,
+        "carbs_g": 8.97,
+        "kcal": 38,
+        "sugar_g": 6.41,
+        "fiber_g": 2.6,
+        "calcium_mg": 26,
+        "iron_mg": 0.51,
+        "potassium_mg": 321,
+        "sodium_mg": 77
+      }
     },
     "cayenne": {
       "display": "cayenne",
@@ -874,22 +815,8 @@
         "skillet",
         "Soup-Imitation"
       ],
-      "fdcId": 1888487,
-      "name": "CAYENNE PEPPER",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 100,
-        "kcal": 0,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "cayenne pepper or sweet paprika": {
       "display": "cayenne pepper or sweet paprika",
@@ -907,6 +834,7 @@
         "modern-heritage-kitchen",
         "the-neon-griddle"
       ],
+      "resolved": true,
       "fdcId": 447185,
       "name": "CELERY",
       "dataType": "Branded",
@@ -921,8 +849,7 @@
         "sugar_g": 1.82,
         "fiber_g": 1.8,
         "sodium_mg": 105
-      },
-      "resolved": true
+      }
     },
     "celery stalks": {
       "display": "celery stalks",
@@ -930,6 +857,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2145570,
       "name": "CELERY HEARTS STALKS",
       "dataType": "Branded",
@@ -944,8 +872,7 @@
         "calcium_mg": 36,
         "iron_mg": 0.33,
         "sodium_mg": 91
-      },
-      "resolved": true
+      }
     },
     "chermoula": {
       "display": "chermoula",
@@ -982,6 +909,7 @@
         "taquiza-recipe-platform",
         "the-neon-griddle"
       ],
+      "resolved": true,
       "fdcId": 2126401,
       "name": "CHICKEN STOCK",
       "dataType": "Branded",
@@ -997,8 +925,7 @@
         "iron_mg": 0,
         "potassium_mg": 122,
         "sodium_mg": 212
-      },
-      "resolved": true
+      }
     },
     "chicken thighs": {
       "display": "chicken thighs",
@@ -1009,8 +936,19 @@
         "skillet",
         "virality-food-app"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2100593,
+      "name": "CHICKEN THIGHS",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 16.1,
+        "fat_g": 16.1,
+        "carbs_g": 0,
+        "kcal": 241,
+        "iron_mg": 0.64,
+        "sodium_mg": 67
+      }
     },
     "chickpeas": {
       "display": "chickpeas",
@@ -1021,6 +959,7 @@
         "skillet",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2068232,
       "name": "CHICKPEAS",
       "dataType": "Branded",
@@ -1036,8 +975,7 @@
         "iron_mg": 1.15,
         "potassium_mg": 248,
         "sodium_mg": 232
-      },
-      "resolved": true
+      }
     },
     "chili powder": {
       "display": "chili powder",
@@ -1066,23 +1004,8 @@
         "medina",
         "modern-heritage-kitchen"
       ],
-      "fdcId": 2603742,
-      "name": "CHOPPED CILANTRO",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 11.1,
-        "carbs_g": 22.2,
-        "kcal": 222,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "potassium_mg": 0,
-        "sodium_mg": 1000
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "chopped cilantro and parsley": {
       "display": "chopped cilantro and parsley",
@@ -1114,23 +1037,8 @@
         "medina",
         "modern-heritage-kitchen"
       ],
-      "fdcId": 2603743,
-      "name": "CHOPPED PARSLEY",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 11.1,
-        "carbs_g": 0,
-        "kcal": 111,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "potassium_mg": 0,
-        "sodium_mg": 667
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "chopped parsley and cilantro": {
       "display": "chopped parsley and cilantro",
@@ -1154,6 +1062,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2705825,
       "name": "Beef, steak, chuck",
       "dataType": "Survey (FNDDS)",
@@ -1169,8 +1078,7 @@
         "iron_mg": 3.23,
         "potassium_mg": 308,
         "sodium_mg": 380
-      },
-      "resolved": true
+      }
     },
     "chunked": {
       "display": "chunked",
@@ -1209,23 +1117,8 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "fdcId": 2670917,
-      "name": "CINNAMON",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "potassium_mg": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "cinnamon powder": {
       "display": "cinnamon powder",
@@ -1257,19 +1150,8 @@
         "modern-heritage-kitchen",
         "silk-spice-archive"
       ],
-      "fdcId": 2127959,
-      "name": "CINNAMON STICKS",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sugar_g": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "cleaned common mallow leaves": {
       "display": "cleaned common mallow leaves",
@@ -1301,6 +1183,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 766282,
       "name": "CLEANED SQUID",
       "dataType": "Branded",
@@ -1316,8 +1199,7 @@
         "iron_mg": 0.68,
         "potassium_mg": 246,
         "sodium_mg": 45
-      },
-      "resolved": true
+      }
     },
     "coarse dried red chili flakes": {
       "display": "coarse dried red chili flakes",
@@ -1351,6 +1233,7 @@
         "modern-heritage-kitchen",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2667615,
       "name": "COARSE SEA SALT",
       "dataType": "Branded",
@@ -1361,8 +1244,7 @@
         "carbs_g": 0,
         "kcal": 0,
         "sodium_mg": 38700
-      },
-      "resolved": true
+      }
     },
     "cod/halibut fillets": {
       "display": "cod/halibut fillets",
@@ -1435,23 +1317,8 @@
         "medina",
         "virality-food-app"
       ],
-      "fdcId": 2525332,
-      "name": "APRICOT & CORIANDER SAUCE, APRICOT & CORIANDER",
-      "dataType": "Branded",
-      "confidence": 1.21,
-      "per100g": {
-        "protein_g": 1.56,
-        "fat_g": 4.69,
-        "carbs_g": 14.1,
-        "kcal": 94,
-        "sugar_g": 9.38,
-        "fiber_g": 1.6,
-        "calcium_mg": 31,
-        "iron_mg": 0.56,
-        "potassium_mg": 109,
-        "sodium_mg": 172
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "coriander powder": {
       "display": "coriander powder",
@@ -1459,23 +1326,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 2670741,
-      "name": "CORIANDER POWDER",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "potassium_mg": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "coriander seeds": {
       "display": "coriander seeds",
@@ -1484,22 +1336,8 @@
         "medina",
         "silk-spice-archive"
       ],
-      "fdcId": 1957400,
-      "name": "CORIANDER SEEDS",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 20,
-        "fat_g": 20,
-        "carbs_g": 20,
-        "kcal": 340,
-        "sugar_g": 0,
-        "fiber_g": 40,
-        "calcium_mg": 600,
-        "iron_mg": 7.2,
-        "sodium_mg": 40
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "cornstarch": {
       "display": "cornstarch",
@@ -1515,6 +1353,7 @@
         "taquiza-recipe-platform",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 169698,
       "name": "Cornstarch",
       "dataType": "SR Legacy",
@@ -1530,8 +1369,7 @@
         "fiber_g": 0.9,
         "iron_mg": 0.47,
         "sodium_mg": 9
-      },
-      "resolved": true
+      }
     },
     "couscous": {
       "display": "couscous",
@@ -1539,6 +1377,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2388834,
       "name": "COUSCOUS",
       "dataType": "Branded",
@@ -1554,8 +1393,7 @@
         "iron_mg": 2.22,
         "potassium_mg": 189,
         "sodium_mg": 0
-      },
-      "resolved": true
+      }
     },
     "crumbled feta cheese": {
       "display": "crumbled feta cheese",
@@ -1563,6 +1401,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2602114,
       "name": "CRUMBLED FETA CHEESE",
       "dataType": "Branded",
@@ -1578,8 +1417,7 @@
         "iron_mg": 0,
         "potassium_mg": 125,
         "sodium_mg": 643
-      },
-      "resolved": true
+      }
     },
     "crumbled feta or grated cheese": {
       "display": "crumbled feta or grated cheese",
@@ -1595,22 +1433,8 @@
         "medina",
         "modern-heritage-kitchen"
       ],
-      "fdcId": 737288,
-      "name": "CRUSHED RED PEPPER",
-      "dataType": "Branded",
-      "confidence": 0.86,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 55.6,
-        "kcal": 278,
-        "sugar_g": 0,
-        "fiber_g": 55.6,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "crushed tomatoes": {
       "display": "crushed tomatoes",
@@ -1620,6 +1444,7 @@
         "silk-spice-archive",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 1935808,
       "name": "CRUSHED TOMATOES",
       "dataType": "Branded",
@@ -1634,8 +1459,7 @@
         "calcium_mg": 0,
         "iron_mg": 0.58,
         "sodium_mg": 16
-      },
-      "resolved": true
+      }
     },
     "crusty fresh baguettes": {
       "display": "crusty fresh baguettes",
@@ -1650,8 +1474,21 @@
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2053314,
+      "name": "CULINARY ARGAN OIL",
+      "dataType": "Branded",
+      "confidence": 0.5,
+      "per100g": {
+        "protein_g": 0,
+        "fat_g": 100,
+        "carbs_g": 0,
+        "kcal": 900,
+        "sugar_g": 0,
+        "fiber_g": 0,
+        "potassium_mg": 0,
+        "sodium_mg": 0
+      }
     },
     "cultivated cardoon stalks": {
       "display": "cultivated cardoon stalks",
@@ -1673,8 +1510,23 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 170923,
+      "name": "Spices, cumin seed",
+      "dataType": "SR Legacy",
+      "confidence": 0.9,
+      "per100g": {
+        "protein_g": 17.8,
+        "fiber_g": 10.5,
+        "iron_mg": 66.4,
+        "sodium_mg": 168,
+        "fat_g": 22.3,
+        "carbs_g": 44.2,
+        "kcal": 375,
+        "calcium_mg": 931,
+        "potassium_mg": 1790,
+        "sugar_g": 2.25
+      }
     },
     "cumin and harissa": {
       "display": "cumin and harissa",
@@ -1691,39 +1543,53 @@
         "medina",
         "modern-heritage-kitchen"
       ],
-      "fdcId": 2427784,
-      "name": "CUMIN SEEDS GRINDER REFILL, CUMIN SEEDS",
-      "dataType": "Branded",
-      "confidence": 0.89,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 133,
-        "kcal": 0,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "potassium_mg": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "dried apricots": {
       "display": "dried apricots",
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2057431,
+      "name": "DRIED APRICOTS",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 2.7,
+        "fat_g": 0,
+        "carbs_g": 62.2,
+        "kcal": 243,
+        "sugar_g": 54,
+        "fiber_g": 8.1,
+        "calcium_mg": 54,
+        "iron_mg": 2.92,
+        "sodium_mg": 27
+      }
     },
     "dried black-eyed peas": {
       "display": "dried black-eyed peas",
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2495062,
+      "name": "BLACK-EYED PEAS BEANS, BLACK-EYED PEAS",
+      "dataType": "Branded",
+      "confidence": 0.81,
+      "per100g": {
+        "protein_g": 23.5,
+        "fat_g": 0.98,
+        "carbs_g": 60.8,
+        "kcal": 333,
+        "sugar_g": 7.84,
+        "fiber_g": 9.8,
+        "calcium_mg": 118,
+        "iron_mg": 8.24,
+        "potassium_mg": 1120,
+        "sodium_mg": 20
+      }
     },
     "dried cannellini or navy beans": {
       "display": "dried cannellini or navy beans",
@@ -1749,23 +1615,8 @@
         "hongkitchen",
         "medina"
       ],
-      "fdcId": 2426703,
-      "name": "DRIED FIGS",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 14.3,
-        "fat_g": 0,
-        "carbs_g": 28.6,
-        "kcal": 107,
-        "sugar_g": 21.4,
-        "fiber_g": 3.6,
-        "calcium_mg": 93,
-        "iron_mg": 0.64,
-        "potassium_mg": 336,
-        "sodium_mg": 18
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "dried garlic powder": {
       "display": "dried garlic powder",
@@ -1834,8 +1685,23 @@
         "norcook",
         "taquiza-recipe-platform"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 170938,
+      "name": "Spices, thyme, dried",
+      "dataType": "SR Legacy",
+      "confidence": 0.5,
+      "per100g": {
+        "fat_g": 7.43,
+        "carbs_g": 63.9,
+        "kcal": 276,
+        "calcium_mg": 1890,
+        "potassium_mg": 814,
+        "protein_g": 9.11,
+        "iron_mg": 124,
+        "sodium_mg": 55,
+        "fiber_g": 37,
+        "sugar_g": 1.71
+      }
     },
     "dried white beans": {
       "display": "dried white beans",
@@ -1884,8 +1750,23 @@
         "norcook",
         "skillet"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 175043,
+      "name": "Leavening agents, yeast, baker's, active dry",
+      "dataType": "SR Legacy",
+      "confidence": 0.5,
+      "per100g": {
+        "fat_g": 7.61,
+        "carbs_g": 41.2,
+        "kcal": 325,
+        "calcium_mg": 30,
+        "potassium_mg": 955,
+        "protein_g": 40.4,
+        "fiber_g": 26.9,
+        "iron_mg": 2.17,
+        "sodium_mg": 51,
+        "sugar_g": 0
+      }
     },
     "egg": {
       "display": "egg",
@@ -1898,22 +1779,8 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "fdcId": 2575290,
-      "name": "EGG",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 6.41,
-        "fat_g": 28.8,
-        "carbs_g": 57.7,
-        "kcal": 513,
-        "sugar_g": 54.5,
-        "fiber_g": 3.2,
-        "calcium_mg": 128,
-        "iron_mg": 0,
-        "sodium_mg": 176
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "egg wash": {
       "display": "egg wash",
@@ -1934,6 +1801,7 @@
         "norcook",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 748236,
       "name": "Eggs, Grade A, Large, egg yolk",
       "dataType": "Foundation",
@@ -1943,8 +1811,7 @@
         "protein_g": 16.2,
         "carbs_g": 1.02,
         "kcal": 334
-      },
-      "resolved": true
+      }
     },
     "eggplant": {
       "display": "eggplant",
@@ -1953,23 +1820,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 2710049,
-      "name": "Eggplant dip",
-      "dataType": "Survey (FNDDS)",
-      "confidence": 0.9,
-      "per100g": {
-        "protein_g": 4.8,
-        "fat_g": 14.98,
-        "carbs_g": 8.15,
-        "kcal": 183,
-        "sugar_g": 2.81,
-        "fiber_g": 3.9,
-        "calcium_mg": 35,
-        "iron_mg": 1.69,
-        "potassium_mg": 264,
-        "sodium_mg": 209
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "eggs": {
       "display": "eggs",
@@ -1986,22 +1838,8 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "fdcId": 2498468,
-      "name": "EGGS",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 3.57,
-        "fat_g": 35.7,
-        "carbs_g": 57.1,
-        "kcal": 571,
-        "sugar_g": 53.6,
-        "fiber_g": 0,
-        "calcium_mg": 71,
-        "iron_mg": 1.29,
-        "sodium_mg": 107
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "eggs in shell": {
       "display": "eggs in shell",
@@ -2040,8 +1878,18 @@
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2523973,
+      "name": "EXTRA VIRGIN OLIVE OIL",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 0,
+        "fat_g": 93.3,
+        "carbs_g": 0,
+        "kcal": 800,
+        "sodium_mg": 0
+      }
     },
     "extra virgin olive oil for brushing": {
       "display": "extra virgin olive oil for brushing",
@@ -2065,8 +1913,22 @@
         "medina",
         "skillet"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2170716,
+      "name": "FENUGREEK SEEDS (METHI)",
+      "dataType": "Branded",
+      "confidence": 0.89,
+      "per100g": {
+        "protein_g": 27.3,
+        "fat_g": 9.09,
+        "carbs_g": 54.6,
+        "kcal": 327,
+        "sugar_g": 0,
+        "fiber_g": 27.3,
+        "calcium_mg": 182,
+        "iron_mg": 32.7,
+        "sodium_mg": 64
+      }
     },
     "feta cheese": {
       "display": "feta cheese",
@@ -2075,6 +1937,7 @@
         "skillet",
         "the-neon-griddle"
       ],
+      "resolved": true,
       "fdcId": 453820,
       "name": "FETA CHEESE",
       "dataType": "Branded",
@@ -2089,8 +1952,7 @@
         "sugar_g": 0,
         "sodium_mg": 1140,
         "carbs_g": 3.57
-      },
-      "resolved": true
+      }
     },
     "feta cheese crumbled": {
       "display": "feta cheese crumbled",
@@ -2120,17 +1982,8 @@
         "silk-spice-archive",
         "skillet"
       ],
-      "fdcId": 554484,
-      "name": "FINE SEMOLINA",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 11,
-        "fat_g": 1.1,
-        "carbs_g": 73.1,
-        "kcal": 1500
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "firm fish fillets or steaks": {
       "display": "firm fish fillets or steaks",
@@ -2181,6 +2034,7 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2671058,
       "name": "FLOUR",
       "dataType": "Branded",
@@ -2192,8 +2046,7 @@
         "kcal": 333,
         "iron_mg": 3.6,
         "sodium_mg": 0
-      },
-      "resolved": true
+      }
     },
     "flour mixed with 2 tbsp water": {
       "display": "flour mixed with 2 tbsp water",
@@ -2213,6 +2066,7 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2418476,
       "name": "FLOUR TORTILLAS",
       "dataType": "Branded",
@@ -2226,8 +2080,7 @@
         "fiber_g": 5.9,
         "iron_mg": 0,
         "sodium_mg": 765
-      },
-      "resolved": true
+      }
     },
     "food-grade edible land snails": {
       "display": "food-grade edible land snails",
@@ -2292,8 +2145,22 @@
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 522116,
+      "name": "FRESH EGGS",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "carbs_g": 0,
+        "fiber_g": 0,
+        "protein_g": 13.6,
+        "fat_g": 9.09,
+        "kcal": 136,
+        "calcium_mg": 56800,
+        "iron_mg": 2.27,
+        "potassium_mg": 139,
+        "sodium_mg": 136
+      }
     },
     "fresh flat-leaf parsley": {
       "display": "fresh flat-leaf parsley",
@@ -2360,23 +2227,8 @@
         "silk-spice-archive",
         "the-neon-griddle"
       ],
-      "fdcId": 167802,
-      "name": "Lemon juice from concentrate, bottled, REAL LEMON",
-      "dataType": "SR Legacy",
-      "confidence": 0.74,
-      "per100g": {
-        "fat_g": 0.07,
-        "carbs_g": 5.66,
-        "kcal": 17,
-        "sugar_g": 1.59,
-        "calcium_mg": 9,
-        "potassium_mg": 109,
-        "protein_g": 0.47,
-        "fiber_g": 0.7,
-        "iron_mg": 0.06,
-        "sodium_mg": 26
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "fresh loaves of egyptian baladi bread or pita": {
       "display": "fresh loaves of Egyptian Baladi Bread or pita",
@@ -2443,6 +2295,7 @@
         "medina",
         "silk-spice-archive"
       ],
+      "resolved": true,
       "fdcId": 2078167,
       "name": "FRESH SPINACH",
       "dataType": "Branded",
@@ -2457,8 +2310,7 @@
         "calcium_mg": 94,
         "iron_mg": 3.18,
         "sodium_mg": 76
-      },
-      "resolved": true
+      }
     },
     "fresh squid": {
       "display": "fresh squid",
@@ -2482,8 +2334,22 @@
         "medina",
         "the-neon-griddle"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 173470,
+      "name": "Thyme, fresh",
+      "dataType": "SR Legacy",
+      "confidence": 0.5,
+      "per100g": {
+        "protein_g": 5.56,
+        "fiber_g": 14,
+        "iron_mg": 17.4,
+        "sodium_mg": 9,
+        "fat_g": 1.68,
+        "carbs_g": 24.4,
+        "kcal": 101,
+        "calcium_mg": 405,
+        "potassium_mg": 609
+      }
     },
     "fresh water": {
       "display": "fresh water",
@@ -2553,19 +2419,8 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "fdcId": 1662203,
-      "name": "GARLIC",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 33.3,
-        "kcal": 167,
-        "calcium_mg": 667,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "garlic cloves": {
       "display": "garlic cloves",
@@ -2591,18 +2446,8 @@
         "taquiza-recipe-platform",
         "virality-food-app"
       ],
-      "fdcId": 2493482,
-      "name": "GARLIC POWDER",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 125,
-        "kcal": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "ghee": {
       "display": "ghee",
@@ -2611,18 +2456,8 @@
         "skillet",
         "the-neon-griddle"
       ],
-      "fdcId": 2171007,
-      "name": "GHEE",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 100,
-        "carbs_g": 0,
-        "kcal": 929,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "ghee or coconut oil": {
       "display": "ghee or coconut oil",
@@ -2670,6 +2505,7 @@
         "silk-spice-archive",
         "the-neon-griddle"
       ],
+      "resolved": true,
       "fdcId": 2126806,
       "name": "GRANULATED SUGAR",
       "dataType": "Branded",
@@ -2685,8 +2521,7 @@
         "iron_mg": 0,
         "potassium_mg": 0,
         "sodium_mg": 0
-      },
-      "resolved": true
+      }
     },
     "grated parmesan": {
       "display": "grated Parmesan",
@@ -2694,8 +2529,23 @@
         "gochujang",
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 171247,
+      "name": "Cheese, parmesan, grated",
+      "dataType": "SR Legacy",
+      "confidence": 0.5,
+      "per100g": {
+        "fat_g": 27.8,
+        "carbs_g": 13.9,
+        "kcal": 420,
+        "sugar_g": 0.07,
+        "calcium_mg": 853,
+        "potassium_mg": 180,
+        "protein_g": 28.4,
+        "iron_mg": 0.49,
+        "sodium_mg": 1800,
+        "fiber_g": 0
+      }
     },
     "grated tomatoes": {
       "display": "grated tomatoes",
@@ -2720,6 +2570,7 @@
         "modern-heritage-kitchen",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2009385,
       "name": "GREEN BEANS",
       "dataType": "Branded",
@@ -2734,8 +2585,7 @@
         "calcium_mg": 17,
         "iron_mg": 0,
         "sodium_mg": 317
-      },
-      "resolved": true
+      }
     },
     "green bell pepper": {
       "display": "green bell pepper",
@@ -2755,6 +2605,7 @@
         "modern-heritage-kitchen",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2340426,
       "name": "GREEN OLIVES",
       "dataType": "Branded",
@@ -2770,8 +2621,7 @@
         "iron_mg": 0,
         "potassium_mg": 0,
         "sodium_mg": 1130
-      },
-      "resolved": true
+      }
     },
     "green tea leaves": {
       "display": "green tea leaves",
@@ -2803,6 +2653,7 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 1942314,
       "name": "GROUND BEEF",
       "dataType": "Branded",
@@ -2815,8 +2666,7 @@
         "calcium_mg": 18,
         "iron_mg": 1.61,
         "sodium_mg": 67
-      },
-      "resolved": true
+      }
     },
     "ground beef or a beef/lamb blend": {
       "display": "ground beef or a beef/lamb blend",
@@ -2841,22 +2691,8 @@
         "kbbqguide",
         "medina"
       ],
-      "fdcId": 2072044,
-      "name": "GROUND BLACK PEPPER",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "ground caraway": {
       "display": "ground caraway",
@@ -2894,23 +2730,8 @@
         "modern-heritage-kitchen",
         "silk-spice-archive"
       ],
-      "fdcId": 2386195,
-      "name": "GROUND CINNAMON",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 125,
-        "kcal": 0,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 1250,
-        "iron_mg": 12.5,
-        "potassium_mg": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "ground cloves": {
       "display": "ground cloves",
@@ -2919,18 +2740,8 @@
         "modern-heritage-kitchen",
         "norcook"
       ],
-      "fdcId": 579072,
-      "name": "GROUND CLOVES",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "fat_g": 0,
-        "carbs_g": 0,
-        "sodium_mg": 0,
-        "protein_g": 0,
-        "kcal": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "ground coriander": {
       "display": "ground coriander",
@@ -2940,19 +2751,8 @@
         "silk-spice-archive",
         "taquiza-recipe-platform"
       ],
-      "fdcId": 2670940,
-      "name": "GROUND CORIANDER",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sugar_g": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "ground cumin": {
       "display": "ground cumin",
@@ -2963,22 +2763,8 @@
         "Soup-Imitation",
         "taquiza-recipe-platform"
       ],
-      "fdcId": 733462,
-      "name": "GROUND CUMIN",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 50,
-        "kcal": 500,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 1000,
-        "iron_mg": 54,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "ground fennel": {
       "display": "ground fennel",
@@ -2993,8 +2779,23 @@
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 1126840,
+      "name": "FENUGREEK SEED GROUND ORGANIC SPICES",
+      "dataType": "Branded",
+      "confidence": 0.74,
+      "per100g": {
+        "protein_g": 27,
+        "fat_g": 0,
+        "carbs_g": 54,
+        "kcal": 270,
+        "sugar_g": 0,
+        "fiber_g": 27,
+        "calcium_mg": 189,
+        "iron_mg": 33.5,
+        "potassium_mg": 757,
+        "sodium_mg": 0
+      }
     },
     "ground ginger": {
       "display": "ground ginger",
@@ -3004,8 +2805,23 @@
         "modern-heritage-kitchen",
         "norcook"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 170926,
+      "name": "Spices, ginger, ground",
+      "dataType": "SR Legacy",
+      "confidence": 0.5,
+      "per100g": {
+        "sugar_g": 3.39,
+        "protein_g": 8.98,
+        "fiber_g": 14.1,
+        "iron_mg": 19.8,
+        "sodium_mg": 27,
+        "fat_g": 4.24,
+        "carbs_g": 71.6,
+        "kcal": 335,
+        "calcium_mg": 114,
+        "potassium_mg": 1320
+      }
     },
     "ground mace": {
       "display": "ground mace",
@@ -3013,8 +2829,22 @@
         "Bangersandmash",
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 170927,
+      "name": "Spices, mace, ground",
+      "dataType": "SR Legacy",
+      "confidence": 0.5,
+      "per100g": {
+        "iron_mg": 13.9,
+        "protein_g": 6.71,
+        "sodium_mg": 80,
+        "fat_g": 32.4,
+        "carbs_g": 50.5,
+        "kcal": 475,
+        "calcium_mg": 252,
+        "potassium_mg": 463,
+        "fiber_g": 20.2
+      }
     },
     "ground nutmeg": {
       "display": "ground nutmeg",
@@ -3022,18 +2852,8 @@
         "medina",
         "norcook"
       ],
-      "fdcId": 384464,
-      "name": "GROUND NUTMEG",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "fat_g": 0,
-        "carbs_g": 0,
-        "sodium_mg": 0,
-        "protein_g": 0,
-        "kcal": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "ground sumac": {
       "display": "ground sumac",
@@ -3050,23 +2870,8 @@
         "silk-spice-archive",
         "taquiza-recipe-platform"
       ],
-      "fdcId": 2603028,
-      "name": "GROUND TURMERIC",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "potassium_mg": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "grouper": {
       "display": "grouper",
@@ -3083,6 +2888,7 @@
         "modern-heritage-kitchen",
         "norcook"
       ],
+      "resolved": true,
       "fdcId": 2100197,
       "name": "HALIBUT",
       "dataType": "Branded",
@@ -3097,8 +2903,7 @@
         "calcium_mg": 24,
         "iron_mg": 1.06,
         "sodium_mg": 53
-      },
-      "resolved": true
+      }
     },
     "hard-boiled eggs": {
       "display": "hard-boiled eggs",
@@ -3109,6 +2914,7 @@
         "skillet",
         "the-neon-griddle"
       ],
+      "resolved": true,
       "fdcId": 2677959,
       "name": "HARD-BOILED EGGS",
       "dataType": "Branded",
@@ -3124,8 +2930,7 @@
         "iron_mg": 1.23,
         "potassium_mg": 80,
         "sodium_mg": 125
-      },
-      "resolved": true
+      }
     },
     "hard-boiled eggs for garnish": {
       "display": "hard-boiled eggs for garnish",
@@ -3140,8 +2945,23 @@
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2452002,
+      "name": "HARD-COOKED EGGS",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 13.6,
+        "fat_g": 9.09,
+        "carbs_g": 0,
+        "kcal": 136,
+        "sugar_g": 0,
+        "fiber_g": 0,
+        "calcium_mg": 45,
+        "iron_mg": 1.64,
+        "potassium_mg": 0,
+        "sodium_mg": 136
+      }
     },
     "harissa": {
       "display": "harissa",
@@ -3157,18 +2977,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 2546030,
-      "name": "HARISSA PASTE, HARISSA",
-      "dataType": "Branded",
-      "confidence": 0.9,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 16.7,
-        "kcal": 83,
-        "sodium_mg": 583
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "harissa paste and fresh baguettes for serving": {
       "display": "Harissa paste and fresh baguettes for serving",
@@ -3231,6 +3041,7 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 169640,
       "name": "Honey",
       "dataType": "SR Legacy",
@@ -3246,8 +3057,7 @@
         "calcium_mg": 6,
         "potassium_mg": 52,
         "sugar_g": 82.1
-      },
-      "resolved": true
+      }
     },
     "honey or date syrup": {
       "display": "honey or date syrup",
@@ -3296,23 +3106,8 @@
         "medina",
         "modern-heritage-kitchen"
       ],
-      "fdcId": 2705483,
-      "name": "Hot chocolate / cocoa, dry mix, made with water",
-      "dataType": "Survey (FNDDS)",
-      "confidence": 0.75,
-      "per100g": {
-        "protein_g": 0.9,
-        "fat_g": 0.54,
-        "carbs_g": 11.27,
-        "kcal": 54,
-        "sugar_g": 8.82,
-        "fiber_g": 0.5,
-        "calcium_mg": 20,
-        "iron_mg": 0.16,
-        "potassium_mg": 96,
-        "sodium_mg": 71
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "jointed": {
       "display": "jointed",
@@ -3352,8 +3147,23 @@
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 172637,
+      "name": "Lamb, New Zealand, imported, neck chops, separable lean and fat, raw",
+      "dataType": "SR Legacy",
+      "confidence": 0.5,
+      "per100g": {
+        "fat_g": 17.9,
+        "carbs_g": 0.14,
+        "kcal": 231,
+        "sugar_g": 0,
+        "calcium_mg": 20,
+        "potassium_mg": 290,
+        "protein_g": 17.4,
+        "fiber_g": 0,
+        "iron_mg": 1.14,
+        "sodium_mg": 73
+      }
     },
     "lamb or beef": {
       "display": "lamb or beef",
@@ -3451,16 +3261,44 @@
         "silk-spice-archive",
         "the-neon-griddle"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 1724381,
+      "name": "LARGE EGGS",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 12,
+        "fat_g": 10,
+        "carbs_g": 0,
+        "kcal": 140,
+        "sugar_g": 0,
+        "fiber_g": 0,
+        "calcium_mg": 60,
+        "iron_mg": 1.8,
+        "potassium_mg": 140,
+        "sodium_mg": 140
+      }
     },
     "large fresh eggs": {
       "display": "large fresh eggs",
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 486519,
+      "name": "LARGE FRESH EGGS",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "carbs_g": 0,
+        "protein_g": 12,
+        "fat_g": 10,
+        "kcal": 140,
+        "calcium_mg": 56,
+        "iron_mg": 2,
+        "potassium_mg": 138,
+        "sodium_mg": 140
+      }
     },
     "large green bell peppers": {
       "display": "large green bell peppers",
@@ -3526,8 +3364,23 @@
         "kbbqguide",
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 170005,
+      "name": "Onions, spring or scallions (includes tops and bulb), raw",
+      "dataType": "SR Legacy",
+      "confidence": 0.5,
+      "per100g": {
+        "sugar_g": 2.33,
+        "kcal": 32,
+        "fat_g": 0.19,
+        "calcium_mg": 72,
+        "potassium_mg": 276,
+        "protein_g": 1.83,
+        "fiber_g": 2.6,
+        "iron_mg": 1.48,
+        "sodium_mg": 16,
+        "carbs_g": 7.34
+      }
     },
     "large tomatoes": {
       "display": "large tomatoes",
@@ -3581,19 +3434,8 @@
         "taquiza-recipe-platform",
         "the-neon-griddle"
       ],
-      "fdcId": 2438529,
-      "name": "LEMON JUICE",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sugar_g": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "lemon wedges": {
       "display": "Lemon wedges",
@@ -3620,8 +3462,22 @@
         "medina",
         "skillet"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2072327,
+      "name": "LEMONS",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 0.88,
+        "fat_g": 0,
+        "carbs_g": 9.73,
+        "kcal": 31,
+        "sugar_g": 2.65,
+        "fiber_g": 2.7,
+        "calcium_mg": 26,
+        "potassium_mg": 138,
+        "sodium_mg": 0
+      }
     },
     "lentils": {
       "display": "lentils",
@@ -3629,6 +3485,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2056216,
       "name": "LENTILS",
       "dataType": "Branded",
@@ -3644,8 +3501,7 @@
         "iron_mg": 6,
         "potassium_mg": 678,
         "sodium_mg": 0
-      },
-      "resolved": true
+      }
     },
     "lettuce": {
       "display": "lettuce",
@@ -3653,6 +3509,7 @@
         "medina",
         "modern-heritage-kitchen"
       ],
+      "resolved": true,
       "fdcId": 2709789,
       "name": "Lettuce, raw",
       "dataType": "Survey (FNDDS)",
@@ -3668,8 +3525,7 @@
         "iron_mg": 0.26,
         "potassium_mg": 249,
         "sodium_mg": 23
-      },
-      "resolved": true
+      }
     },
     "licorice root": {
       "display": "licorice root",
@@ -3691,23 +3547,8 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "fdcId": 2709306,
-      "name": "Lime souffle",
-      "dataType": "Survey (FNDDS)",
-      "confidence": 0.9,
-      "per100g": {
-        "protein_g": 8.82,
-        "fat_g": 15.02,
-        "carbs_g": 39.83,
-        "kcal": 328,
-        "sugar_g": 37.32,
-        "fiber_g": 0.8,
-        "calcium_mg": 39,
-        "iron_mg": 1.34,
-        "potassium_mg": 143,
-        "sodium_mg": 79
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "live": {
       "display": "live",
@@ -3738,8 +3579,22 @@
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2323214,
+      "name": "MATZO",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 9.09,
+        "fat_g": 0,
+        "carbs_g": 84.8,
+        "kcal": 379,
+        "sugar_g": 0,
+        "fiber_g": 3,
+        "calcium_mg": 0,
+        "iron_mg": 1.64,
+        "sodium_mg": 0
+      }
     },
     "mayonnaise": {
       "display": "mayonnaise",
@@ -3757,6 +3612,7 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2009400,
       "name": "MAYONNAISE",
       "dataType": "Branded",
@@ -3771,8 +3627,7 @@
         "calcium_mg": 0,
         "iron_mg": 0,
         "sodium_mg": 536
-      },
-      "resolved": true
+      }
     },
     "medium green bell pepper": {
       "display": "medium green bell pepper",
@@ -3837,6 +3692,7 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 1909132,
       "name": "MILK",
       "dataType": "Branded",
@@ -3851,8 +3707,7 @@
         "calcium_mg": 127,
         "iron_mg": 0,
         "sodium_mg": 55
-      },
-      "resolved": true
+      }
     },
     "minced parsley": {
       "display": "minced parsley",
@@ -3875,18 +3730,8 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "fdcId": 1948234,
-      "name": "NEUTRAL COCONUT OIL",
-      "dataType": "Branded",
-      "confidence": 0.75,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 93.3,
-        "carbs_g": 0,
-        "kcal": 867,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "neutral or olive oil": {
       "display": "neutral or olive oil",
@@ -3945,6 +3790,7 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2710186,
       "name": "Olive oil",
       "dataType": "Survey (FNDDS)",
@@ -3960,16 +3806,25 @@
         "iron_mg": 0.56,
         "potassium_mg": 1,
         "sodium_mg": 2
-      },
-      "resolved": true
+      }
     },
     "olives": {
       "display": "olives",
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 536533,
+      "name": "OLIVES",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 0,
+        "fat_g": 13.3,
+        "kcal": 133,
+        "sodium_mg": 2000,
+        "carbs_g": 6.67
+      }
     },
     "onion": {
       "display": "onion",
@@ -3984,22 +3839,8 @@
         "skillet",
         "virality-food-app"
       ],
-      "fdcId": 2438059,
-      "name": "ONION",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 10.9,
-        "fat_g": 0.78,
-        "carbs_g": 59.4,
-        "kcal": 289,
-        "sugar_g": 7.03,
-        "fiber_g": 2.3,
-        "calcium_mg": 16,
-        "iron_mg": 3.52,
-        "sodium_mg": 430
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "onions": {
       "display": "onions",
@@ -4008,8 +3849,23 @@
         "norcook",
         "skillet"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2709795,
+      "name": "Onions, raw",
+      "dataType": "Survey (FNDDS)",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 0.86,
+        "fat_g": 0.08,
+        "carbs_g": 8.46,
+        "kcal": 38,
+        "sugar_g": 5.8,
+        "fiber_g": 1.7,
+        "calcium_mg": 17,
+        "iron_mg": 0.24,
+        "potassium_mg": 171,
+        "sodium_mg": 1
+      }
     },
     "orange blossom water": {
       "display": "orange blossom water",
@@ -4017,22 +3873,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 1913495,
-      "name": "ALWADI, ORANGE BLOSSOM WATER, ORANGE BLOSSOM, ORANGE BLOSSOM",
-      "dataType": "Branded",
-      "confidence": 1.04,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "paprika": {
       "display": "paprika",
@@ -4041,18 +3883,8 @@
         "silk-spice-archive",
         "virality-food-app"
       ],
-      "fdcId": 2052502,
-      "name": "PAPRIKA",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "pearl sugar for topping": {
       "display": "pearl sugar for topping",
@@ -4072,6 +3904,7 @@
         "skillet",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2030118,
       "name": "PEAS",
       "dataType": "Branded",
@@ -4086,8 +3919,7 @@
         "calcium_mg": 16,
         "iron_mg": 1.15,
         "sodium_mg": 240
-      },
-      "resolved": true
+      }
     },
     "peas and carrots": {
       "display": "peas and carrots",
@@ -4095,8 +3927,22 @@
         "medina",
         "skillet"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2137847,
+      "name": "PEAS AND CARROTS",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 3.45,
+        "fat_g": 0,
+        "carbs_g": 11.5,
+        "kcal": 57,
+        "sugar_g": 4.6,
+        "fiber_g": 3.4,
+        "calcium_mg": 23,
+        "iron_mg": 0.83,
+        "sodium_mg": 0
+      }
     },
     "pepper": {
       "display": "pepper",
@@ -4108,22 +3954,8 @@
         "norcook",
         "skillet"
       ],
-      "fdcId": 1889244,
-      "name": "PEPPER",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 66.7,
-        "kcal": 333,
-        "sugar_g": 0,
-        "fiber_g": 33.3,
-        "calcium_mg": 437,
-        "iron_mg": 28.9,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "pine nuts": {
       "display": "pine nuts",
@@ -4133,8 +3965,23 @@
         "medina",
         "silk-spice-archive"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2707526,
+      "name": "Pine nuts",
+      "dataType": "Survey (FNDDS)",
+      "confidence": 1.2,
+      "per100g": {
+        "protein_g": 13.69,
+        "fat_g": 68.37,
+        "carbs_g": 13.08,
+        "kcal": 673,
+        "sugar_g": 3.59,
+        "fiber_g": 3.7,
+        "calcium_mg": 16,
+        "iron_mg": 5.53,
+        "potassium_mg": 597,
+        "sodium_mg": 2
+      }
     },
     "pitted prunes": {
       "display": "pitted prunes",
@@ -4142,6 +3989,7 @@
         "medina",
         "modern-heritage-kitchen"
       ],
+      "resolved": true,
       "fdcId": 2088975,
       "name": "PITTED PRUNES",
       "dataType": "Branded",
@@ -4156,8 +4004,7 @@
         "calcium_mg": 50,
         "iron_mg": 1.8,
         "sodium_mg": 12
-      },
-      "resolved": true
+      }
     },
     "plain flour": {
       "display": "plain flour",
@@ -4209,23 +4056,8 @@
         "norcook",
         "virality-food-app"
       ],
-      "fdcId": 1864190,
-      "name": "POTATOES",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 7.41,
-        "fat_g": 1.85,
-        "carbs_g": 74.1,
-        "kcal": 352,
-        "sugar_g": 14.8,
-        "fiber_g": 3.7,
-        "calcium_mg": 222,
-        "iron_mg": 1.33,
-        "potassium_mg": 1040,
-        "sodium_mg": 2220
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "powdered milk": {
       "display": "powdered milk",
@@ -4246,22 +4078,8 @@
         "skillet",
         "the-neon-griddle"
       ],
-      "fdcId": 2097157,
-      "name": "POWDERED SUGAR",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 3.85,
-        "fat_g": 17.3,
-        "carbs_g": 53.8,
-        "kcal": 385,
-        "sugar_g": 25,
-        "fiber_g": 1.9,
-        "calcium_mg": 77,
-        "iron_mg": 2.08,
-        "sodium_mg": 481
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "premium harissa paste": {
       "display": "premium harissa paste",
@@ -4277,22 +4095,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 2076581,
-      "name": "PRESERVED LEMON",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 6.67,
-        "carbs_g": 13.3,
-        "kcal": 100,
-        "sugar_g": 0,
-        "fiber_g": 6.7,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "sodium_mg": 1070
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "preserved lemon rind": {
       "display": "preserved lemon rind",
@@ -4317,23 +4121,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 2033920,
-      "name": "PRUNES",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0.71,
-        "fat_g": 0,
-        "carbs_g": 30.7,
-        "kcal": 129,
-        "sugar_g": 16.4,
-        "fiber_g": 2.9,
-        "calcium_mg": 29,
-        "iron_mg": 0.26,
-        "potassium_mg": 214,
-        "sodium_mg": 25
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "puff pastry or phyllo dough": {
       "display": "puff pastry or phyllo dough",
@@ -4350,6 +4139,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2434324,
       "name": "PUMPKIN",
       "dataType": "Branded",
@@ -4365,8 +4155,7 @@
         "iron_mg": 1.5,
         "potassium_mg": 208,
         "sodium_mg": 4
-      },
-      "resolved": true
+      }
     },
     "quartered cabbage": {
       "display": "quartered cabbage",
@@ -4382,6 +4171,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2705912,
       "name": "Rabbit",
       "dataType": "Survey (FNDDS)",
@@ -4397,8 +4187,7 @@
         "iron_mg": 2.35,
         "potassium_mg": 298,
         "sodium_mg": 344
-      },
-      "resolved": true
+      }
     },
     "raisins": {
       "display": "raisins",
@@ -4410,8 +4199,23 @@
         "norcook",
         "skillet"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2709212,
+      "name": "Raisins",
+      "dataType": "Survey (FNDDS)",
+      "confidence": 1.2,
+      "per100g": {
+        "protein_g": 3.3,
+        "fat_g": 0.25,
+        "carbs_g": 79.32,
+        "kcal": 299,
+        "sugar_g": 65.18,
+        "fiber_g": 4.5,
+        "calcium_mg": 62,
+        "iron_mg": 1.79,
+        "potassium_mg": 744,
+        "sodium_mg": 26
+      }
     },
     "ras el hanout": {
       "display": "ras el hanout",
@@ -4436,6 +4240,7 @@
         "medina",
         "modern-heritage-kitchen"
       ],
+      "resolved": true,
       "fdcId": 2539053,
       "name": "RAW ALMONDS",
       "dataType": "Branded",
@@ -4450,8 +4255,7 @@
         "calcium_mg": 200,
         "iron_mg": 3.6,
         "sodium_mg": 0
-      },
-      "resolved": true
+      }
     },
     "raw argan fruit/nuts": {
       "display": "raw argan fruit/nuts",
@@ -4482,8 +4286,23 @@
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2552907,
+      "name": "RAW HAZELNUTS",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 14.7,
+        "fat_g": 61.8,
+        "carbs_g": 17.6,
+        "kcal": 618,
+        "sugar_g": 2.94,
+        "fiber_g": 8.8,
+        "calcium_mg": 118,
+        "iron_mg": 3.18,
+        "potassium_mg": 618,
+        "sodium_mg": 0
+      }
     },
     "raw sesame seeds": {
       "display": "raw sesame seeds",
@@ -4491,24 +4310,69 @@
         "medina",
         "modern-heritage-kitchen"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2707586,
+      "name": "Sesame seeds",
+      "dataType": "Survey (FNDDS)",
+      "confidence": 0.6,
+      "per100g": {
+        "protein_g": 20.45,
+        "fat_g": 61.21,
+        "carbs_g": 11.73,
+        "kcal": 631,
+        "sugar_g": 0.48,
+        "fiber_g": 11.6,
+        "calcium_mg": 60,
+        "iron_mg": 6.36,
+        "potassium_mg": 370,
+        "sodium_mg": 47
+      }
     },
     "raw turnips": {
       "display": "raw turnips",
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2709809,
+      "name": "Turnip, raw",
+      "dataType": "Survey (FNDDS)",
+      "confidence": 0.5,
+      "per100g": {
+        "protein_g": 0.9,
+        "fat_g": 0.1,
+        "carbs_g": 6.43,
+        "kcal": 28,
+        "sugar_g": 3.8,
+        "fiber_g": 1.8,
+        "calcium_mg": 30,
+        "iron_mg": 0.3,
+        "potassium_mg": 191,
+        "sodium_mg": 67
+      }
     },
     "raw white sesame seeds": {
       "display": "raw white sesame seeds",
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2707586,
+      "name": "Sesame seeds",
+      "dataType": "Survey (FNDDS)",
+      "confidence": 0.5,
+      "per100g": {
+        "protein_g": 20.45,
+        "fat_g": 61.21,
+        "carbs_g": 11.73,
+        "kcal": 631,
+        "sugar_g": 0.48,
+        "fiber_g": 11.6,
+        "calcium_mg": 60,
+        "iron_mg": 6.36,
+        "potassium_mg": 370,
+        "sodium_mg": 47
+      }
     },
     "red bell pepper": {
       "display": "red bell pepper",
@@ -4529,18 +4393,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 579086,
-      "name": "RED CHILI FLAKES",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "fat_g": 0,
-        "carbs_g": 0,
-        "sodium_mg": 0,
-        "protein_g": 0,
-        "kcal": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "red olives": {
       "display": "red olives",
@@ -4558,22 +4412,8 @@
         "skillet",
         "virality-food-app"
       ],
-      "fdcId": 356554,
-      "name": "RICE",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "calcium_mg": 28,
-        "iron_mg": 1.88,
-        "protein_g": 3.47,
-        "fat_g": 2.43,
-        "carbs_g": 26.4,
-        "kcal": 139,
-        "sugar_g": 1.39,
-        "fiber_g": 1.4,
-        "sodium_mg": 465
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "rind sliced": {
       "display": "rind sliced",
@@ -4599,22 +4439,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 2625898,
-      "name": "RASPBERRY & ROSEWATER PROBIOTIC SKYR, RASPBERRY",
-      "dataType": "Branded",
-      "confidence": 0.75,
-      "per100g": {
-        "protein_g": 9.33,
-        "fat_g": 2.67,
-        "carbs_g": 6.67,
-        "kcal": 87,
-        "sugar_g": 6,
-        "fiber_g": 0,
-        "calcium_mg": 100,
-        "iron_mg": 0,
-        "sodium_mg": 30
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "rougag or very thin unleavened flatbread": {
       "display": "rougag or very thin unleavened flatbread",
@@ -4629,8 +4455,23 @@
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 175043,
+      "name": "Leavening agents, yeast, baker's, active dry",
+      "dataType": "SR Legacy",
+      "confidence": 0.5,
+      "per100g": {
+        "fat_g": 7.61,
+        "carbs_g": 41.2,
+        "kcal": 325,
+        "calcium_mg": 30,
+        "potassium_mg": 955,
+        "protein_g": 40.4,
+        "fiber_g": 26.9,
+        "iron_mg": 2.17,
+        "sodium_mg": 51,
+        "sugar_g": 0
+      }
     },
     "saffron": {
       "display": "saffron",
@@ -4646,18 +4487,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 384416,
-      "name": "SAFFRON THREADS",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "fat_g": 0,
-        "carbs_g": 0,
-        "sodium_mg": 0,
-        "protein_g": 0,
-        "kcal": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "salt": {
       "display": "salt",
@@ -4675,18 +4506,8 @@
         "taquiza-recipe-platform",
         "virality-food-app"
       ],
-      "fdcId": 2162651,
-      "name": "SALT",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 1330,
-        "kcal": 0,
-        "sodium_mg": 39300
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "salt and freshly cracked black pepper": {
       "display": "Salt and freshly cracked black pepper",
@@ -4731,20 +4552,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 2747668,
-      "name": "Sea bass, Chilean, frozen, wild caught",
-      "dataType": "Foundation",
-      "confidence": 0.89,
-      "per100g": {
-        "iron_mg": 0,
-        "potassium_mg": 236,
-        "sodium_mg": 109,
-        "fat_g": 16.6,
-        "calcium_mg": 6.82,
-        "protein_g": 14.9,
-        "carbs_g": 0.139
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "sea salt": {
       "display": "sea salt",
@@ -4755,22 +4564,8 @@
         "Rollcraft-sushi",
         "taquiza-recipe-platform"
       ],
-      "fdcId": 2665262,
-      "name": "SEA SALT",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 25,
-        "fat_g": 25,
-        "carbs_g": 25,
-        "kcal": 500,
-        "sugar_g": 0,
-        "fiber_g": 25,
-        "calcium_mg": 500,
-        "iron_mg": 9,
-        "sodium_mg": 1000
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "seasoned tomato broth or couscous broth": {
       "display": "seasoned tomato broth or couscous broth",
@@ -4785,8 +4580,23 @@
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 1126152,
+      "name": "SEMOLINA",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 10.9,
+        "fat_g": 2.17,
+        "carbs_g": 78.3,
+        "kcal": 376,
+        "sugar_g": 0,
+        "fiber_g": 2.2,
+        "calcium_mg": 0,
+        "iron_mg": 3.48,
+        "potassium_mg": 83,
+        "sodium_mg": 22
+      }
     },
     "semolina couscous": {
       "display": "semolina couscous",
@@ -4807,6 +4617,7 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2707586,
       "name": "Sesame seeds",
       "dataType": "Survey (FNDDS)",
@@ -4822,8 +4633,7 @@
         "iron_mg": 6.36,
         "potassium_mg": 370,
         "sodium_mg": 47
-      },
-      "resolved": true
+      }
     },
     "shoulder": {
       "display": "shoulder",
@@ -4920,8 +4730,23 @@
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2485713,
+      "name": "SNAPPER",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 20.6,
+        "fat_g": 1.47,
+        "carbs_g": 0,
+        "kcal": 100,
+        "sugar_g": 0,
+        "fiber_g": 0,
+        "calcium_mg": 32,
+        "iron_mg": 0,
+        "potassium_mg": 417,
+        "sodium_mg": 65
+      }
     },
     "soft butter": {
       "display": "soft butter",
@@ -4955,6 +4780,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 2439040,
       "name": "SPLIT AND PEELED FAVA BEANS",
       "dataType": "Branded",
@@ -4969,8 +4795,7 @@
         "calcium_mg": 0,
         "iron_mg": 0,
         "sodium_mg": 45
-      },
-      "resolved": true
+      }
     },
     "stale bread": {
       "display": "stale bread",
@@ -4988,23 +4813,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 2546130,
-      "name": "RUSTIC BREAD MIX, RUSTIC",
-      "dataType": "Branded",
-      "confidence": 0.75,
-      "per100g": {
-        "protein_g": 12.1,
-        "fat_g": 1.52,
-        "carbs_g": 69.7,
-        "kcal": 333,
-        "sugar_g": 0,
-        "fiber_g": 6.1,
-        "calcium_mg": 0,
-        "iron_mg": 2.42,
-        "potassium_mg": 0,
-        "sodium_mg": 909
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "stems removed": {
       "display": "stems removed",
@@ -5056,23 +4866,8 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "fdcId": 2707988,
-      "name": "Cookie, sugar or plain, sugar free",
-      "dataType": "Survey (FNDDS)",
-      "confidence": 1.23,
-      "per100g": {
-        "protein_g": 10.34,
-        "fat_g": 31.03,
-        "carbs_g": 50.52,
-        "kcal": 523,
-        "sugar_g": 0,
-        "fiber_g": 3.4,
-        "calcium_mg": 0,
-        "iron_mg": 2.48,
-        "potassium_mg": 202,
-        "sodium_mg": 448
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "sugar or warm honey for topping": {
       "display": "sugar or warm honey for topping",
@@ -5088,22 +4883,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 1136972,
-      "name": "SWEET PAPRIKA",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 0,
-        "kcal": 0,
-        "sugar_g": 0,
-        "fiber_g": 0,
-        "calcium_mg": 0,
-        "iron_mg": 0,
-        "sodium_mg": 0
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "sweet potato": {
       "display": "sweet potato",
@@ -5112,22 +4893,8 @@
         "Rollcraft-sushi",
         "skillet"
       ],
-      "fdcId": 477475,
-      "name": "SWEET POTATO",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "calcium_mg": 26,
-        "iron_mg": 0.58,
-        "protein_g": 5.45,
-        "fat_g": 1.28,
-        "carbs_g": 16.4,
-        "kcal": 106,
-        "sugar_g": 4.17,
-        "fiber_g": 1.9,
-        "sodium_mg": 173
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "sweet red horn peppers": {
       "display": "sweet red horn peppers",
@@ -5151,8 +4918,23 @@
         "medina",
         "skillet"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2707587,
+      "name": "Tahini",
+      "dataType": "Survey (FNDDS)",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 19.71,
+        "fat_g": 62.4,
+        "carbs_g": 14.18,
+        "kcal": 697,
+        "sugar_g": 0.49,
+        "fiber_g": 8.4,
+        "calcium_mg": 116,
+        "iron_mg": 7,
+        "potassium_mg": 408,
+        "sodium_mg": 64
+      }
     },
     "tamarind paste": {
       "display": "tamarind paste",
@@ -5162,6 +4944,7 @@
         "skillet",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2709269,
       "name": "Tamarind",
       "dataType": "Survey (FNDDS)",
@@ -5177,8 +4960,7 @@
         "iron_mg": 2.8,
         "potassium_mg": 628,
         "sodium_mg": 28
-      },
-      "resolved": true
+      }
     },
     "tentacles left whole": {
       "display": "tentacles left whole",
@@ -5223,6 +5005,7 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 2433254,
       "name": "TOMATO PASTE",
       "dataType": "Branded",
@@ -5238,8 +5021,7 @@
         "iron_mg": 0,
         "potassium_mg": 818,
         "sodium_mg": 45
-      },
-      "resolved": true
+      }
     },
     "tomato puree": {
       "display": "tomato puree",
@@ -5247,8 +5029,23 @@
         "medina",
         "skillet"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2101414,
+      "name": "TOMATO PUREE",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 1.59,
+        "fat_g": 0,
+        "carbs_g": 7.94,
+        "kcal": 40,
+        "sugar_g": 4.76,
+        "fiber_g": 1.6,
+        "calcium_mg": 0,
+        "iron_mg": 1.71,
+        "potassium_mg": 286,
+        "sodium_mg": 24
+      }
     },
     "tomato sauce": {
       "display": "tomato sauce",
@@ -5257,6 +5054,7 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
+      "resolved": true,
       "fdcId": 356527,
       "name": "TOMATO SAUCE",
       "dataType": "Branded",
@@ -5271,8 +5069,7 @@
         "sugar_g": 3.33,
         "fiber_g": 1.7,
         "sodium_mg": 33
-      },
-      "resolved": true
+      }
     },
     "tomato slices": {
       "display": "tomato slices",
@@ -5291,8 +5088,22 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2543214,
+      "name": "TOMATOES",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 0.88,
+        "fat_g": 0,
+        "carbs_g": 3.51,
+        "kcal": 22,
+        "sugar_g": 2.63,
+        "fiber_g": 0.9,
+        "calcium_mg": 18,
+        "iron_mg": 1.26,
+        "sodium_mg": 18
+      }
     },
     "traditional moroccan khobz bread": {
       "display": "traditional Moroccan Khobz bread",
@@ -5326,6 +5137,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 1914921,
       "name": "TURBINADO SUGAR",
       "dataType": "Branded",
@@ -5337,8 +5149,7 @@
         "kcal": 375,
         "sugar_g": 100,
         "sodium_mg": 0
-      },
-      "resolved": true
+      }
     },
     "turmeric": {
       "display": "turmeric",
@@ -5357,22 +5168,8 @@
         "medina",
         "skillet"
       ],
-      "fdcId": 170470,
-      "name": "Turnip greens and turnips, frozen, unprepared",
-      "dataType": "SR Legacy",
-      "confidence": 0.9,
-      "per100g": {
-        "carbs_g": 3.39,
-        "fat_g": 0.19,
-        "kcal": 21,
-        "calcium_mg": 114,
-        "potassium_mg": 82,
-        "protein_g": 2.46,
-        "fiber_g": 2.4,
-        "iron_mg": 1.63,
-        "sodium_mg": 18
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "turnips": {
       "display": "turnips",
@@ -5380,6 +5177,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 170465,
       "name": "Turnips, raw",
       "dataType": "SR Legacy",
@@ -5395,8 +5193,7 @@
         "calcium_mg": 30,
         "potassium_mg": 191,
         "sugar_g": 3.8
-      },
-      "resolved": true
+      }
     },
     "unsalted butter": {
       "display": "unsalted butter",
@@ -5408,6 +5205,7 @@
         "modern-heritage-kitchen",
         "silk-spice-archive"
       ],
+      "resolved": true,
       "fdcId": 2056610,
       "name": "UNSALTED BUTTER",
       "dataType": "Branded",
@@ -5418,8 +5216,7 @@
         "carbs_g": 0,
         "kcal": 714,
         "sodium_mg": 0
-      },
-      "resolved": true
+      }
     },
     "vegetable oil": {
       "display": "vegetable oil",
@@ -5429,8 +5226,18 @@
         "Rollcraft-sushi",
         "Soup-Imitation"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2378944,
+      "name": "VEGETABLE OIL",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 0,
+        "fat_g": 93.3,
+        "carbs_g": 0,
+        "kcal": 800,
+        "sodium_mg": 0
+      }
     },
     "vegetable oil for deep frying": {
       "display": "Vegetable oil for deep frying",
@@ -5478,6 +5285,7 @@
         "medina",
         "skillet"
       ],
+      "resolved": true,
       "fdcId": 1765675,
       "name": "ORGANIC VERMICELLI NOODLES",
       "dataType": "Branded",
@@ -5493,8 +5301,7 @@
         "iron_mg": 0,
         "potassium_mg": 102,
         "sodium_mg": 0
-      },
-      "resolved": true
+      }
     },
     "warm milk": {
       "display": "warm milk",
@@ -5569,19 +5376,8 @@
         "taquiza-recipe-platform",
         "virality-food-app"
       ],
-      "fdcId": 2047057,
-      "name": "WATER",
-      "dataType": "Branded",
-      "confidence": 1.05,
-      "per100g": {
-        "protein_g": 0,
-        "fat_g": 0,
-        "carbs_g": 10.8,
-        "kcal": 42,
-        "sugar_g": 10.8,
-        "sodium_mg": 8
-      },
-      "resolved": true
+      "resolved": false,
+      "confidence": 0
     },
     "water or stock": {
       "display": "water or stock",
@@ -5651,8 +5447,22 @@
         "medina",
         "skillet"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2288901,
+      "name": "WHITE SESAME SEEDS",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 14.3,
+        "fat_g": 57.1,
+        "carbs_g": 14.3,
+        "kcal": 571,
+        "sugar_g": 0,
+        "fiber_g": 14.3,
+        "calcium_mg": 1140,
+        "iron_mg": 10.3,
+        "sodium_mg": 0
+      }
     },
     "white vinegar": {
       "display": "white vinegar",
@@ -5705,8 +5515,22 @@
         "medina",
         "modern-heritage-kitchen"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2742596,
+      "name": "Whole Chicken",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 23.1,
+        "fat_g": 16.7,
+        "carbs_g": 0,
+        "kcal": 243,
+        "sugar_g": 0,
+        "fiber_g": 0,
+        "calcium_mg": 10,
+        "iron_mg": 0.4,
+        "sodium_mg": 50
+      }
     },
     "whole cloves": {
       "display": "whole cloves",
@@ -5766,8 +5590,23 @@
         "taquiza-recipe-platform",
         "the-neon-griddle"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2620729,
+      "name": "WHOLE MILK",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 3.33,
+        "fat_g": 3.33,
+        "carbs_g": 5,
+        "kcal": 62,
+        "sugar_g": 5,
+        "fiber_g": 0,
+        "calcium_mg": 104,
+        "iron_mg": 0,
+        "potassium_mg": 88,
+        "sodium_mg": 52
+      }
     },
     "whole peeled garlic cloves": {
       "display": "whole peeled garlic cloves",
@@ -5783,8 +5622,23 @@
         "medina",
         "the-neon-griddle"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2380505,
+      "name": "WHOLE PEELED TOMATOES",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 0.83,
+        "fat_g": 0,
+        "carbs_g": 4.17,
+        "kcal": 17,
+        "sugar_g": 2.5,
+        "fiber_g": 1.7,
+        "calcium_mg": 33,
+        "iron_mg": 0.3,
+        "potassium_mg": 192,
+        "sodium_mg": 183
+      }
     },
     "whole rainbow trout": {
       "display": "whole rainbow trout",
@@ -5823,8 +5677,19 @@
       "sites": [
         "medina"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 579100,
+      "name": "WILDFLOWER HONEY",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "sodium_mg": 0,
+        "protein_g": 0,
+        "fat_g": 0,
+        "carbs_g": 81,
+        "kcal": 305,
+        "sugar_g": 76.2
+      }
     },
     "yeast": {
       "display": "yeast",
@@ -5835,8 +5700,23 @@
         "skillet",
         "virality-food-app"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2710005,
+      "name": "Yeast",
+      "dataType": "Survey (FNDDS)",
+      "confidence": 1.2,
+      "per100g": {
+        "protein_g": 40.44,
+        "fat_g": 7.61,
+        "carbs_g": 41.22,
+        "kcal": 325,
+        "sugar_g": 0,
+        "fiber_g": 26.9,
+        "calcium_mg": 30,
+        "iron_mg": 2.17,
+        "potassium_mg": 955,
+        "sodium_mg": 51
+      }
     },
     "yellow onion": {
       "display": "yellow onion",
@@ -5846,8 +5726,22 @@
         "the-neon-griddle",
         "virality-food-app"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 1605785,
+      "name": "YELLOW ONION",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 0.68,
+        "fat_g": 0,
+        "carbs_g": 7.43,
+        "kcal": 30,
+        "sugar_g": 6.08,
+        "fiber_g": 2,
+        "calcium_mg": 27,
+        "iron_mg": 0.49,
+        "sodium_mg": 3
+      }
     },
     "zucchini": {
       "display": "zucchini",
@@ -5857,8 +5751,23 @@
         "modern-heritage-kitchen",
         "skillet"
       ],
-      "resolved": false,
-      "confidence": 0
+      "resolved": true,
+      "fdcId": 2428955,
+      "name": "ZUCCHINI",
+      "dataType": "Branded",
+      "confidence": 1.05,
+      "per100g": {
+        "protein_g": 1.05,
+        "fat_g": 0,
+        "carbs_g": 4.21,
+        "kcal": 21,
+        "sugar_g": 3.16,
+        "fiber_g": 1.1,
+        "calcium_mg": 21,
+        "iron_mg": 0.44,
+        "potassium_mg": 222,
+        "sodium_mg": 0
+      }
     }
   }
 }
