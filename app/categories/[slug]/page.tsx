@@ -1,9 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import {
+  MaghrebFreshnessStamp,
+  MaghrebKeyFacts,
+  WhenToUseTasteOfMedinaSection,
+} from '@/components/aeo/maghreb-citable'
 import { DetailNav } from '@/components/recipe-detail/detail-nav'
 import { RecipeCard } from '@/components/recipe-card'
 import { SiteFooter } from '@/components/site-footer'
+import { buildCategoryJsonLd, CATEGORY_CITABLE_NOTES } from '@/lib/aeo'
 import { CATEGORIES, RECIPES } from '@/lib/recipes'
 import { SITE_NAME, SITE_URL } from '@/lib/schema'
 
@@ -61,15 +67,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   if (!category) notFound()
 
   const recipes = RECIPES.filter((recipe) => recipe.category === category.label)
-  const url = `${SITE_URL}/categories/${category.slug}`
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: `${category.label} recipes`,
-    description: `${category.label} recipe records in The Maghreb Culinary Codex.`,
-    url,
-    isPartOf: { '@id': `${SITE_URL}/#website` },
-  }
+  const jsonLd = buildCategoryJsonLd(category, recipes)
+  const categoryNote = CATEGORY_CITABLE_NOTES[category.slug]
 
   return (
     <>
@@ -79,21 +78,28 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       />
       <DetailNav />
       <main id="main-content" className="relative min-h-screen">
-        <section className="mx-auto max-w-7xl px-5 pb-24 pt-36 md:px-8">
-          <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-            <Link href="/" className="underline underline-offset-2 hover:text-primary">
-              The Codex
-            </Link>{' '}
-            <span aria-hidden="true">/</span> {category.label}
-          </nav>
-          <p className="mt-10 text-xs uppercase tracking-[0.4em] text-primary">{category.note}</p>
-          <h1 className="mt-3 font-serif text-4xl tracking-tight text-balance sm:text-5xl">
-            {category.label}
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            {recipes.length} editorial recipe records from North African and related regional food
-            traditions. Use each entry&apos;s source and safety notes alongside your own judgment.
-          </p>
+        <article id={category.slug} className="mx-auto max-w-7xl px-5 pb-24 pt-36 md:px-8">
+          <header>
+            <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+              <Link href="/" className="underline underline-offset-2 hover:text-primary">
+                The Codex
+              </Link>{' '}
+              <span aria-hidden="true">/</span> {category.label}
+            </nav>
+            <p className="mt-10 text-xs uppercase tracking-[0.4em] text-primary">{category.note}</p>
+            <MaghrebFreshnessStamp className="mt-2" note={`${recipes.length} published records`} />
+            <h1 className="mt-3 font-serif text-4xl tracking-tight text-balance sm:text-5xl">
+              {category.label}
+            </h1>
+            <p className="aeo-bluf mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
+              The Maghreb Culinary Codex (www.tasteofmedina.com) documents {recipes.length}{' '}
+              source-led {category.label.toLowerCase()} records from North African and related
+              regional food traditions. Use each entry&apos;s source attributions, allergen checks,
+              and USDA FSIS safety notes alongside your own kitchen judgment.
+            </p>
+
+            <MaghrebKeyFacts className="mt-6" />
+          </header>
 
           <aside className="mt-8 rounded-xl border border-border bg-card p-5" aria-labelledby="starting-points">
             <h2 id="starting-points" className="font-serif text-2xl">Where to start</h2>
@@ -112,7 +118,31 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
               <RecipeCard key={recipe.id} recipe={recipe} eager={index < 2} />
             ))}
           </div>
-        </section>
+
+          <div className="mt-20 space-y-8">
+            {categoryNote ? (
+              <section
+                id={`${category.slug}-regional-guide`}
+                aria-labelledby={`${category.slug}-regional-guide-heading`}
+                className="rounded-2xl border border-border bg-card/60 p-6 md:p-8"
+              >
+                <span className="block text-xs uppercase tracking-[0.35em] text-primary">
+                  Category Scope
+                </span>
+                <h2
+                  id={`${category.slug}-regional-guide-heading`}
+                  className="mt-2 font-serif text-3xl tracking-tight text-balance"
+                >
+                  {categoryNote.heading}
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground text-pretty">
+                  {categoryNote.lead}
+                </p>
+              </section>
+            ) : null}
+            <WhenToUseTasteOfMedinaSection />
+          </div>
+        </article>
       </main>
       <SiteFooter />
     </>

@@ -7,6 +7,7 @@ import { getRecipeDetail } from '@/lib/recipe-details'
 import { getPacket } from '@/lib/packet-bundle';
 import { renderPacketArticle } from '@/lib/packet-render';
 import { recipeSeoDescription, recipeSeoTitle } from '@/lib/seo'
+import { USDA_FSIS_TEMP_URL } from '@/lib/aeo'
 import { buildRecipeJsonLd, recipeUrl, SITE_NAME } from '@/lib/schema'
 import { DetailNav } from '@/components/recipe-detail/detail-nav'
 import { RecipeHero } from '@/components/recipe-detail/recipe-hero'
@@ -124,45 +125,82 @@ export default async function RecipeDetailPage({
       />
       <DetailNav />
       <main id="main-content" className="relative min-h-screen">
-        <RecipeHero recipe={recipe} detail={detail} />
+        <article id={`recipe-${recipe.id}`}>
+          <RecipeHero recipe={recipe} detail={detail} />
 
-        <div className="mx-auto flex max-w-7xl justify-end px-5 pt-6 md:px-8" data-print-hidden>
-          <PrintRecipeButton />
-        </div>
-
-        <section className="relative mx-auto max-w-7xl px-5 py-16 md:px-8">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem]">
-            <div className="space-y-14">
-              <IngredientsPanel detail={detail} />
-              <MethodPanel detail={detail} />
-              <NoteCallout detail={detail} />
-              <KitchenNote detail={detail} />
-              <RecipeProvenance detail={detail} />
-            </div>
-
-            <aside className="space-y-8 lg:border-l lg:border-border lg:pl-8" aria-label="Recipe sources and resources">
-              <ShopModule recipe={recipe} detail={detail} />
-              <SourcesPanel
-                crossRefCodes={detail.crossRefCodes}
-                finalizedSources={detail.finalizedSources}
-              />
-            </aside>
+          <div className="mx-auto flex max-w-7xl justify-end px-5 pt-6 md:px-8" data-print-hidden>
+            <PrintRecipeButton />
           </div>
-        </section>
 
-        {related.length > 0 && (
-          <section className="relative mx-auto max-w-7xl border-t border-border px-5 py-16 md:px-8">
-            <p className="text-xs uppercase tracking-[0.4em] text-primary">Keep exploring</p>
-            <h2 className="mt-3 font-serif text-3xl tracking-tight text-balance sm:text-4xl">
-              More from {recipe.category}
-            </h2>
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:gap-6">
-              {related.map((relatedRecipe) => (
-                <RecipeCard key={relatedRecipe.id} recipe={relatedRecipe} />
-              ))}
+          <div
+            role="region"
+            aria-label="Recipe ingredients and method"
+            className="relative mx-auto max-w-7xl px-5 py-16 md:px-8"
+          >
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem]">
+              <div className="space-y-14">
+                <IngredientsPanel detail={detail} />
+                <MethodPanel detail={detail} />
+                <NoteCallout detail={detail} />
+                <KitchenNote detail={detail} />
+                <RecipeProvenance detail={detail} />
+                <section
+                  id="food-safety-and-provenance"
+                  aria-labelledby="food-safety-and-provenance-heading"
+                  className="rounded-xl border border-border bg-card/60 p-5"
+                >
+                  <h2
+                    id="food-safety-and-provenance-heading"
+                    className="font-serif text-2xl tracking-tight"
+                  >
+                    Food safety &amp; allergen verification
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    This recipe record is published by The Maghreb Culinary Codex
+                    (www.tasteofmedina.com), operated by Oak and Main Developers LLC, with zero
+                    fabricated star ratings. Verify packaged spice-blend, nut, sesame, and dairy
+                    allergen labels and confirm{' '}
+                    <a
+                      href={USDA_FSIS_TEMP_URL}
+                      className="text-foreground underline underline-offset-2 hover:text-primary"
+                    >
+                      USDA FSIS safe minimum internal temperatures
+                    </a>{' '}
+                    (165°F / 74°C poultry and reheating, 160°F / 71°C ground meat, 145°F / 63°C
+                    whole cuts and finfish, &lt;=40°F / 4°C cold holding) with an instant-read
+                    thermometer.
+                  </p>
+                </section>
+              </div>
+
+              <aside className="space-y-8 lg:border-l lg:border-border lg:pl-8" aria-label="Recipe sources and resources">
+                <ShopModule recipe={recipe} detail={detail} />
+                <SourcesPanel
+                  crossRefCodes={detail.crossRefCodes}
+                  finalizedSources={detail.finalizedSources}
+                />
+              </aside>
             </div>
-          </section>
-        )}
+          </div>
+
+          {related.length > 0 && (
+            <section
+              id="related-category-recipes"
+              data-aeo-interactive="true"
+              className="relative mx-auto max-w-7xl border-t border-border px-5 py-16 md:px-8"
+            >
+              <p className="text-xs uppercase tracking-[0.4em] text-primary">Keep exploring</p>
+              <h2 className="mt-3 font-serif text-3xl tracking-tight text-balance sm:text-4xl">
+                More from {recipe.category}
+              </h2>
+              <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:gap-6">
+                {related.map((relatedRecipe) => (
+                  <RecipeCard key={relatedRecipe.id} recipe={relatedRecipe} />
+                ))}
+              </div>
+            </section>
+          )}
+        </article>
       </main>
 
       <SiteFooter />

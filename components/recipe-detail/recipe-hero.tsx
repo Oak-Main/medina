@@ -1,11 +1,12 @@
 import Image from 'next/image'
 import { Clock, Flame } from 'lucide-react'
+import { AEO_LAST_UPDATED } from '@/lib/aeo'
 import type { Recipe } from '@/lib/recipes'
 import type { RecipeDetail } from '@/lib/recipe-details'
 
 export function RecipeHero({ recipe, detail }: { recipe: Recipe; detail: RecipeDetail }) {
   return (
-    <section className="relative grid min-h-[70svh] grid-cols-1 pt-20 lg:grid-cols-2 lg:pt-0">
+    <header className="relative grid min-h-[70svh] grid-cols-1 pt-20 lg:grid-cols-2 lg:pt-0">
       <div className="relative min-h-[42svh] overflow-hidden border-b border-border lg:min-h-[70svh] lg:border-b-0 lg:border-r">
         <Image
           src={recipe.image || '/placeholder.svg'}
@@ -47,7 +48,7 @@ export function RecipeHero({ recipe, detail }: { recipe: Recipe; detail: RecipeD
           {recipe.name}
         </h1>
 
-        <p className="max-w-md text-base leading-relaxed text-muted-foreground text-pretty">
+        <p className="aeo-bluf max-w-md text-base leading-relaxed text-muted-foreground text-pretty">
           {detail.originStatus}
         </p>
 
@@ -62,8 +63,11 @@ export function RecipeHero({ recipe, detail }: { recipe: Recipe; detail: RecipeD
           <span className="text-muted-foreground">
             <span className="text-foreground">Region</span> · {recipe.region}
           </span>
+          <span className="text-muted-foreground">
+            Last updated: <time dateTime={AEO_LAST_UPDATED}>{AEO_LAST_UPDATED}</time>
+          </span>
         </div>
       </div>
-    </section>
+    </header>
   )
 }

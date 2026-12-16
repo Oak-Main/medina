@@ -21,13 +21,36 @@ export interface Packet {
   related?: { title: string; url: string }[];
 }
 
-export const ORIGIN = 'https://tasteofmedina.com';
+export const ORIGIN = 'https://www.tasteofmedina.com';
+const PACKET_LAST_UPDATED = '2026-12-14';
+const USDA_FSIS_TEMP_URL =
+  'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart';
+
+function escapeHtml(s: string): string {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 export function packetJsonld(packet: Packet, heroSrc: string): Record<string, unknown> {
   const ld = { ...packet.jsonld };
   ld.image = [ORIGIN + heroSrc];
-  // Nothing visible to match — never ship crowd data.
+  ld.author = {
+    '@type': 'Organization',
+    '@id': `${ORIGIN}/#organization`,
+    name: 'The Maghreb Culinary Codex',
+  };
+  ld.publisher = {
+    '@type': 'Organization',
+    '@id': `${ORIGIN}/#organization`,
+    name: 'The Maghreb Culinary Codex',
+  };
+  ld.dateModified = PACKET_LAST_UPDATED;
+  // Nothing visible to match — never ship crowd ratings or unverified recipe nutrition.
   delete ld.aggregateRating;
+  delete ld.nutrition;
   return ld;
 }
 
@@ -68,14 +91,14 @@ export function renderPacketArticle(packet: Packet, heroSrc: string): string {
   );
   const heroCap =
     body.match(/<figure data-block="hero">[\s\S]*?<figcaption>([\s\S]*?)<\/figcaption>/)?.[1] ?? '';
-  const heroImg = `<img src="${heroSrc}" style="aspect-ratio:4/3;object-fit:cover" alt="${title}" fetchpriority="high" decoding="async">`;
+  const heroImg = `<img src="${heroSrc}" style="aspect-ratio:4/3;object-fit:cover" alt="${escapeHtml(title)}" fetchpriority="high" decoding="async">`;
   body = body.replace(
     /<figure data-block="hero">[\s\S]*?<\/figure>/,
     `<figure data-block="hero">${heroImg}${heroCap ? `<figcaption>${heroCap}</figcaption>` : ''}</figure>`,
   );
   body = body.replace(
     /<figure data-shot="CARD"><img[^>]*><\/figure>/,
-    `<figure data-shot="CARD"><img src="${heroSrc}" style="aspect-ratio:1/1" alt="${title}" fetchpriority="high" decoding="async"></figure>`,
+    `<figure data-shot="CARD"><img src="${heroSrc}" style="aspect-ratio:1/1" alt="${escapeHtml(title)}" fetchpriority="high" decoding="async"></figure>`,
   );
   body = body.replace(/<img src="\/assets\/recipes\/"[^>]*>/g, '');
   // Shot-slot figures left without an image are removed whole (their captions
@@ -91,12 +114,40 @@ export function renderPacketArticle(packet: Packet, heroSrc: string): string {
   const heroHits = body.split(heroSrc).length - 1;
   if (heroHits !== 2)
     throw new Error(`packet drift: ${packet.meta.slug} expected hero+card twice, got ${heroHits}`);
+
+  // CITABLE DOM upgrades for packet skeletons: permanent article id, header
+  // freshness stamp, paragraph-wrapped intro, semantic recipe-card region,
+  // table caption, and food-safety provenance section.
+  body = body.replace(
+    '<article class="rpc-container" data-rpc="content">',
+    `<article class="rpc-container" data-rpc="content" id="recipe-${escapeHtml(packet.meta.slug)}">`,
+  );
+  body = body.replace(
+    /(<header data-block="header">[\s\S]*?<p class="rpc-meta">[\s\S]*?)(<\/p>[\s\S]*?<\/header>)/,
+    `$1 · Last updated: <time datetime="${PACKET_LAST_UPDATED}">${PACKET_LAST_UPDATED}</time>$2`,
+  );
+  body = body.replace(
+    /<div data-block="intro">(?!\s*<p\b)([\s\S]*?)<\/div>/,
+    '<div data-block="intro"><p>$1</p></div>',
+  );
+  body = body.replace(
+    /<section>([\s\S]*?)<\/section>/g,
+    '<div class="rpc-ingredient-note-group">$1</div>',
+  );
+  body = body.replace(
+    /<section class="rpc-card"([^>]*)>([\s\S]*?)<\/section>/,
+    '<div class="rpc-card" role="region" aria-label="Recipe card"$1>$2</div>',
+  );
+  body = body.replace(
+    /(<div data-block="troubleshooting"[^>]*>[\s\S]*?<table>)(?!\s*<caption>)/,
+    `$1<caption>Troubleshooting guide for ${escapeHtml(title)}</caption>`,
+  );
+
   // FAQ section (per-packet, grounded copy) — visible Q&A mirroring the
   // FAQPage node emitted below.
   if (packet.faqs?.length) {
-    const esc = (s: string) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const items = packet.faqs
-      .map((f) => `<div class="rpc-faq-item"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`)
+      .map((f) => `<div class="rpc-faq-item"><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></div>`)
       .join('');
     body = body.replace(
       '</article>',
@@ -106,15 +157,18 @@ export function renderPacketArticle(packet: Packet, heroSrc: string): string {
   // Related strip — fills the composer's empty placeholder with
   // cross-category links to the archive's striking-distance pages.
   if (packet.related?.length) {
-    const esc = (s: string) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const links = packet.related
-      .map((r) => `<li><a href="${esc(r.url)}">${esc(r.title)}</a></li>`)
+      .map((r) => `<li><a href="${escapeHtml(r.url)}">${escapeHtml(r.title)}</a></li>`)
       .join('');
     body = body.replace(
       /<div data-block="related" data-rpc="related-placeholder">[\s\S]*?<\/div>/,
       `<div data-block="related"><h2>From the archive</h2><ul class="rpc-related-list">${links}</ul></div>`,
     );
   }
+  body = body.replace(
+    '</article>',
+    `<section id="food-safety-and-provenance"><h2>Food safety &amp; editorial provenance</h2><p>This recipe record is published by The Maghreb Culinary Codex (www.tasteofmedina.com), operated by Oak and Main Developers LLC, with zero fabricated star ratings. Verify packaged spice-blend, nut, sesame, and dairy allergen labels and confirm <a href="${USDA_FSIS_TEMP_URL}">USDA FSIS safe minimum internal temperatures</a> (165°F / 74°C poultry and reheating, 160°F / 71°C ground meat, 145°F / 63°C whole cuts and finfish, &lt;=40°F / 4°C cold holding) with an instant-read thermometer.</p></section></article>`,
+  );
   const ld = `<script type="application/ld+json">${JSON.stringify(
     packetJsonld(packet, heroSrc),
   ).replace(/</g, '\\u003c')}</script>`;

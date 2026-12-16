@@ -3,18 +3,45 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Menu, Search, X } from 'lucide-react'
-import { CATEGORIES } from '@/lib/recipes'
+import { CATEGORIES, RECIPES, type Category } from '@/lib/recipes'
+import { SITE_URL } from '@/lib/schema'
+import type { WebMCPSubmitEvent } from '@/types/webmcp'
+
+export type RecipeFilter = 'All' | Category
+
+export function filterCodexRecipes(query: string, filter: RecipeFilter) {
+  const normalizedQuery = query.trim().toLowerCase()
+  return RECIPES.filter((recipe) => {
+    const matchesFilter = filter === 'All' || recipe.category === filter
+    const matchesQuery =
+      !normalizedQuery ||
+      recipe.name.toLowerCase().includes(normalizedQuery) ||
+      recipe.region.toLowerCase().includes(normalizedQuery) ||
+      recipe.category.toLowerCase().includes(normalizedQuery)
+    return matchesFilter && matchesQuery
+  })
+}
 
 export function SiteNav({
   query,
   onQueryChange,
+  filter = 'All',
+  onFilterChange,
 }: {
   query: string
   onQueryChange: (value: string) => void
+  filter?: RecipeFilter
+  onFilterChange?: (value: RecipeFilter) => void
 }) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const searchFormRef = useRef<HTMLFormElement>(null)
+  const latestRef = useRef({ query, filter, onQueryChange, onFilterChange })
+
+  useEffect(() => {
+    latestRef.current = { query, filter, onQueryChange, onFilterChange }
+  }, [query, filter, onQueryChange, onFilterChange])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -43,6 +70,61 @@ export function SiteNav({
       mediaQuery.removeEventListener('change', onDesktop)
     }
   }, [mobileOpen])
+
+  useEffect(() => {
+    const form = searchFormRef.current
+    if (!form) return
+
+    function handleNativeSubmit(rawEvent: SubmitEvent) {
+      const event = rawEvent as WebMCPSubmitEvent
+      event.preventDefault()
+
+      const formData = new FormData(form!)
+      const rawQuery = formData.get('q')
+      const rawCategory = formData.get('category')
+      const state = latestRef.current
+
+      const nextQuery = typeof rawQuery === 'string' ? rawQuery.trim().slice(0, 80) : state.query
+      const requestedCategory =
+        typeof rawCategory === 'string' ? rawCategory.trim().toLowerCase() : ''
+      const matchedCategory: RecipeFilter =
+        CATEGORIES.find(
+          (cat) =>
+            cat.label.toLowerCase() === requestedCategory ||
+            cat.slug.toLowerCase() === requestedCategory,
+        )?.label ?? (requestedCategory === '' || requestedCategory === 'all' ? 'All' : state.filter)
+
+      state.onQueryChange(nextQuery)
+      state.onFilterChange?.(matchedCategory)
+
+      if (event.agentInvoked && typeof event.respondWith === 'function') {
+        const matches = filterCodexRecipes(nextQuery, matchedCategory)
+        event.respondWith(
+          Promise.resolve({
+            site: SITE_URL,
+            tool: 'search_maghreb_culinary_codex_recipes',
+            query: nextQuery,
+            category: matchedCategory,
+            totalCatalogCount: RECIPES.length,
+            matchCount: matches.length,
+            markdownIndexUrl: `${SITE_URL}/recipes.md`,
+            matches: matches.slice(0, 25).map((recipe) => ({
+              id: recipe.id,
+              name: recipe.name,
+              region: recipe.region,
+              category: recipe.category,
+              minutes: recipe.minutes,
+              url: `${SITE_URL}/recipes/${recipe.id}`,
+              markdownUrl: `${SITE_URL}/recipes/${recipe.id}.md`,
+            })),
+          }),
+        )
+      }
+    }
+
+    form.addEventListener('submit', handleNativeSubmit)
+    return () => form.removeEventListener('submit', handleNativeSubmit)
+  }, [])
 
   const closeMobileMenu = () => setMobileOpen(false)
 
@@ -81,20 +163,38 @@ export function SiteNav({
         </nav>
 
         <div className="flex items-center gap-3">
-          <label className="group relative hidden items-center md:flex">
-            <Search
-              className="pointer-events-none absolute left-3 h-4 w-4 text-muted-foreground transition-colors group-focus-within:text-primary"
-              aria-hidden="true"
-            />
-            <span className="sr-only">Search the codex</span>
+          <form
+            ref={searchFormRef}
+            role="search"
+            action="/"
+            method="get"
+            toolname="search_maghreb_culinary_codex_recipes"
+            tooldescription="Search and filter the 120 published North African and related regional recipe records in The Maghreb Culinary Codex by keyword, city/region, or category locally in the browser with zero personal data collection."
+            className="hidden items-center md:flex"
+          >
+            <label className="group relative flex items-center">
+              <Search
+                className="pointer-events-none absolute left-3 h-4 w-4 text-muted-foreground transition-colors group-focus-within:text-primary"
+                aria-hidden="true"
+              />
+              <span className="sr-only">Search the codex</span>
+              <input
+                name="q"
+                type="search"
+                value={query}
+                onChange={(event) => onQueryChange(event.target.value)}
+                placeholder="Search 120 entries…"
+                toolparamdescription="Optional search keyword matching recipe title, North African city or region (for example Fez, Tunis, Algiers, Tripoli, or Cairo), or category (max 80 characters)."
+                className="h-10 w-52 rounded-full border border-border bg-card/60 pl-9 pr-4 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground focus:w-64 focus:border-primary/60 focus:ring-2 focus:ring-primary/20 lg:w-56"
+              />
+            </label>
             <input
-              type="search"
-              value={query}
-              onChange={(event) => onQueryChange(event.target.value)}
-              placeholder="Search 120 entries…"
-              className="h-10 w-52 rounded-full border border-border bg-card/60 pl-9 pr-4 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground focus:w-64 focus:border-primary/60 focus:ring-2 focus:ring-primary/20 lg:w-56"
+              type="hidden"
+              name="category"
+              value={filter === 'All' ? '' : filter}
+              toolparamdescription="Optional category filter: Street Food, Tagines & Stews, Sephardic Traditions, Condiments, or empty for All."
             />
-          </label>
+          </form>
 
           <button
             ref={menuButtonRef}

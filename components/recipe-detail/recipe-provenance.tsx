@@ -5,7 +5,12 @@ export function RecipeProvenance({ detail }: { detail: RecipeDetail }) {
   const sourceCount = detail.crossRefCodes.length + (detail.finalizedSources?.length ?? 0)
 
   return (
-    <section className="rounded-xl border border-border bg-card/60 p-5" aria-labelledby="provenance-heading">
+    <section
+      id="editorial-provenance"
+      data-aeo-interactive="true"
+      className="rounded-xl border border-border bg-card/60 p-5"
+      aria-labelledby="provenance-heading"
+    >
       <p className="text-xs uppercase tracking-[0.3em] text-primary">Record status</p>
       <h2 id="provenance-heading" className="mt-2 font-serif text-2xl tracking-tight">
         Editorial provenance

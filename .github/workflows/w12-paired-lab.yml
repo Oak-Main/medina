@@ -17,11 +17,11 @@ jobs:
         with:
           node-version: '24'
       - run: corepack enable && corepack prepare pnpm@11.11.0 --activate
-      - run: git diff --exit-code 0a8f408b542458d2f144cbc02324411f54f28b96 -- components/hero.tsx
+      - run: git diff --exit-code d8d6796a4a54f5b918a1d7b5c0b56646e8711bbb -- components/hero.tsx
       - run: pnpm install --frozen-lockfile && pnpm lint && pnpm build
       - name: Build unchanged baseline in isolated temporary worktree
         run: |
-          git worktree add --detach "$RUNNER_TEMP/w12-base" 0a8f408b542458d2f144cbc02324411f54f28b96
+          git worktree add --detach "$RUNNER_TEMP/w12-base" d8d6796a4a54f5b918a1d7b5c0b56646e8711bbb
           pnpm --dir "$RUNNER_TEMP/w12-base" install --frozen-lockfile
           pnpm --dir "$RUNNER_TEMP/w12-base" build
       - name: Install pinned lab runtime
@@ -58,7 +58,7 @@ jobs:
              lcp:r?.audits['lcp-discovery-insight']?.details?.items?.filter(x=>x.type==='node').map(x=>({selector:x.selector,label:x.nodeLabel})),
              accessibilityFindings:r?Object.entries(r.audits).filter(([id,a])=>r.categories.accessibility.auditRefs.some(x=>x.id===id)&&a.score!==null&&a.score<1).map(([id,a])=>({id,title:a.title})):[]};
             rows.push(row);
-            await fs.writeFile('w12-paired-receipts/results.json',JSON.stringify({observedAt:new Date().toISOString(),baseline:'0a8f408b542458d2f144cbc02324411f54f28b96',candidate:process.env.GITHUB_SHA,protocol:'Single hosted runner; two production Next builds; interleaved cold-client samples; Chrome exact UA retained; Lighthouse13.6.0; simulated mobile150ms RTT/1638.4Kbps/4xCPU;390x844 DPR1. Shared origin cache warmth and sample variance retained; local lab, not field CWV or production network timing. One retained NO_NAVSTART retry per sample; no source/script/analytics removal.',rows},null,2));
+            await fs.writeFile('w12-paired-receipts/results.json',JSON.stringify({observedAt:new Date().toISOString(),baseline:'d8d6796a4a54f5b918a1d7b5c0b56646e8711bbb',candidate:process.env.GITHUB_SHA,protocol:'Single hosted runner; two production Next builds; interleaved cold-client samples; Chrome exact UA retained; Lighthouse13.6.0; simulated mobile150ms RTT/1638.4Kbps/4xCPU;390x844 DPR1. Shared origin cache warmth and sample variance retained; local lab, not field CWV or production network timing. One retained NO_NAVSTART retry per sample; no source/script/analytics removal.',rows},null,2));
             console.log(variant,route,sample,attempt,row.error||row.metrics);
             if(!row.error)break;
             if(row.error.code!=='NO_NAVSTART')break;

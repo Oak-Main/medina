@@ -1,26 +1,33 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDown, Flame } from 'lucide-react'
+import { MaghrebFreshnessStamp, MaghrebKeyFacts } from '@/components/aeo/maghreb-citable'
 
 export function Hero() {
   return (
-    <section
+    <header
       id="top"
       className="relative grid min-h-screen grid-cols-1 pt-20 lg:grid-cols-2 lg:pt-24"
     >
-      <div className="relative z-10 flex flex-col justify-center gap-8 px-6 py-16 md:px-12 lg:py-0 lg:pl-16 xl:pl-24">
-        <p className="flex items-center gap-3 text-xs uppercase tracking-[0.4em] text-primary">
-          <span className="h-px w-10 bg-primary" />
-          Vol. I — The Atlas Edition
-        </p>
+      <div className="relative z-10 flex min-w-0 flex-col justify-center gap-6 px-6 py-14 md:px-12 lg:py-8 lg:pl-16 xl:pl-24">
+        <div className="space-y-2">
+          <p className="flex items-center gap-3 text-xs uppercase tracking-[0.4em] text-primary">
+            <span className="h-px w-10 bg-primary" />
+            Vol. I — The Atlas Edition
+          </p>
+          <MaghrebFreshnessStamp note="Audited USDA FDC references & USDA FSIS food-safety guide" />
+        </div>
 
         <h1 className="font-serif text-5xl leading-[0.95] tracking-tight text-balance sm:text-6xl xl:text-7xl">
           The Maghreb
           <span className="block italic text-primary">Culinary Codex</span>
         </h1>
 
-        <p className="max-w-md text-lg leading-relaxed text-muted-foreground text-pretty">
-          A source-led archive of 120 North African and related regional recipe records.
+        <p className="aeo-bluf max-w-md text-lg leading-relaxed text-muted-foreground text-pretty">
+          The Maghreb Culinary Codex (www.tasteofmedina.com) is a source-led archive of 120 North
+          African and related regional recipe records across Moroccan, Tunisian, Algerian, Libyan,
+          and Sephardic traditions, documenting ingredients, methods, primary food-safety guidance,
+          and audited nutrition notes without fabricated ratings.
         </p>
 
         <div className="flex flex-wrap items-center gap-4">
@@ -39,7 +46,7 @@ export function Hero() {
           </span>
         </div>
 
-        <figure className="group relative mt-2 aspect-[16/7] w-full max-w-md overflow-hidden rounded-xl border border-border">
+        <figure className="group relative mt-1 aspect-[16/7] w-full max-w-md overflow-hidden rounded-xl border border-border">
           <Image
             src="/images/harissa.webp"
             alt="Deep red harissa paste with dried chilies and olive oil"
@@ -55,6 +62,8 @@ export function Hero() {
             Harissa · The Ember Base
           </figcaption>
         </figure>
+
+        <MaghrebKeyFacts className="max-w-xl" />
       </div>
 
       <div className="relative min-h-[52vh] overflow-hidden border-t border-border lg:min-h-screen lg:border-l lg:border-t-0">
@@ -76,6 +85,6 @@ export function Hero() {
           </p>
         </div>
       </div>
-    </section>
+    </header>
   )
 }
