@@ -115,11 +115,6 @@ export const ANSWER_LED_RECIPES: Partial<Record<number, AnswerLedRecipe>> = {
     dishType: 'Stew',
     description: 'Dfina is a Moroccan Jewish Sabbath stew of beef, chickpeas, potatoes, grain and shell-on eggs, traditionally prepared for the Sabbath midday meal.',
     answer: 'Dfina is a Moroccan Jewish Sabbath stew related to skhina and dafina. This version combines beef, chickpeas, potatoes, a parcel of wheat berries or barley, and shell-on eggs. The archive records an overnight cooking period of 12–16 hours.',
-    methodHold: {
-      message: 'We are reviewing the overnight oven method and temperature checks for this pot. Cooking instructions are withheld until that review is complete.',
-      source: 'USDA guidance on conventional oven temperatures',
-      url: 'https://ask.fsis.usda.gov/article/What-is-the-lowest-temperature-you-can-set-the-oven-to-for-and-safely-cook-food',
-    },
     faqs: [
       { question: 'Which grain is used in dfina?', answer: 'This version uses wheat berries or barley, held in a loose cheesecloth parcel so the grains can be served separately.' },
       { question: 'What gives dfina its characteristic eggs?', answer: 'Whole eggs are traditionally included in their shells and take on a brown colour during the long cooking period. They are peeled for serving.' },
