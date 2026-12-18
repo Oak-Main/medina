@@ -24,7 +24,7 @@ CASES = {
     63: ("1½–2½ hours", "2–2½ hours", r"cakes|20 minutes into a dark|Libyan", None),
     75: ("Algerian", "split fava beans", r"Sephardic|potatoes|carrots|chickpeas|Sousse", "PT1H10M"),
 }
-HOLDS = {15, 56}
+HOLDS = {15}
 
 
 class HTMLTree(HTMLParser):
