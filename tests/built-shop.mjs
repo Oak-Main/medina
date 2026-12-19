@@ -47,16 +47,17 @@ for (const [idText, labels] of Object.entries(expectedItems)) {
   }
 
   if (hasBookCitation) {
-    assert.ok(html.includes('tasteofmedina-20'), `recipe ${id}: independent book citation missing`)
+    assert.ok(html.includes('https://www.amazon.com/s?k='), `recipe ${id}: independent book citation missing`)
     assert.ok(
-      html.includes('Book links go to Amazon. As an Amazon Associate I earn from qualifying purchases.'),
+      html.includes('Book links go to Amazon without an affiliate tag.'),
       `recipe ${id}: book disclosure missing`,
     )
     assert.ok(
-      html.includes('rel="sponsored nofollow noopener noreferrer"'),
-      `recipe ${id}: book citation sponsored behavior missing`,
+      html.includes('rel="noopener noreferrer"'),
+      `recipe ${id}: direct book citation behavior missing`,
     )
   }
+  assert.equal(html.includes('tag=tasteofmedina-20'), false, `recipe ${id}: closed store tag remains`)
   assert.equal(html.includes('amazon.com/dp/'), false, `recipe ${id}: unexpected exact product link`)
 
   rows.push({
