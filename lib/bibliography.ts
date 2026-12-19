@@ -1,7 +1,6 @@
 // Source guide for the compendium's "Cross-check references." Every recipe
-// cites at least two of these. Book entries use retailer search links tagged
-// with the site's Associates ID (BOOK_CITATION_TAG) and render with
-// rel="sponsored"; they stay separate from the optional shop module. Site
+// cites at least two of these. Book entries use plain retailer search links
+// and stay separate from the optional shop module. Site
 // entries (W#) and food-safety entries (FS#) link directly to the reference.
 import { amazonBookUrl } from './affiliates'
 

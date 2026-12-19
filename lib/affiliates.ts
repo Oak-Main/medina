@@ -5,7 +5,14 @@
 // to reader clicks.
 import type { Recipe } from './recipes'
 
-const AMAZON_TAG = process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG?.trim()
+// The Associates store utilityportfo-20 and its child IDs closed December 18.
+const closedStoreTags = new Set([
+  'utilityportfo-20', 'tasteofmedina-20', 'airyfry-20', 'counterspaceom-20',
+  'dumpthepumpom-20', 'launchwindowom-20', 'zodiux-20', 'eatthetacoom-20',
+  'neongriddleom-20',
+])
+const configuredTag = process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG?.trim()
+const AMAZON_TAG = configuredTag && !closedStoreTags.has(configuredTag.toLowerCase()) ? configuredTag : undefined
 
 export const isAmazonAffiliateEnabled = Boolean(AMAZON_TAG)
 
@@ -15,16 +22,9 @@ export function amazonSearchUrl(query: string, includeAffiliateTag = true): stri
   return `https://www.amazon.com/s?${params.toString()}`
 }
 
-/**
- * amazon.com (US) Associates tracking ID for tasteofmedina.com, used on the book
- * citations in the sources panel. Created in Associates Central on Nov 26, 2026 (store utilityportfo-20).
- * The optional shop module still follows NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG.
- */
-export const BOOK_CITATION_TAG = 'tasteofmedina-20'
-
-/** Amazon search link for a cited book, tagged with BOOK_CITATION_TAG. Render it with rel="sponsored". */
+/** Plain Amazon search link for a cited book. Bibliography attribution remains available. */
 export function amazonBookUrl(query: string): string {
-  const params = new URLSearchParams({ k: query, tag: BOOK_CITATION_TAG })
+  const params = new URLSearchParams({ k: query })
   return `https://www.amazon.com/s?${params.toString()}`
 }
 

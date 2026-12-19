@@ -54,9 +54,8 @@ export default function AffiliateDisclosurePage() {
             </p>
             <p>
               References in “Sources consulted” and “Cross-checked against” are provided for
-              attribution and further reading. The book references link to Amazon and carry
-              our Amazon tracking ID. As an Amazon Associate I earn from qualifying purchases.
-              The website and food-safety references are plain links.
+              attribution and further reading. The book references link to Amazon without
+              an affiliate tracking ID. The website and food-safety references are plain links.
             </p>
             <p>
               Retailers process information under their own privacy policies after you leave this
