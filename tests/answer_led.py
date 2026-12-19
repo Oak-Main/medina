@@ -24,7 +24,7 @@ CASES = {
     63: ("1½–2½ hours", "2–2½ hours", r"cakes|20 minutes into a dark|Libyan", None),
     75: ("Algerian", "split fava beans", r"Sephardic|potatoes|carrots|chickpeas|Sousse", "PT1H10M"),
 }
-HOLDS = {15}
+HOLDS = {15, 56}
 
 
 class HTMLTree(HTMLParser):
@@ -126,10 +126,15 @@ class AnswerLed(unittest.TestCase):
         if recipe_id in HOLDS:
             self.assertEqual(recipes, [])
             self.assertNotIn("Shop this recipe", words(article))
+            self.assertNotIn("Print recipe", words(article))
             self.assertEqual(len(article.findall(".//aside[@data-block='method-review']/a")), 1)
             for block in ["method", "recipe-card"]:
                 self.assertIsNone(article.find(f".//*[@data-block='{block}']"))
             self.assertNotRegex(words(article), r"225\s*°|100\s*°|107\s*°|sprig dried wormwood|mesh-covered bucket")
+            if recipe_id == 56:
+                self.assertEqual(record["method"], [])
+                self.assertIn("withheld pending review", record["accuracyNote"])
+                self.assertNotRegex(words(article), re.compile(r"raise the oven|check the broth|250\s*°", re.I))
             return
 
         recipe, = recipes
