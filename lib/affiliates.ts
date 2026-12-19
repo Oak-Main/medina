@@ -9,6 +9,7 @@ import type { Recipe } from './recipes'
 const closedStoreTags = new Set([
   'utilityportfo-20', 'tasteofmedina-20', 'airyfry-20', 'counterspaceom-20',
   'dumpthepumpom-20', 'launchwindowom-20', 'zodiux-20', 'eatthetacoom-20',
+  'neongriddleom-20',
 ])
 const configuredTag = process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG?.trim()
 const AMAZON_TAG = configuredTag && !closedStoreTags.has(configuredTag.toLowerCase()) ? configuredTag : undefined

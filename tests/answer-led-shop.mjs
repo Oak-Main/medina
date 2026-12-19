@@ -42,3 +42,10 @@ test('citation tag is not used by the shop module', () => {
   assert.equal(new URL(closed.amazonSearchUrl('harissa')).searchParams.get('tag'), null)
   assert.equal(new URL(enabled.amazonSearchUrl('harissa')).searchParams.get('tag'), 'test-only')
 })
+
+test('a later confirmed tracking ID from the same closed store cannot reenable shop links', async () => {
+  process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG = 'neongriddleom-20'
+  const retired = await import('../lib/affiliates.ts?closedLaterId')
+  assert.equal(retired.isAmazonAffiliateEnabled, false)
+  assert.equal(new URL(retired.amazonSearchUrl('harissa')).searchParams.get('tag'), null)
+})
