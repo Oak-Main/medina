@@ -24,7 +24,7 @@ const FRACTIONS = { '½': ' 1/2 ', '¼': ' 1/4 ', '¾': ' 3/4 ' }
 // The card and the composer word a step differently ("Checkpoint —" against
 // "Checkpoint:"), so page and schema are compared as runs of words.
 const words = value => decode(value).toLowerCase().replace(/[½¼¾]/g, glyph => FRACTIONS[glyph]).replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/)
-const visibleWords = html => words(html.replace(/<script\b[\s\S]*?<\/script>/g, ' ').replace(/<style\b[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' '))
+const visibleWords = html => words(html.replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, ' ').replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, ' ').replace(/<[^>]+>/g, ' '))
 const runIn = (haystack, needle) => {
   outer: for (let start = 0; start + needle.length <= haystack.length; start++) {
     for (let offset = 0; offset < needle.length; offset++) if (haystack[start + offset] !== needle[offset]) continue outer
@@ -34,7 +34,7 @@ const runIn = (haystack, needle) => {
 }
 
 function jsonLdBlocks(html, file) {
-  const blocks = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+  const blocks = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)]
   assert.ok(blocks.length > 0, `${file}: page has no JSON-LD`)
   // JSON.parse throws on invalid JSON, which fails the page.
   return blocks.map(block => JSON.parse(block[1]))
