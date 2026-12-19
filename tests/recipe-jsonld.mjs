@@ -101,7 +101,13 @@ for (const recipe of RECIPES) {
     assert.ok(runIn(page, words(schema.recipeYield)), `${file}: recipeYield must match the visible yield (${schema.recipeYield})`)
     assert.ok(text(schema.recipeCategory), `${file}: missing recipeCategory`)
     assert.ok(text(schema.recipeCuisine), `${file}: missing recipeCuisine`)
-    if (schema.keywords !== undefined) assert.ok(text(schema.keywords) || (Array.isArray(schema.keywords) && schema.keywords.length > 0), `${file}: empty keywords`)
+    // Google: "Don't use a tag that's actually a recipeCategory or recipeCuisine."
+    if (schema.keywords !== undefined) {
+      const terms = (Array.isArray(schema.keywords) ? schema.keywords.map(String) : String(schema.keywords).split(',')).map(term => term.trim())
+      assert.ok(terms.some(Boolean), `${file}: empty keywords`)
+      const fields = [schema.recipeCategory, schema.recipeCuisine].map(field => String(field ?? '').trim().toLowerCase())
+      assert.ok(terms.some(term => !fields.includes(term.toLowerCase())), `${file}: keywords only repeat the cuisine and the category (${schema.keywords})`)
+    }
     for (const key of ['prepTime', 'cookTime', 'totalTime']) {
       if (schema[key] === undefined) { without++; continue }
       assert.match(schema[key], ISO_DURATION, `${file}: ${key} must be ISO 8601 (${schema[key]})`)
@@ -155,5 +161,5 @@ test('every recipe has a built page and the home page carries no Recipe object',
 })
 
 test('recipe JSON-LD summary', () => {
-  console.log(`PASS Recipe JSON-LD: ${checked} recipe pages with one valid Recipe object each (required name and image, author, description, yield, ${ingredients} ingredients and ${steps} HowToStep items that all appear on the visible page, every stated time equal to what the page shows); ${held} page on method review with no Recipe object; ${without} recommended time properties left out because the recipe states no single prep, cook or total amount; no ratings, reviews or nutrition.`)
+  console.log(`PASS Recipe JSON-LD: ${checked} recipe pages with one valid Recipe object each (required name and image, author, description, yield, ${ingredients} ingredients and ${steps} HowToStep items that all appear on the visible page, every stated time equal to what the page shows, no keyword list that only repeats the cuisine and the category); ${held} page${held === 1 ? '' : 's'} on method review with no Recipe object; ${without} recommended time properties left out because the recipe states no single prep, cook or total amount; no ratings, reviews or nutrition.`)
 })
