@@ -76,6 +76,19 @@ export function packetJsonld(packet: Packet, heroSrc: string): Record<string, un
   // Nothing visible to match — never ship crowd ratings or unverified recipe nutrition.
   delete ld.aggregateRating;
   delete ld.nutrition;
+  // Google: "Don't use a tag that's actually a recipeCategory or
+  // recipeCuisine." The composer builds keywords from exactly those two
+  // fields. A term that repeats one of them is dropped, and when nothing else
+  // is held the property is left out.
+  const fields = [ld.recipeCategory, ld.recipeCuisine].map((field) => String(field ?? '').trim().toLowerCase());
+  if (typeof ld.keywords === 'string') {
+    const terms = ld.keywords
+      .split(',')
+      .map((term) => term.trim())
+      .filter((term) => term && !fields.includes(term.toLowerCase()));
+    if (terms.length > 0) ld.keywords = terms.join(', ');
+    else delete ld.keywords;
+  }
   // A HowToStep name must describe the step. The composer labels every step
   // "Step N", which is a label rather than a description, so it is left out;
   // `text` keeps the whole instruction.
