@@ -1,0 +1,159 @@
+// IMP-12: every built recipe page carries one valid Recipe JSON-LD object that
+// says what the visible page says. Run after `pnpm build`: this reads the pages
+// Next wrote to .next/server/app, so a missing or stale build fails loudly.
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import path from 'node:path'
+import test from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { RECIPES } from '../lib/recipes.ts'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const app = path.join(root, '.next', 'server', 'app')
+const details = JSON.parse(readFileSync(new URL('../lib/data/recipe-details.json', import.meta.url)))
+const SITE = 'https://www.tasteofmedina.com'
+const ISO_DURATION = /^P(?!$)(\d+Y)?(\d+M)?(\d+W)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+(\.\d+)?S)?)?$/
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T[0-9:.+Z-]+)?$/
+const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', frac12: '½', frac14: '¼', frac34: '¾' }
+const text = value => typeof value === 'string' && value.trim().length > 0
+const decode = value => String(value)
+  .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+  .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+  .replace(/&([a-z]+);/gi, (entity, name) => (name.toLowerCase() in NAMED ? NAMED[name.toLowerCase()] : entity))
+const FRACTIONS = { '½': ' 1/2 ', '¼': ' 1/4 ', '¾': ' 3/4 ' }
+// The card and the composer word a step differently ("Checkpoint —" against
+// "Checkpoint:"), so page and schema are compared as runs of words.
+const words = value => decode(value).toLowerCase().replace(/[½¼¾]/g, glyph => FRACTIONS[glyph]).replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/)
+const visibleWords = html => words(html.replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, ' ').replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, ' ').replace(/<[^>]+>/g, ' '))
+const runIn = (haystack, needle) => {
+  outer: for (let start = 0; start + needle.length <= haystack.length; start++) {
+    for (let offset = 0; offset < needle.length; offset++) if (haystack[start + offset] !== needle[offset]) continue outer
+    return true
+  }
+  return needle.length === 0
+}
+
+function jsonLdBlocks(html, file) {
+  const blocks = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)]
+  assert.ok(blocks.length > 0, `${file}: page has no JSON-LD`)
+  // JSON.parse throws on invalid JSON, which fails the page.
+  return blocks.map(block => JSON.parse(block[1]))
+}
+const recipeObjects = blocks => blocks.flatMap(block => (block['@graph'] || [block])).filter(node => node?.['@type'] === 'Recipe')
+
+const FRACTION_MINUTES = { '¼': 15, '½': 30, '¾': 45, '&frac14;': 15, '&frac12;': 30, '&frac34;': 45 }
+// Minutes in the one amount a visible time segment opens with; undefined when it
+// states anything else: nothing ("No cook"), a range ("6–12 h", "6 h 5 min – 12 h"),
+// or a total that leaves time out ("25 min plus the 3–4 week cure").
+function statedMinutes(segment, total = false) {
+  const value = segment?.trim()
+  if (!value) return undefined
+  const hour = /^(?:about\s+)?(\d+)\s?(¼|½|¾|&frac14;|&frac12;|&frac34;)?\s*(?:hours?|hrs?|h)\b(?:\s*(?:and\s+)?(\d+)\s*(?:minutes?|mins?|m)\b)?/i.exec(value)
+  const minute = hour ? null : /^(?:about\s+)?(\d+)\s*(?:minutes?|mins?|m)\b/i.exec(value)
+  const lead = hour ?? minute
+  if (!lead) return undefined
+  const rest = value.slice(lead[0].length)
+  if (/^\s*(?:-|–|—)\s*\d/.test(rest) || /^\s+to\s+\d/.test(rest)) return undefined
+  if (total && /^\s*(?:,\s*)?\(?\s*plus\b/i.test(rest)) return undefined
+  return hour ? Number(hour[1]) * 60 + (FRACTION_MINUTES[hour[2]] ?? 0) + Number(hour[3] ?? 0) : Number(minute?.[1] ?? 0)
+}
+const isoMinutes = value => {
+  const match = typeof value === 'string' ? value.match(/^PT(?:(\d+)H)?(?:(\d+)M)?$/) : null
+  return match ? Number(match[1] ?? 0) * 60 + Number(match[2] ?? 0) : undefined
+}
+
+let checked = 0
+let held = 0
+let ingredients = 0
+let steps = 0
+let without = 0
+const pages = readdirSync(path.join(app, 'recipes')).filter(file => /^\d+\.html$/.test(file))
+
+for (const recipe of RECIPES) {
+  test(`recipe ${recipe.id}: one valid Recipe object that matches the page`, () => {
+    const file = `recipes/${recipe.id}.html`
+    const html = readFileSync(path.join(app, file), 'utf8')
+    const blocks = jsonLdBlocks(html, file)
+    for (const block of blocks) if (block['@graph']) assert.equal(block['@context'], 'https://schema.org', `${file}: @context`)
+    const objects = recipeObjects(blocks)
+    // A recipe whose method is under review shows no method, so it carries no Recipe object.
+    const review = /data-block="method-review"/.test(html)
+    assert.equal(objects.length, review ? 0 : 1, `${file}: expected ${review ? 'no' : 'exactly one'} Recipe object, found ${objects.length}`)
+    if (review) { held++; return }
+    const schema = objects[0]
+    const page = visibleWords(html)
+    checked++
+    // Required by Google: name and image.
+    assert.ok(text(schema.name), `${file}: missing required name`)
+    const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? ''
+    assert.ok(runIn(words(h1), words(schema.name)), `${file}: name must match the visible h1 (${schema.name})`)
+    assert.ok(Array.isArray(schema.image) && schema.image.length > 0, `${file}: missing required image`)
+    for (const src of schema.image) {
+      assert.match(src, /^https:\/\/www\.tasteofmedina\.com\//i, `${file}: image must be an absolute site URL (${src})`)
+      assert.ok(existsSync(path.join(root, 'public', decodeURIComponent(new URL(src).pathname))), `${file}: image file is not in public/ (${src})`)
+    }
+    assert.deepEqual(schema.image, [SITE + recipe.image], `${file}: image must be the recipe's own image`)
+    // Recommended by Google; each is mapped from data the recipe already holds.
+    assert.equal(schema.author?.['@type'], 'Organization', `${file}: author @type`)
+    assert.ok(text(schema.author?.name), `${file}: missing author name`)
+    assert.ok(text(schema.description), `${file}: missing description`)
+    assert.ok(text(schema.recipeYield), `${file}: missing recipeYield`)
+    assert.ok(runIn(page, words(schema.recipeYield)), `${file}: recipeYield must match the visible yield (${schema.recipeYield})`)
+    assert.ok(text(schema.recipeCategory), `${file}: missing recipeCategory`)
+    assert.ok(text(schema.recipeCuisine), `${file}: missing recipeCuisine`)
+    if (schema.keywords !== undefined) assert.ok(text(schema.keywords) || (Array.isArray(schema.keywords) && schema.keywords.length > 0), `${file}: empty keywords`)
+    for (const key of ['prepTime', 'cookTime', 'totalTime']) {
+      if (schema[key] === undefined) { without++; continue }
+      assert.match(schema[key], ISO_DURATION, `${file}: ${key} must be ISO 8601 (${schema[key]})`)
+    }
+    // Google: cookTime is always used together with prepTime.
+    if ('cookTime' in schema) assert.ok('prepTime' in schema, `${file}: cookTime without prepTime`)
+    for (const key of ['datePublished', 'dateModified']) {
+      if (schema[key] !== undefined) assert.match(schema[key], ISO_DATE, `${file}: ${key} must be an ISO 8601 date (${schema[key]})`)
+    }
+    assert.ok(Array.isArray(schema.recipeIngredient) && schema.recipeIngredient.length > 0, `${file}: missing recipeIngredient`)
+    for (const line of schema.recipeIngredient) {
+      assert.ok(text(line), `${file}: blank ingredient line`)
+      assert.ok(runIn(page, words(line)), `${file}: ingredient is not on the visible page (${line})`)
+    }
+    ingredients += schema.recipeIngredient.length
+    assert.ok(Array.isArray(schema.recipeInstructions) && schema.recipeInstructions.length > 0, `${file}: missing recipeInstructions`)
+    for (const step of schema.recipeInstructions) {
+      assert.equal(step?.['@type'], 'HowToStep', `${file}: every instruction must be a HowToStep`)
+      assert.ok(text(step.text), `${file}: step missing text`)
+      assert.doesNotMatch(step.text, /^\s*(step\s*\d+|directions?|watch the video)\b/i, `${file}: step text must not open with a label`)
+      // A step name must describe the step, not number it.
+      if (step.name !== undefined) assert.doesNotMatch(String(step.name), /^\s*step\s*\d+\s*$/i, `${file}: step name "${step.name}" is a label, not a description`)
+      assert.ok(runIn(page, words(step.text)), `${file}: step is not on the visible page (${step.text.slice(0, 60)}…)`)
+      steps++
+    }
+    // Times must say what the visible card says, and nothing else is invented.
+    const card = html.match(/<p class="rpc-times">([\s\S]*?)<\/p>/)?.[1] ?? ''
+    const shown = {}
+    for (const part of card.split('·')) {
+      const segment = part.replace(/<[^>]+>/g, ' ').match(/^\s*(Prep|Cook|Total)\s*:\s*(.*?)\s*$/i)
+      if (segment) shown[segment[1].toLowerCase()] = segment[2]
+    }
+    if (Object.keys(shown).length > 0) {
+      for (const [key, label] of [['prepTime', 'prep'], ['cookTime', 'cook'], ['totalTime', 'total']]) {
+        assert.equal(isoMinutes(schema[key]), statedMinutes(shown[label], label === 'total'), `${file}: ${key} must equal the visible card's ${label} time`)
+      }
+    } else {
+      // These cards state one time. It is a total only when it is a single stated
+      // amount; a range or "plus soaking" line is not, and is left out.
+      const stated = details.find(detail => detail.id === recipe.id).timeText.trim()
+      assert.equal(isoMinutes(schema.totalTime), statedMinutes(stated, true), `${file}: totalTime must equal the recipe's one stated duration (${stated})`)
+    }
+    for (const key of ['aggregateRating', 'review', 'nutrition']) assert.equal(key in schema, false, `${file}: ${key} must not be emitted`)
+  })
+}
+
+test('every recipe has a built page and the home page carries no Recipe object', () => {
+  assert.deepEqual(pages.map(file => Number(file.replace('.html', ''))).sort((a, b) => a - b), RECIPES.map(recipe => recipe.id).sort((a, b) => a - b))
+  const home = jsonLdBlocks(readFileSync(path.join(app, 'index.html'), 'utf8'), 'index.html')
+  assert.equal(recipeObjects(home).length, 0, 'index.html: the home page must not carry a Recipe object')
+})
+
+test('recipe JSON-LD summary', () => {
+  console.log(`PASS Recipe JSON-LD: ${checked} recipe pages with one valid Recipe object each (required name and image, author, description, yield, ${ingredients} ingredients and ${steps} HowToStep items that all appear on the visible page, every stated time equal to what the page shows); ${held} page on method review with no Recipe object; ${without} recommended time properties left out because the recipe states no single prep, cook or total amount; no ratings, reviews or nutrition.`)
+})
