@@ -34,6 +34,31 @@ function escapeHtml(s: string): string {
     .replace(/"/g, '&quot;');
 }
 
+const FRACTIONS: Record<string, number> = { '¼': 0.25, '½': 0.5, '¾': 0.75, '&frac14;': 0.25, '&frac12;': 0.5, '&frac34;': 0.75 };
+
+/** Minutes in the one amount a visible Prep/Cook/Total segment opens with, or
+ * undefined when it states anything else: nothing ("No cook"), a range
+ * ("6–12 h", "6 h 5 min – 12 h"), or a total that leaves time out ("25 min
+ * plus the 3–4 week cure"). */
+function statedMinutes(segment: string | undefined, total = false): number | undefined {
+  if (!segment) return undefined;
+  const value = segment.replace(/&nbsp;/g, ' ').trim();
+  const hour = /^(?:about\s+)?(\d+)\s?(¼|½|¾|&frac14;|&frac12;|&frac34;)?\s*(?:hours?|hrs?|h)\b(?:\s*(?:and\s+)?(\d+)\s*(?:minutes?|mins?|m)\b)?/i.exec(value);
+  const minute = hour ? null : /^(?:about\s+)?(\d+)\s*(?:minutes?|mins?|m)\b/i.exec(value);
+  const lead = hour ?? minute;
+  if (!lead) return undefined;
+  const rest = value.slice(lead[0].length);
+  if (/^\s*(?:-|–|—)\s*\d/.test(rest) || /^\s+to\s+\d/.test(rest)) return undefined;
+  if (total && /^\s*(?:,\s*)?\(?\s*plus\b/i.test(rest)) return undefined;
+  return hour ? (Number(hour[1]) + (hour[2] ? FRACTIONS[hour[2]] : 0)) * 60 + Number(hour[3] ?? 0) : Number(minute?.[1] ?? 0);
+}
+
+function isoMinutes(value: unknown): number | undefined {
+  if (typeof value !== 'string') return undefined;
+  const match = value.match(/^PT(?:(\d+)H)?(?:(\d+)M)?$/);
+  return match ? Number(match[1] ?? 0) * 60 + Number(match[2] ?? 0) : undefined;
+}
+
 export function packetJsonld(packet: Packet, heroSrc: string): Record<string, unknown> {
   const ld = { ...packet.jsonld };
   ld.image = [ORIGIN + heroSrc];
@@ -51,6 +76,31 @@ export function packetJsonld(packet: Packet, heroSrc: string): Record<string, un
   // Nothing visible to match — never ship crowd ratings or unverified recipe nutrition.
   delete ld.aggregateRating;
   delete ld.nutrition;
+  // A HowToStep name must describe the step. The composer labels every step
+  // "Step N", which is a label rather than a description, so it is left out;
+  // `text` keeps the whole instruction.
+  if (Array.isArray(ld.recipeInstructions)) {
+    ld.recipeInstructions = ld.recipeInstructions.map((step) => {
+      if (!step || typeof step !== 'object') return step;
+      const instruction = { ...(step as Record<string, unknown>) };
+      if (/^step\s*\d+$/i.test(String(instruction.name ?? '').trim())) delete instruction.name;
+      return instruction;
+    });
+  }
+  // A time must say what the recipe card says. An amount the visible card does
+  // not state as one figure (a range, a total that leaves time out) is not held
+  // as data, so it is left out rather than shipped disagreeing with the page.
+  const card = packet.skeleton.match(/<p class="rpc-times">([\s\S]*?)<\/p>/)?.[1] ?? '';
+  const shown: Record<string, string | undefined> = {};
+  for (const part of card.split('·')) {
+    const segment = part.match(/^\s*(Prep|Cook|Total)\s*:\s*(.*?)\s*$/i);
+    if (segment) shown[segment[1].toLowerCase()] = segment[2].replace(/<[^>]+>/g, ' ');
+  }
+  for (const [property, label] of [['prepTime', 'prep'], ['cookTime', 'cook'], ['totalTime', 'total']] as const) {
+    if (isoMinutes(ld[property]) !== statedMinutes(shown[label], label === 'total')) delete ld[property];
+  }
+  // Google: cookTime is always used together with prepTime.
+  if (!('prepTime' in ld)) delete ld.cookTime;
   return ld;
 }
 

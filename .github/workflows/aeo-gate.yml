@@ -62,6 +62,7 @@ jobs:
         run: |
           pnpm test:affiliates:built
           python3 tests/answer_led.py
+          node --test tests/recipe-jsonld.mjs
 
       - name: Render published HTML and verify AX headers & negotiation
         run: node scripts/render-aeo-html.mjs

@@ -36,7 +36,7 @@ export function buildRecipeJsonLd(recipe: Recipe, detail: RecipeDetail, edition?
 
   // A range or a duration excluding resting/soaking is not an exact total.
   const exactDuration = /^(?:\d+ hours?(?: \d+ minutes?)?|\d+ minutes?)$/i
-  const totalTime = !edition || exactDuration.test(detail.timeText) ? parseIsoDuration(detail.timeText) : undefined
+  const totalTime = exactDuration.test(detail.timeText) ? parseIsoDuration(detail.timeText) : undefined
 
   const url = recipeUrl(recipe.id)
 
