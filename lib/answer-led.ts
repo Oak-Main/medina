@@ -147,4 +147,72 @@ export const ANSWER_LED_RECIPES: Partial<Record<number, AnswerLedRecipe>> = {
       { question: 'How is the sauce made?', answer: 'Warm garlic, tomato paste, paprika, cayenne and coriander in olive oil. Add the vegetables and water, then cover and simmer for 20–25 minutes until tender and the sauce has reduced.' },
     ],
   },
+  65: {
+    title: "Skhina Sabbath Stew",
+    cuisine: "Moroccan Jewish",
+    dishType: "Stew",
+    description: "Skhina is a Moroccan Jewish Sabbath stew in the same family as dafina, with regional variations and grain parcels.",
+    answer: "Skhina is a Moroccan Jewish Sabbath stew related to dafina. The archive describes versions with beef, chickpeas, potatoes, eggs and separate grain parcels. Marrakech traditions include sweeter variations.",
+    methodHold: {
+      message: 'This record depends on the overnight Sabbath-pot method under safety review. Cooking instructions are withheld until the food-safety review is complete.',
+      source: 'USDA guidance on holding cooked food hot',
+      url: 'https://ask.fsis.usda.gov/article/At-what-temperature-should-I-hold-hot-foods',
+    },
+    faqs: [
+      { question: "How is skhina related to dafina?", answer: "The names refer to overlapping traditions of Sabbath stew rather than fixed, universally distinct recipes." },
+      { question: "What distinguishes this archive record?", answer: "It describes separate grain parcels and a sweeter variation of the Sabbath pot." },
+    ],
+    relatedLinks: [{ label: 'Dfina Sabbath Stew - cooking method under review', href: '/recipes/56' }],
+  },
+  72: {
+    title: "Adafina Chickpea Pot",
+    cuisine: "Sephardic",
+    dishType: "Stew",
+    description: "Adafina is a Sephardic Sabbath stew with historical roots in Spain and related North African traditions.",
+    answer: "Adafina is a Sephardic Sabbath stew associated with historical Jewish cooking in Spain and related to North African dafina. This archive record describes chickpeas, beef and eggs with a sweet-spiced broth.",
+    methodHold: {
+      message: 'This record depends on the overnight Sabbath-pot method under safety review. Cooking instructions are withheld until the food-safety review is complete.',
+      source: 'USDA guidance on holding cooked food hot',
+      url: 'https://ask.fsis.usda.gov/article/At-what-temperature-should-I-hold-hot-foods',
+    },
+    faqs: [
+      { question: "How is adafina related to dafina?", answer: "The archive records adafina as a related historical Sephardic Sabbath stew tradition." },
+      { question: "What ingredients characterize this record?", answer: "The archive describes chickpeas, beef, eggs and sweet-spiced broth." },
+    ],
+    relatedLinks: [{ label: 'Dfina Sabbath Stew - cooking method under review', href: '/recipes/56' }],
+  },
+  73: {
+    title: "Huevos Haminados",
+    cuisine: "Sephardic",
+    dishType: "Eggs",
+    description: "Huevos haminados are Sephardic eggs associated with Sabbath meals, known for their brown coloration.",
+    answer: "Huevos haminados are Sephardic eggs associated with Sabbath meals. The archive describes their characteristic amber-brown color and their place alongside Sabbath stews.",
+    methodHold: {
+      message: 'This record depends on the overnight Sabbath-pot method under safety review. Cooking instructions are withheld until the food-safety review is complete.',
+      source: 'USDA guidance on holding cooked food hot',
+      url: 'https://ask.fsis.usda.gov/article/At-what-temperature-should-I-hold-hot-foods',
+    },
+    faqs: [
+      { question: "What are huevos haminados?", answer: "They are eggs associated with Sephardic Sabbath cooking and known for their distinctive brown coloration." },
+      { question: "What gives the eggs their color?", answer: "The archive describes onion skins and tea among traditional coloring ingredients." },
+    ],
+    relatedLinks: [{ label: 'Dfina Sabbath Stew - cooking method under review', href: '/recipes/56' }],
+  },
+  81: {
+    title: "Dafina with Kouclas",
+    cuisine: "Sephardic",
+    dishType: "Stew",
+    description: "Dafina with kouclas is a Sabbath stew variation featuring dumplings alongside the traditional stew components.",
+    answer: "Dafina with kouclas is a Sephardic Sabbath stew variation featuring dense dumplings alongside the traditional stew components. Libyan, Tunisian and Moroccan records describe variations in the dumplings.",
+    methodHold: {
+      message: 'This record depends on the overnight Sabbath-pot method under safety review. Cooking instructions are withheld until the food-safety review is complete.',
+      source: 'USDA guidance on holding cooked food hot',
+      url: 'https://ask.fsis.usda.gov/article/At-what-temperature-should-I-hold-hot-foods',
+    },
+    faqs: [
+      { question: "What are kouclas?", answer: "Kouclas are dumplings associated with the Sabbath stew; versions vary by household and community." },
+      { question: "How is this dish related to dfina?", answer: "It is a dumpling variation of the Sabbath stew tradition described in the Dfina archive record." },
+    ],
+    relatedLinks: [{ label: 'Dfina Sabbath Stew - cooking method under review', href: '/recipes/56' }],
+  },
 }
