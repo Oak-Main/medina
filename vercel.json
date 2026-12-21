@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "review/descriptive-howtostep-names-2026-12-21": false
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
