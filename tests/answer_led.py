@@ -22,9 +22,13 @@ CASES = {
     49: ("mallow salad", "mashed", r"30–35 minutes|onion|mallow stew", "PT50M"),
     56: ("Moroccan Jewish", "12–16 hours", r"10[–-]12|100\s*°|untouched|without opening", None),
     63: ("1½–2½ hours", "2–2½ hours", r"cakes|20 minutes into a dark|Libyan", None),
+    65: ("Moroccan Jewish", "Marrakech", r"untouched|dying warmth", None),
+    72: ("Sephardic", "historical Jewish cooking", r"untouched|dying warmth", None),
+    73: ("Sephardic", "amber-brown", r"untouched|dying warmth", None),
+    81: ("Sabbath stew", "dense dumplings", r"untouched|dying warmth", None),
     75: ("Algerian", "split fava beans", r"Sephardic|potatoes|carrots|chickpeas|Sousse", "PT1H10M"),
 }
-HOLDS = {15, 56}
+HOLDS = {15, 56, 65, 72, 73, 81}
 
 
 class HTMLTree(HTMLParser):
@@ -131,6 +135,17 @@ class AnswerLed(unittest.TestCase):
             for block in ["method", "recipe-card"]:
                 self.assertIsNone(article.find(f".//*[@data-block='{block}']"))
             self.assertNotRegex(words(article), r"225\s*°|100\s*°|107\s*°|sprig dried wormwood|mesh-covered bucket")
+            if recipe_id in {56, 65, 72, 73, 81}:
+                self.assertIsNone(article.find(".//button[@data-action='print']"))
+                self.assertIsNone(article.find(".//*[@data-block='step']"))
+                self.assertIsNone(article.find(".//*[@data-block='troubleshooting']"))
+                mirror = (ROOT / f"public/recipes/{recipe_id}.md").read_text(encoding="utf-8")
+                self.assertIn("Cooking method under review", mirror)
+                self.assertNotRegex(mirror, re.compile(r"(?m)^#{1,6} (?:Instructions|Method|How it comes together|Troubleshooting|Storage)\s*$", re.I))
+            if recipe_id in {65, 72, 73, 81}:
+                self.assertEqual(record["method"], [])
+                self.assertIn("withheld pending review", record["accuracyNote"])
+                self.assertNotRegex(words(article), re.compile(r"dying warmth|cool pot|lowest warmth|untouched|overnight clock", re.I))
             if recipe_id == 56:
                 self.assertEqual(record["method"], [])
                 self.assertIn("withheld pending review", record["accuracyNote"])
