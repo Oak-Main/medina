@@ -1,6 +1,7 @@
 import type { AnswerLedRecipe } from './answer-led'
 import type { Recipe } from './recipes'
 import type { RecipeDetail } from './recipe-details'
+import { recipeStepName } from './recipe-step-name'
 
 export const SITE_URL = 'https://www.tasteofmedina.com'
 export const SITE_NAME = 'The Maghreb Culinary Codex'
@@ -57,6 +58,7 @@ export function buildRecipeJsonLd(recipe: Recipe, detail: RecipeDetail, edition?
         recipeInstructions: detail.method.map((step, index) => ({
           '@type': 'HowToStep',
           position: index + 1,
+          name: recipeStepName({ instruction: step, stepNumber: index + 1 }),
           text: step,
         })),
         author: {

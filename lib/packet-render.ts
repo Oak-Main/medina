@@ -9,6 +9,8 @@
  * Deterministic packet rebuild (Recipe Finalz workspace):
  *   node scripts/compose-presentation.mjs --all-final --write
  */
+import { recipeStepName } from './recipe-step-name';
+
 export interface Packet {
   meta: { slug: string };
   skeleton: string;
@@ -89,14 +91,17 @@ export function packetJsonld(packet: Packet, heroSrc: string): Record<string, un
     if (terms.length > 0) ld.keywords = terms.join(', ');
     else delete ld.keywords;
   }
-  // A HowToStep name must describe the step. The composer labels every step
-  // "Step N", which is a label rather than a description, so it is left out;
-  // `text` keeps the whole instruction.
+  // Preserve descriptive headings; derive numbered/missing ones from the
+  // original instruction, without changing any other step field.
   if (Array.isArray(ld.recipeInstructions)) {
-    ld.recipeInstructions = ld.recipeInstructions.map((step) => {
+    ld.recipeInstructions = ld.recipeInstructions.map((step, index) => {
       if (!step || typeof step !== 'object') return step;
       const instruction = { ...(step as Record<string, unknown>) };
-      if (/^step\s*\d+$/i.test(String(instruction.name ?? '').trim())) delete instruction.name;
+      instruction.name = recipeStepName({
+        phaseTitle: instruction.name,
+        instruction: instruction.text as string,
+        stepNumber: index + 1,
+      });
       return instruction;
     });
   }

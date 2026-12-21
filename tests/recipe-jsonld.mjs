@@ -7,6 +7,8 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { RECIPES } from '../lib/recipes.ts'
+import { ANSWER_LED_RECIPES } from '../lib/answer-led.ts'
+import { recipeStepName } from '../lib/recipe-step-name.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const app = path.join(root, '.next', 'server', 'app')
@@ -14,6 +16,7 @@ const details = JSON.parse(readFileSync(new URL('../lib/data/recipe-details.json
 const SITE = 'https://www.tasteofmedina.com'
 const ISO_DURATION = /^P(?!$)(\d+Y)?(\d+M)?(\d+W)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+(\.\d+)?S)?)?$/
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T[0-9:.+Z-]+)?$/
+const NUMBERED_STEP_TITLE = /^\s*(?:step\s+\d+\b|\d+\s*[.):]\s*)/i
 const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', frac12: '½', frac14: '¼', frac34: '¾' }
 const text = value => typeof value === 'string' && value.trim().length > 0
 const decode = value => String(value)
@@ -40,6 +43,44 @@ function jsonLdBlocks(html, file) {
   return blocks.map(block => JSON.parse(block[1]))
 }
 const recipeObjects = blocks => blocks.flatMap(block => (block['@graph'] || [block])).filter(node => node?.['@type'] === 'Recipe')
+
+// Select the original record using the same precedence as the route, without
+// importing either JSON-LD generator. A packet may be superseded by an edition.
+function sourceInstructions(recipe) {
+  const packetFile = path.join(root, 'content', 'packets', `${recipe.id}.json`)
+  if (!ANSWER_LED_RECIPES[recipe.id] && existsSync(packetFile)) {
+    return JSON.parse(readFileSync(packetFile, 'utf8')).jsonld.recipeInstructions
+  }
+  return details.find(detail => detail.id === recipe.id).method.map((instruction, index) => ({
+    '@type': 'HowToStep', position: index + 1, text: instruction,
+  }))
+}
+
+function assertStepMarkup(schema, originals, file) {
+  assert.ok(Array.isArray(schema.recipeInstructions), `${file}: missing recipeInstructions`)
+  assert.equal(schema.recipeInstructions.length, originals.length, `${file}: instruction count differs from source`)
+  schema.recipeInstructions.forEach((step, index) => {
+    const label = `${file}: step ${index + 1}`
+    assert.equal(step?.['@type'], 'HowToStep', `${label}: invalid type`)
+    const { name, ...unchanged } = step
+    const { name: heading, ...source } = originals[index]
+    // Exact strings, order, position and every other field survive unchanged.
+    // Packet steps have no position: do not invent one just to satisfy a test.
+    assert.deepEqual(unchanged, source, `${label}: non-name fields differ from source`)
+    assert.ok(text(name), `${label}: missing descriptive name`)
+    assert.doesNotMatch(name, NUMBERED_STEP_TITLE, `${label}: numbered name`)
+    if (String(heading ?? '').trim() && !NUMBERED_STEP_TITLE.test(String(heading))) {
+      assert.equal(name, heading, `${label}: meaningful heading changed`)
+    } else {
+      const instruction = source.text.trim().replace(/\s+/g, ' ')
+      assert.ok(name.length <= 60, `${label}: derived name exceeds 60 characters`)
+      assert.ok(instruction === name || instruction.startsWith(`${name} `), `${label}: name is not a whole-word instruction prefix`)
+      if (name !== instruction && name.includes(' ')) {
+        assert.doesNotMatch(name, /\s(?:a|an|the|and|or|but|to|for|with|over|in|into|on|of|at|while|until)$/i, `${label}: clipped name ends on a connective`)
+      }
+    }
+  })
+}
 
 const FRACTION_MINUTES = { '¼': 15, '½': 30, '¾': 45, '&frac14;': 15, '&frac12;': 30, '&frac34;': 45 }
 // Minutes in the one amount a visible time segment opens with; undefined when it
@@ -124,12 +165,11 @@ for (const recipe of RECIPES) {
     }
     ingredients += schema.recipeIngredient.length
     assert.ok(Array.isArray(schema.recipeInstructions) && schema.recipeInstructions.length > 0, `${file}: missing recipeInstructions`)
+    assertStepMarkup(schema, sourceInstructions(recipe), file)
     for (const step of schema.recipeInstructions) {
       assert.equal(step?.['@type'], 'HowToStep', `${file}: every instruction must be a HowToStep`)
       assert.ok(text(step.text), `${file}: step missing text`)
       assert.doesNotMatch(step.text, /^\s*(step\s*\d+|directions?|watch the video)\b/i, `${file}: step text must not open with a label`)
-      // A step name must describe the step, not number it.
-      if (step.name !== undefined) assert.doesNotMatch(String(step.name), /^\s*step\s*\d+\s*$/i, `${file}: step name "${step.name}" is a label, not a description`)
       assert.ok(runIn(page, words(step.text)), `${file}: step is not on the visible page (${step.text.slice(0, 60)}…)`)
       steps++
     }
@@ -154,6 +194,49 @@ for (const recipe of RECIPES) {
   })
 }
 
+// Corrupt copies of actual built output. These prove that the output check
+// rejects regressions; the built pages and canonical sources are never edited.
+for (const [kind, recipe] of [
+  ['packet', RECIPES.find(recipe => !ANSWER_LED_RECIPES[recipe.id] && existsSync(path.join(root, 'content', 'packets', `${recipe.id}.json`)))],
+  ['answer-led', RECIPES.find(recipe => ANSWER_LED_RECIPES[recipe.id] && !ANSWER_LED_RECIPES[recipe.id].methodHold)],
+  ['canonical', RECIPES.find(recipe => !ANSWER_LED_RECIPES[recipe.id] && !existsSync(path.join(root, 'content', 'packets', `${recipe.id}.json`)))],
+]) {
+  test(`${kind}: checker rejects name, text, position, count and order regressions in built output`, () => {
+    assert.ok(recipe, `${kind}: expected an active recipe`)
+    const file = `recipes/${recipe.id}.html`
+    const html = readFileSync(path.join(app, file), 'utf8')
+    const actual = recipeObjects(jsonLdBlocks(html, file))[0]
+    const originals = sourceInstructions(recipe)
+    assertStepMarkup(actual, originals, file)
+    const mutations = [
+      ['missing name', schema => { delete schema.recipeInstructions[0].name }, /missing descriptive name/],
+      ['empty name', schema => { schema.recipeInstructions[0].name = ' ' }, /missing descriptive name/],
+      ['numbered name', schema => { schema.recipeInstructions[0].name = 'Step 1: Prepare' }, /numbered name/],
+      ['numeric name', schema => { schema.recipeInstructions[0].name = '1. Prepare' }, /numbered name/],
+      ['invented name', schema => { schema.recipeInstructions[0].name = 'Invented content' }, /whole-word instruction prefix/],
+      ['changed text', schema => { schema.recipeInstructions[0].text += ' ' }, /non-name fields differ/],
+      ['missing text', schema => { delete schema.recipeInstructions[0].text }, /non-name fields differ/],
+      ['changed position', schema => { schema.recipeInstructions[0].position = 99 }, /non-name fields differ/],
+      ['missing instruction', schema => { schema.recipeInstructions.pop() }, /instruction count differs/],
+      ['reordered instructions', schema => { schema.recipeInstructions.reverse() }, /non-name fields differ/],
+    ]
+    for (const [label, mutate, expected] of mutations) {
+      const corrupt = structuredClone(actual)
+      mutate(corrupt)
+      assert.throws(() => assertStepMarkup(corrupt, originals, file), expected, `${kind}: ${label} must be rejected`)
+    }
+  })
+}
+
+test('approved name helper preserves meaningful headings and rejects unusable instructions', () => {
+  assert.equal(recipeStepName({ phaseTitle: 'Brown the onions', instruction: 'Cook the onions until golden.', stepNumber: 1 }), 'Brown the onions')
+  assert.equal(recipeStepName({ phaseTitle: 'Step 2', instruction: 'Fold the dough.', stepNumber: 2 }), 'Fold the dough.')
+  assert.equal(recipeStepName({ instruction: '  Fold\n the   dough.  ', stepNumber: 2 }), 'Fold the dough.')
+  assert.throws(() => recipeStepName({ instruction: '', stepNumber: 1 }), /Cannot derive a descriptive name/)
+  assert.throws(() => recipeStepName({ instruction: 'Step 1: Fold the dough.', stepNumber: 1 }), /Cannot derive a descriptive name/)
+  assert.throws(() => recipeStepName({ instruction: 'x'.repeat(61), stepNumber: 1 }), /Cannot derive a descriptive name/)
+})
+
 test('every recipe has a built page and the home page carries no Recipe object', () => {
   assert.deepEqual(pages.map(file => Number(file.replace('.html', ''))).sort((a, b) => a - b), RECIPES.map(recipe => recipe.id).sort((a, b) => a - b))
   const home = jsonLdBlocks(readFileSync(path.join(app, 'index.html'), 'utf8'), 'index.html')
@@ -161,5 +244,5 @@ test('every recipe has a built page and the home page carries no Recipe object',
 })
 
 test('recipe JSON-LD summary', () => {
-  console.log(`PASS Recipe JSON-LD: ${checked} recipe pages with one valid Recipe object each (required name and image, author, description, yield, ${ingredients} ingredients and ${steps} HowToStep items that all appear on the visible page, every stated time equal to what the page shows, no keyword list that only repeats the cuisine and the category); ${held} page${held === 1 ? '' : 's'} on method review with no Recipe object; ${without} recommended time properties left out because the recipe states no single prep, cook or total amount; no ratings, reviews or nutrition.`)
+  console.log(`PASS Recipe JSON-LD: ${checked} recipe pages with one valid Recipe object each (required name and image, author, description, yield, ${ingredients} ingredients and ${steps} HowToStep items with descriptive names and exact source text/order/positions, all on the visible page, every stated time equal to what the page shows, no keyword list that only repeats the cuisine and the category); ${held} page${held === 1 ? '' : 's'} on method review with no Recipe object; ${without} recommended time properties left out because the recipe states no single prep, cook or total amount; no ratings, reviews or nutrition.`)
 })
