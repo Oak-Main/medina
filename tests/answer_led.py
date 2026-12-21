@@ -154,10 +154,25 @@ class AnswerLed(unittest.TestCase):
         visible = [li.findall("span")[1].text for li in card.findall(".//li") if li.findall("span")]
         self.assertEqual(visible, expected)
         self.assertEqual([words(p) for p in article.findall(".//*[@data-block='method']//li/p")], record["method"])
-        self.assertEqual(recipe["recipeInstructions"], [
+        # Preserve the exact canonical text, order, type and positions while
+        # requiring the new descriptive name in addition to those fields.
+        self.assertEqual([
+            {key: value for key, value in step.items() if key != "name"}
+            for step in recipe["recipeInstructions"]
+        ], [
             {"@type": "HowToStep", "position": i, "text": step}
             for i, step in enumerate(record["method"], 1)
         ])
+        for step, instruction in zip(recipe["recipeInstructions"], record["method"]):
+            name = step.get("name")
+            self.assertIsInstance(name, str)
+            self.assertTrue(name.strip())
+            self.assertLessEqual(len(name), 60)
+            self.assertNotRegex(name, re.compile(r"^\s*(?:step\s+\d+\b|\d+\s*[.):]\s*)", re.I))
+            prefix_source = " ".join(instruction.split())
+            self.assertTrue(prefix_source == name or prefix_source.startswith(name + " "))
+            if name != prefix_source and " " in name:
+                self.assertNotRegex(name, re.compile(r"\s(?:a|an|the|and|or|but|to|for|with|over|in|into|on|of|at|while|until)$", re.I))
 
     def test_bocadillo_packet_presentation(self):
         root = page(5)
