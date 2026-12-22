@@ -22,14 +22,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 11.11.0
-
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: pnpm
+      # pnpm/action-setup stopped starting in Oak-Main on Dec 21, 2026
+      # (startup_failure), so pnpm is installed with npm instead. Keep the
+      # version in step with packageManager in package.json.
+      - name: Install pnpm 11.11.0
+        run: npm install --global pnpm@11.11.0
 
       - uses: actions/setup-python@v5
         with:
