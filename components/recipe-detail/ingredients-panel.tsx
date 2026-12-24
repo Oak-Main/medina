@@ -32,18 +32,18 @@ export function IngredientsPanel({ detail }: { detail: RecipeDetail }) {
       <h2 className="mt-3 font-serif text-2xl tracking-tight text-balance sm:text-3xl">
         What you’ll need
       </h2>
-      <ul className="mt-6 space-y-3 text-sm leading-relaxed">
+      <ul className="mt-4 text-[0.9375rem] leading-relaxed">
         {detail.ingredients.map((entry, i) =>
           entry.type === 'group' ? (
             <li
               key={i}
-              className="pt-3 text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground first:pt-0"
+              className="pb-1 pt-6 text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground first:pt-0"
             >
               {entry.text}
             </li>
           ) : (
-            <li key={i} className="flex gap-3 border-b border-border/60 pb-3">
-              <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <li key={i} className="flex gap-3 border-b border-border/60 py-2.5">
+              <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
               <span className="text-foreground/90">
                 {entry.text}
                 {entry.nutrition ? <Per100gLine per100g={entry.nutrition.per100g} /> : null}

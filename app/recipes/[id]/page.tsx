@@ -139,8 +139,8 @@ export default async function RecipeDetailPage({
           >
             <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem]">
               <div className="space-y-14">
-                <IngredientsPanel detail={detail} />
-                <MethodPanel detail={detail} />
+                <div id="ingredients" className="scroll-mt-24"><IngredientsPanel detail={detail} /></div>
+                <div id="method" className="scroll-mt-24"><MethodPanel detail={detail} /></div>
                 <NoteCallout detail={detail} />
                 <KitchenNote detail={detail} />
                 <RecipeProvenance detail={detail} />

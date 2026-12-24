@@ -208,6 +208,26 @@ class AnswerLed(unittest.TestCase):
             self.assertIsNotNone(article.find(f".//*[@id='{anchor}']"))
         self.assertEqual([n["@type"] for n in schema_nodes(root)].count("Recipe"), 1)
 
+    def test_answer_leads_every_recipe(self):
+        # Summary, then the facts row, then the photo; related links stay last.
+        for recipe_id in CANONICAL:
+            with self.subTest(recipe_id=recipe_id):
+                article, = page(recipe_id).findall(".//main//article")
+                nodes = list(article.iter())
+                def first(match):
+                    return next((i for i, node in enumerate(nodes) if match(node)), None)
+                summary = first(lambda n: n.get("data-block") == "intro" or "aeo-bluf" in n.get("class", "").split())
+                facts = first(lambda n: n.get("data-block") == "quick-facts")
+                photo = first(lambda n: n.tag == "img")
+                self.assertLess(summary, photo)
+                if recipe_id in HOLDS:
+                    # No time or yield is published while the method is under review.
+                    self.assertIsNone(facts)
+                    continue
+                self.assertTrue(summary < facts < photo)
+                self.assertTrue(all(words(span) for span in nodes[facts].iter("span")))
+                self.assertTrue(any(words(a).lower() == "jump to recipe" for a in article.iter("a")))
+
     def test_unmodified_routes(self):
         # Exercise one unaffected packet and one existing canonical fallback.
         for recipe_id in (1, 96):

@@ -10,6 +10,7 @@ import { KitchenNote } from './chefs-note'
 import { MethodPanel } from './method-panel'
 import { NoteCallout } from './note-callout'
 import { PrintRecipeButton } from './print-button'
+import { QuickFacts } from './quick-facts'
 import { SourcesPanel } from './sources-panel'
 import { RecipeProvenance } from './recipe-provenance'
 import { ShopModule } from './shop-module'
@@ -18,6 +19,7 @@ export function AnswerLedArticle({
   recipe, detail, edition,
 }: { recipe: Recipe; detail: RecipeDetail; edition: AnswerLedRecipe }) {
   const { answer, cuisine, dishType, faqs, relatedLinks, methodHold } = edition
+  const sources = detail.finalizedSources
   const faqPage = {
     '@type': 'FAQPage',
     mainEntity: faqs.map(({ question, answer }) => ({
@@ -33,11 +35,24 @@ export function AnswerLedArticle({
   return (
     <article className="rpc-container" data-rpc="content" id={`recipe-${recipe.id}`}>
       <header data-block="header">
+        <p className="rpc-kicker">{cuisine} · {dishType}</p>
         <h1>{recipe.name}</h1>
+        <div data-block="intro"><p className="answer-led">{answer}</p></div>
         <p className="rpc-meta">
-          {cuisine} · {dishType} · Last updated: <time dateTime={AEO_LAST_UPDATED}>{AEO_LAST_UPDATED}</time>
+          {sources?.length ? `Sources consulted: ${sources.join(' · ')} · ` : null}
+          Last updated: <time dateTime={AEO_LAST_UPDATED}>{AEO_LAST_UPDATED}</time>
         </p>
       </header>
+      {/* A held method has no published time or yield, so it gets no facts row. */}
+      {!methodHold && (
+        <QuickFacts
+          facts={[
+            { label: 'Time', value: detail.timeText },
+            { label: 'Yield', value: detail.yieldText },
+            { label: cuisine, value: dishType },
+          ]}
+        />
+      )}
       <nav data-block="jump-bar" aria-label="Page navigation">
         {!methodHold && <><a href="#rpc-card">Jump to recipe</a><a href="#rpc-method">Method</a></>}
         <a href="#rpc-faq">Common questions</a>
@@ -46,7 +61,6 @@ export function AnswerLedArticle({
       <figure data-block="hero">
         <Image src={recipe.image} width={1200} height={900} sizes="(max-width: 768px) 100vw, 768px" alt={recipe.name} priority />
       </figure>
-      <div data-block="intro"><p className="answer-led">{answer}</p></div>
 
       {methodHold ? (
         <aside data-block="method-review" aria-label="Cooking method under review">
@@ -72,6 +86,9 @@ export function AnswerLedArticle({
           <details key={question}><summary>{question}</summary><p>{answer}</p></details>
         ))}
       </section>
+      <SourcesPanel crossRefCodes={detail.crossRefCodes} finalizedSources={detail.finalizedSources} />
+      <RecipeProvenance detail={detail} />
+      {!methodHold && <ShopModule recipe={recipe} detail={detail} />}
       {relatedLinks?.length ? (
         <section data-block="related" id="rpc-related" data-aeo-interactive="true" className="rpc-related">
           <h2>From the archive</h2>
@@ -82,9 +99,6 @@ export function AnswerLedArticle({
           </ul>
         </section>
       ) : null}
-      <SourcesPanel crossRefCodes={detail.crossRefCodes} finalizedSources={detail.finalizedSources} />
-      <RecipeProvenance detail={detail} />
-      {!methodHold && <ShopModule recipe={recipe} detail={detail} />}
       <Link href="/recipes" className="underline">Browse the recipe archive</Link>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     </article>
