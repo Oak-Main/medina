@@ -122,6 +122,47 @@ export function packetJsonld(packet: Packet, heroSrc: string): Record<string, un
   return ld;
 }
 
+/** Split the card's own "Prep: … · Cook: … · Total: … · Makes …" line into the
+ * quick-facts row. Values are the card's, already escaped in the skeleton. */
+function quickFacts(card: string): { label: string; value: string }[] {
+  return card.split(' · ').flatMap((part) => {
+    const timed = /^(Prep|Cook|Total):\s*(.+)$/.exec(part.trim());
+    if (timed) return [{ label: timed[1], value: timed[2] }];
+    // The last part is the yield, except where a packet uses it for a remark.
+    return /^(?:Makes|Serves|\d)/.test(part.trim()) ? [{ label: 'Yield', value: part.trim() }] : [];
+  });
+}
+
+/** Lead with the answer: summary and facts above the photo, related links last.
+ * Moves the packet's own blocks and fails loud when one is missing. */
+function leadWithAnswer(body: string, slug: string): string {
+  const take = (name: string, pattern: RegExp): string => {
+    const block = body.match(pattern)?.[0];
+    if (!block) throw new Error(`packet drift: ${slug} has no ${name} block to place`);
+    body = body.replace(block, () => '');
+    return block;
+  };
+  const header = body.match(/<header data-block="header">(<h1>[\s\S]*?<\/h1>)<p class="rpc-meta">([\s\S]*?) · (Last updated: [\s\S]*?)<\/p><\/header>/);
+  const card = body.match(/<p class="rpc-times">([\s\S]*?)<\/p>/)?.[1];
+  if (!header || !card) throw new Error(`packet drift: ${slug} header or card times changed shape`);
+  const [whole, h1, context, updated] = header;
+  const intro = take('intro', /<div data-block="intro">[\s\S]*?<\/div>/);
+  const jump = take('jump-bar', /<nav data-block="jump-bar"[\s\S]*?<\/nav>/);
+  const hero = take('hero', /<figure data-block="hero">[\s\S]*?<\/figure>/);
+  const related = take('related', /<div data-block="related"[\s\S]*?<\/div>/);
+  const facts = quickFacts(card);
+  // The yield moves from the line above the title into the facts row.
+  const yields = facts.find((fact) => fact.label === 'Yield')?.value;
+  const kicker = yields && context.endsWith(` · ${yields}`) ? context.slice(0, -` · ${yields}`.length) : context;
+  const row = facts
+    .map(({ label, value }) => `<li><span class="rpc-fact-label">${label}</span> <span class="rpc-fact-value">${value}</span></li>`)
+    .join('');
+  const lead =
+    `<header data-block="header"><p class="rpc-kicker">${kicker}</p>${h1}${intro}<p class="rpc-meta">${updated}</p></header>` +
+    `<ul class="rpc-facts" data-block="quick-facts">${row}</ul>${jump}${hero}`;
+  return body.replace(whole, () => lead).replace('</article>', () => `${related}</article>`);
+}
+
 export function renderPacketArticle(packet: Packet, heroSrc: string): string {
   const title = String(packet.jsonld.name ?? packet.meta.slug);
   let body = packet.skeleton;
@@ -134,6 +175,8 @@ export function renderPacketArticle(packet: Packet, heroSrc: string): string {
       '<div data-block="intro">',
       '<div data-block="intro"><p>A bocadillo de calamares is a Madrid-style fried squid sandwich. This recipe makes four: coat the squid rings lightly in flour, fry them, and tuck them into crusty baguette with mayonnaise and lemon.</p>',
     );
+    // The packet's own intro text follows as a second paragraph.
+    body = body.replace(/(<div data-block="intro"><p>[^<]*<\/p>)([^<]+)(<\/div>)/, '$1<p>$2</p>$3');
     body = body
       .replace('<section><h3>Ingredients</h3></section>', '')
       .replace(
@@ -237,6 +280,7 @@ export function renderPacketArticle(packet: Packet, heroSrc: string): string {
     '</article>',
     `<section id="food-safety-and-provenance"><h2>Food safety &amp; editorial provenance</h2><p>This recipe record is published by The Maghreb Culinary Codex (www.tasteofmedina.com), operated by Oak and Main Developers LLC, with zero fabricated star ratings. Verify packaged spice-blend, nut, sesame, and dairy allergen labels and confirm <a href="${USDA_FSIS_TEMP_URL}">USDA FSIS safe minimum internal temperatures</a> (165°F / 74°C poultry and reheating, 160°F / 71°C ground meat, 145°F / 63°C whole cuts and finfish, &lt;=40°F / 4°C cold holding) with an instant-read thermometer.</p></section></article>`,
   );
+  body = leadWithAnswer(body, packet.meta.slug);
   const ld = `<script type="application/ld+json">${JSON.stringify(
     packetJsonld(packet, heroSrc),
   ).replace(/</g, '\\u003c')}</script>`;

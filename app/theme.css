@@ -221,6 +221,30 @@
 /* jump targets land clear of the header and the sticky bar */
 [data-block="recipe-card"], [data-block="method"], [data-block="step"][id="rpc-method"],
 [data-block="faq"] { scroll-margin-top: calc(var(--rpc-header-h) + var(--rpc-bar-h) + .75rem); }
+/* Answer first: context, title, summary and sources, then the facts row */
+.rpc-kicker { margin: 0 0 .6rem; font-size: .8125rem; font-weight: 600; line-height: 1.5; color: var(--saffron); }
+.rpc-facts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem;
+  margin: 1.25rem 0; padding: 0; list-style: none;
+}
+.rpc-facts > li {
+  display: flex; flex-direction: column; gap: .125rem; min-width: 0; min-height: 58px; margin: 0;
+  padding: .5rem .75rem; border: 1px solid var(--border); border-radius: var(--radius-md);
+}
+.rpc-facts > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.rpc-fact-label { font-size: .75rem; font-weight: 600; line-height: 1.5; color: var(--muted-foreground); }
+.rpc-fact-value { font-family: var(--font-serif); font-size: 1.0625rem; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; }
+@media (min-width: 640px) {
+  .rpc-facts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .rpc-facts > li:last-child:nth-child(odd) { grid-column: auto; }
+}
+/* the main action in the jump bar */
+.rpc-container [data-block="jump-bar"] > a[href="#rpc-card"] {
+  padding-inline: 1rem; border-radius: var(--radius-md); background: var(--primary);
+  color: var(--primary-foreground); font-weight: 600;
+}
+.rpc-container [data-block="jump-bar"] > a[href="#rpc-card"]:hover { background: color-mix(in oklab, var(--primary) 88%, var(--foreground)); }
+.rpc-meta time { white-space: nowrap; }
 /* Hero + lead */
 [data-block="hero"] { margin: 1.5rem 0; }
 [data-block="hero"] img {
@@ -229,9 +253,10 @@
 }
 [data-block="hero"] figcaption { margin-top: .5rem; font-size: .8125rem; color: var(--muted-foreground); }
 [data-block="intro"] {
-  margin: 1.75rem 0; padding-left: 1.25rem; border-left: 2px solid var(--saffron);
-  font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.6; color: var(--foreground);
+  margin: .9rem 0 .75rem; font-size: 1rem; line-height: 1.5; color: var(--foreground);
 }
+[data-block="intro"] p + p { margin-top: .75rem; }
+@media (min-width: 640px) { [data-block="intro"] { font-size: 1.125rem; } }
 .rpc-container .answer-led { margin: 0; }
 /* Recipe card */
 .rpc-card {
@@ -254,6 +279,10 @@
   background: color-mix(in oklab, var(--foreground) 5%, transparent);
 }
 @media (max-width: 480px) { .rpc-card { padding: 1rem; } }
+[data-block="recipe-card"] [data-lock="ingredient-group"] ul { padding-left: 0; list-style: none; }
+[data-block="recipe-card"] [data-lock="ingredient-group"] li { margin: 0; padding: .625rem 0; border-bottom: 1px solid var(--border); line-height: 1.5; }
+[data-block="recipe-card"] ol[data-lock="instructions"] li { margin: 0; padding: .75rem 0; border-bottom: 1px solid var(--border); }
+.rpc-container .rpc-card ul, .rpc-container [data-block="method"] ol { padding-left: 0; }
 /* Method */
 [data-block="method"] { margin: 2.5rem 0; padding-top: 1.25rem; border-top: 1px solid var(--border); }
 [data-block="step"] { margin: 0 0 1.75rem; padding-left: 1.15rem; border-left: 3px solid var(--saffron); }
@@ -305,5 +334,6 @@
 }
 @media print {
   [data-block="jump-bar"] { display: none !important; }
+  .rpc-container > header { display: block !important; }
   .rpc-container, .rpc-container * { background: none !important; color: #000 !important; border-color: #000 !important; }
 }
