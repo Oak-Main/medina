@@ -7,7 +7,7 @@ const TITLE_OVERRIDES: Record<number, string> = {
   26: 'Kaak Warka Recipe — Tunisian Almond Rings',
   46: 'Camel Tagine Recipe — Moroccan Camel Meat Stew',
   54: 'Stuffed Tripe Recipe — Osban Sausage',
-  5: 'Bocadillo de Calamares — Fried Squid Sandwich Recipe',
+  5: 'Fried Squid Sandwich Recipe (Bocadillo de Calamares)',
   57: 'Berkoukes — Algerian Pearl Couscous Stew Recipe',
 }
 
